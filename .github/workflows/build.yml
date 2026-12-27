@@ -1,4 +1,4 @@
-name: Build Store Ready APK
+name: ساخت اپ فیزیک دهم تجربی
 
 on:
   workflow_dispatch:
@@ -22,7 +22,6 @@ jobs:
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          echo "ANDROID_HOME=$ANDROID_HOME"
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
           python3 -m pip install --quiet pillow pymupdf
@@ -35,21 +34,21 @@ jobs:
             echo "ERROR: index.html پیدا نشد"
             exit 1
           fi
-          echo "HTML: $HTMLFILE"
           mkdir -p app/assets app/src/com/molavi/physics10 app/res/drawable build/classes
           cp "$HTMLFILE" app/assets/index.html
 
           python3 - << 'PYEOF'
           import os, json, re
           from PIL import Image, ImageDraw
-          import fitz
+          try:
+              import fitz
+          except ImportError:
+              import pymupdf as fitz
 
-          # 1) ساخت آیکون اپ
           os.makedirs("app/res/drawable", exist_ok=True)
           out_icon = "app/res/drawable/ic_launcher.png"
           if os.path.exists("icon.png"):
               Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS).save(out_icon)
-              print("Used custom icon.png")
           else:
               img = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
               d = ImageDraw.Draw(img)
@@ -61,7 +60,6 @@ jobs:
               for (x, y) in [(46, 96), (146, 96), (96, 44), (96, 148)]:
                   d.ellipse([x-5, y-5, x+5, y+5], fill=(253, 224, 71, 255))
               img.save(out_icon)
-              print("Generated default icon")
 
           out_root = "app/assets/images"
           os.makedirs(out_root, exist_ok=True)
@@ -105,7 +103,6 @@ jobs:
                   manifest[topic] = rel_list
                   print(f"Topic {topic}: {len(rel_list)} slides")
 
-          # 2) پیمایش بازگشتی پوشه pdfs (مثلاً pdfs/chapter2/1.pdf ...)
           if os.path.isdir("pdfs"):
               for root, dirs, files in os.walk("pdfs"):
                   topic = os.path.basename(root)
@@ -120,13 +117,11 @@ jobs:
                   if pdfs or imgs:
                       process_sources(topic, pdfs, imgs)
 
-          # 3) PDFهای مستقیم در ریشه مخزن
           for f in os.listdir("."):
               if os.path.isfile(f) and f.lower().endswith(".pdf"):
                   topic = os.path.splitext(f)[0]
                   process_sources(topic, [f], [])
 
-          # 4) عکس‌های مستقیم در images/<topic>
           if os.path.isdir("images"):
               for sub in os.listdir("images"):
                   sp = os.path.join("images", sub)
@@ -137,7 +132,6 @@ jobs:
 
           with open("app/assets/images_manifest.js", "w", encoding="utf-8") as mf:
               mf.write("window.IMAGE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
-          print("Manifest:", manifest)
           PYEOF
 
       - name: Build & Sign APK
@@ -154,7 +148,7 @@ jobs:
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
               <uses-permission android:name="android.permission.INTERNET" />
               <application
-                  android:label="فیزیک دهم"
+                  android:label="فیزیک دهم تجربی"
                   android:icon="@drawable/ic_launcher"
                   android:allowBackup="true"
                   android:hardwareAccelerated="true"
@@ -236,5 +230,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: physics-app-apk
+          name: physic-app-apk
           path: build/app-release.apk
