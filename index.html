@@ -8,23 +8,82 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;line-height:1.8;max-width:640px;margin:0 auto;min-height:100vh}
-.view{display:none}.view.active{display:block}
+.view{display:none}.view.active{display:block;animation:popIn .3s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* صفحه اصلی */
 .hero{height:140px;background:linear-gradient(135deg,#d4ecfb,#fde2e4,#e2f7ef);display:flex;align-items:flex-end;justify-content:center;font-size:2.3rem;padding-bottom:10px}
 .credit{background:#d6eefc;text-align:center;padding:8px;font-size:.9rem;font-weight:800;border-bottom:2px solid #b8dcf5}
-.chapters-section{background:#fff9e6;padding:14px}
+.chapters-section{background:#fff9e6;padding:14px 14px 22px}
 .section-heading{font-size:1.05rem;font-weight:800;margin-bottom:12px;padding-right:10px;border-right:4px solid #f59e0b}
 .chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.chapter-card{border-radius:20px;padding:13px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.chapter-card{border-radius:20px;padding:13px;min-height:115px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s}
+.chapter-card:active{transform:scale(.97)}
 .chapter-card .num{font-size:1rem;font-weight:800;opacity:.75}
 .chapter-card .title{font-size:.9rem;font-weight:700}
-.ch-1{background:#dceeff;color:#1d4ed8}.ch-2{background:#ffe4ec;color:#be185d}.ch-3{background:#dff5e1;color:#166534}.ch-4{background:#ede4ff;color:#6d28d9}
-.book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:12px;margin:9px}
+.ch-1{background:#dceeff;color:#1d4ed8}
+.ch-2{background:#ffe4ec;color:#be185d}
+.ch-3{background:#dff5e1;color:#166534}
+.ch-4{background:#ede4ff;color:#6d28d9}
+
+/* صفحه فصل */
+.book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:12px 11px 26px;margin:9px;position:relative;overflow:hidden}
 .back-btn{background:#fff;border:2px dashed #8cc4ea;color:#1e3a5f;border-radius:12px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:10px}
-.cloud-title-wrap{text-align:center;margin-bottom:14px}
+.cloud-title-wrap{text-align:center;margin-bottom:12px}
 .cloud-title{display:inline-block;background:#fff8e1;border:2.5px dashed #e6cf8b;padding:8px 18px;border-radius:999px;font-size:.95rem;font-weight:800;box-shadow:0 5px 0 #e2d3a8}
-.slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:6px;margin-bottom:13px;box-shadow:0 4px 0 #b8dcf5}
+.tabs{display:flex;gap:7px;background:rgba(255,255,255,.65);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px}
+.tabs button{flex:1;padding:8px 4px;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:#4a6b8a;border-radius:14px;cursor:pointer}
+.tabs button.active{background:linear-gradient(180deg,#fff3c4,#ffe380);color:#6b4e00;box-shadow:0 3px 0 #e6c34a}
+.section{display:none}.section.active{display:block;animation:popIn .3s ease}
+
+/* درس‌نامه اسلایدی */
+.slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:0 4px 0 #b8dcf5}
 .slide-card img{width:100%;display:block;border-radius:13px;cursor:zoom-in}
-.slide-num{font-size:.75rem;font-weight:800;color:#4a6b8a;padding:4px 8px 2px;text-align:right}
+.slide-num{font-size:.82rem;font-weight:800;color:#4a6b8a;padding:4px 8px 6px;text-align:center}
+.nav-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav-btn{flex:1;padding:12px 8px;border:none;border-radius:16px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.nav-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00;box-shadow:0 5px 0 #d99e14}
+.nav-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26;box-shadow:0 5px 0 #2ea85c}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.empty-note{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:16px;padding:14px;font-size:.88rem;font-weight:700;text-align:center;color:#7c5600}
+
+/* شبیه‌ساز */
+.mode-switch{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.mode-btn{flex:1;min-width:85px;padding:8px 5px;border-radius:14px;border:2.5px dashed #8cc4ea;background:#fff;font-family:inherit;font-size:.78rem;font-weight:700;color:#4a6b8a;cursor:pointer}
+.mode-btn.active-a{background:#ffe5e5;border-color:#ff8e8e;color:#b91c1c;box-shadow:0 3px 0 #fca5a5}
+.mode-btn.active-b{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8;box-shadow:0 3px 0 #93c5fd}
+.mode-btn.active-inv{background:#ffedd5;border-color:#fb923c;color:#9a3412;box-shadow:0 3px 0 #fdba74}
+.mode-btn.active-pink{background:#fce7f3;border-color:#ec4899;color:#9d174d;box-shadow:0 3px 0 #f9a8d4}
+.canvas-box{background:#eaf6ff;border:2.5px dashed #a8d8f0;border-radius:22px;padding:7px;margin-bottom:9px}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:linear-gradient(180deg,#f3fbff,#e0f2fe)}
+.slider-box{background:#fff;border:2px dashed #e6cf8b;border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.slider-label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:800;margin-bottom:4px;color:#7c5600}
+input[type=range]{width:100%;accent-color:#6366f1}
+.sim-controls{display:flex;gap:9px;margin-bottom:9px}
+.btn-candy{flex:1;padding:10px;border:none;border-radius:16px;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+.btn-play{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26;box-shadow:0 5px 0 #2ea85c}
+.btn-reset{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00;box-shadow:0 5px 0 #d99e14}
+.sim-status{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:14px;padding:8px 12px;font-size:.83rem;font-weight:700;text-align:center;color:#7c5600}
+.mix-bar-wrap{background:rgba(255,255,255,.7);border:2px dashed #e6cf8b;border-radius:12px;height:22px;margin-bottom:9px;overflow:hidden;position:relative;display:none}
+.mix-bar{height:100%;width:0%;background:linear-gradient(90deg,#60b0ff,#a855f7,#ff5c5c);transition:width .15s linear}
+.mix-bar-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#4c1d95}
+
+/* آزمون */
+.quiz-card{background:#fff8e1;border:2.5px dashed #e6cf8b;border-radius:20px;padding:13px;margin-bottom:11px;box-shadow:0 4px 0 #eadba8}
+.quiz-card .q-title{font-weight:800;font-size:.9rem;margin-bottom:8px;color:#5b4000}
+.opt{display:flex;align-items:center;padding:8px 11px;margin:5px 0;background:#fff;border:2px solid #f0e2b6;border-radius:12px;cursor:pointer;font-size:.86rem;font-weight:600;color:#334155}
+.opt input{display:none}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #cbd5e1;margin-left:9px;flex-shrink:0;position:relative}
+.opt input:checked + .dot{border-color:#f59e0b;background:#f59e0b}
+.opt input:checked + .dot::after{content:'';position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.quiz-card.correct{background:#e2fbe8;border-color:#4ade80;box-shadow:0 4px 0 #86efac}
+.quiz-card.wrong{background:#fee2e2;border-color:#f87171;box-shadow:0 4px 0 #fca5a5}
+.fb{margin-top:7px;padding:7px 10px;border-radius:10px;font-size:.82rem;font-weight:700;display:none}
+.fb.show{display:block}.fb.ok{background:#bbf7d0;color:#166534}.fb.no{background:#fecaca;color:#991b1b}
+.score-box{display:none;text-align:center;background:linear-gradient(135deg,#fff8e1,#dbeafe);border:2.5px dashed #f59e0b;border-radius:20px;padding:15px;margin-top:9px;font-weight:800;color:#92400e}
+.score-box.show{display:block}
+
+/* لایت‌باکس */
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;padding:10px}
 .lightbox.show{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
@@ -34,6 +93,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;
 </style>
 </head>
 <body>
+
 <div class="view active" id="viewHome">
   <div class="hero">🎓 🚗 📐 ⚗️</div>
   <div class="credit">طراح و مدرس: مریم مولوی</div>
@@ -47,43 +107,795 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;
     </div>
   </section>
 </div>
-<div class="view" id="viewSlides">
+
+<div class="view" id="viewChapter">
   <div class="book-frame">
     <button class="back-btn" onclick="goHome()">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap"><div class="cloud-title" id="slidesTitle">درس‌نامه تصویری</div></div>
-    <div id="slidesArea"></div>
+    <div class="cloud-title-wrap"><div class="cloud-title" id="chapterTitle">عنوان فصل</div></div>
+
+    <nav class="tabs">
+      <button class="active" onclick="switchChapterTab('lesson',this)">📖 درس‌نامه تصویری</button>
+      <button onclick="switchChapterTab('sim',this)">⚗️ آزمایشگاه مجازی</button>
+      <button onclick="switchChapterTab('quiz',this)">✏️ آزمون</button>
+    </nav>
+
+    <section id="ch-lesson" class="section active">
+      <div id="lessonView"></div>
+    </section>
+
+    <section id="ch-sim" class="section">
+      <div id="simArea"></div>
+    </section>
+
+    <section id="ch-quiz" class="section">
+      <div id="quizArea"></div>
+    </section>
   </div>
 </div>
+
 <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
   <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
-  <button class="lb-btn lb-prev" onclick="prevSlide()">›</button>
-  <button class="lb-btn lb-next" onclick="nextSlide()">‹</button>
-  <img id="lightboxImg" src="">
+  <button class="lb-btn lb-prev" onclick="prevSlide()">❯</button>
+  <button class="lb-btn lb-next" onclick="nextSlide()">❮</button>
+  <img id="lightboxImg" src="" alt="">
   <div class="lb-counter" id="lbCounter"></div>
 </div>
+
 <script src="images_manifest.js"></script>
 <script>
-const T={1:"فصل ۱: فیزیک و اندازه‌گیری",2:"فصل ۲: ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)",3:"فصل ۳: کار، انرژی و توان",4:"فصل ۴: دما و گرما"};
-let S=[],idx=0;
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function openChapter(n){
-  const m=window.IMAGE_MANIFEST||{}, sl=m['chapter'+n]||[];
-  if(!sl.length){alert('برای این فصل هنوز اسلایدی آپلود نشده است.');return}
-  S=sl; document.getElementById('slidesTitle').textContent=T[n]||('فصل '+n);
-  const a=document.getElementById('slidesArea'); a.innerHTML='';
-  sl.forEach((s,i)=>{
-    const c=document.createElement('div'); c.className='slide-card';
-    c.innerHTML='<div class="slide-num">اسلاید '+(i+1)+' از '+sl.length+'</div><img src="'+s+'" onclick="openLB('+i+')">';
-    a.appendChild(c);
-  });
-  show('viewSlides');
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+    if (w < 2*r) r = w/2; if (h < 2*r) r = h/2;
+    this.beginPath(); this.moveTo(x+r,y);
+    this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+    this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r);
+    this.closePath(); return this;
+  };
 }
-function goHome(){closeLightbox();show('viewHome')}
-function openLB(i){idx=i;upLB();document.getElementById('lightbox').classList.add('show')}
-function upLB(){document.getElementById('lightboxImg').src=S[idx];document.getElementById('lbCounter').textContent=(idx+1)+' / '+S.length}
-function nextSlide(){if(idx<S.length-1){idx++;upLB()}}
-function prevSlide(){if(idx>0){idx--;upLB()}}
-function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+
+const CHAPTER_DATA = {
+  1: {
+    title: "فصل ۱: فیزیک و اندازه‌گیری",
+    slidesKey: "chapter1",
+    simType: "none",
+    quiz: [
+      { q: "یکای SI جرم کدام است؟", options: ["کیلوگرم", "نیوتن", "ژول", "پاسکال"], correct: 0, explain: "کیلوگرم یکای اصلی جرم در SI است." },
+      { q: "چگالی جسمی با جرم ۲۰۰ گرم و حجم ۵۰ سانتی‌متر مکعب چند کیلوگرم بر متر مکعب است؟", options: ["۴۰۰۰", "۴۰۰", "۴", "۲۵۰۰"], correct: 0, explain: "۰٫۲kg ÷ ۵۰×۱۰⁻⁶m³ = ۴۰۰۰ kg/m³" }
+    ]
+  },
+  2: {
+    title: "فصل ۲: ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)",
+    slidesKey: "chapter2",
+    simType: "pressure",
+    quiz: [
+      { q: "فشار در شاره ساکن به چه چیزهایی بستگی دارد؟", options: ["جرم کل شاره", "عمق h، چگالی ρ و فشار سطح P₀", "شکل ظرف", "رنگ مایع"], correct: 1, explain: "طبق P = P₀ + ρgh فشار فقط به عمق، چگالی و فشار سطح بستگی دارد و شکل ظرف اثری ندارد." },
+      { q: "پنجره‌ای به مساحت 0.50 m² در فشار 9.0×10⁵ Pa. نیروی وارد بر آن چقدر است؟", options: ["4.5×10⁵ N", "9.0×10⁵ N", "1.8×10⁶ N", "4.5×10⁴ N"], correct: 0, explain: "F = P × A = 9.0×10⁵ × 0.50 = 4.5×10⁵ N" },
+      { q: "در لوله U شکل، ارتفاع آب 34cm است. اختلاف ارتفاع جیوه چقدر است؟ (ρ_Hg=13600)", options: ["34 cm", "10 cm", "2.5 cm", "0.25 cm"], correct: 2, explain: "13600 h_m = 1000×34 ⇒ h_m = 2.5 cm" },
+      { q: "در کدام حالت مایع در لوله مویین بالا می‌رود و منیسک مقعر دارد؟", options: ["جیوه، چون همچسبی بیشتر است", "آب، چون دگرچسبی (آب-شیشه) بیشتر از همچسبی است", "جیوه، چون دگرچسبی بیشتر است", "آب، چون همچسبی بیشتر است"], correct: 1, explain: "در آب دگرچسبی بیشتر است، پس بالا می‌رود و منیسک U-شکل می‌شود." }
+    ]
+  },
+  3: {
+    title: "فصل ۳: کار و انرژی و توان",
+    slidesKey: "chapter3",
+    simType: "none",
+    quiz: [
+      { q: "کار نیروی ۱۰ نیوتن در جابه‌جایی ۲ متر در جهت نیرو چقدر است؟", options: ["۲۰ ژول", "۵ ژول", "۱۲ ژول", "۸ ژول"], correct: 0, explain: "W = F × d = 10 × 2 = 20 J" },
+      { q: "توان دستگاهی که ۶۰۰ ژول کار را در ۵ ثانیه انجام می‌دهد چقدر است؟", options: ["۱۲۰ وات", "۳۰۰۰ وات", "۶۰۵ وات", "۳ وات"], correct: 0, explain: "P = W / t = 600 / 5 = 120 W" }
+    ]
+  },
+  4: {
+    title: "فصل ۴: دما و گرما",
+    slidesKey: "chapter4",
+    simType: "ch4",
+    quiz: [
+      { q: "در کدام حالت همرفت و اختلاط رخ می‌دهد؟", options: ["آب گرم پایین، سرد بالا", "آب سرد پایین، گرم بالا", "هر دو", "هیچ‌کدام"], correct: 0, explain: "آب گرم سبک بالا می‌رود و آب سرد سنگین پایین می‌آید." },
+      { q: "چرا در حالت آب سرد پایین، همرفت متوقف می‌شود؟", options: ["آب گرم چگال‌تر می‌شود", "لایه سرد سنگین پایین می‌ماند و آب گرم بالا نمی‌تواند پایین بیاید", "دما سریع یکسان می‌شود", "فشار مانع می‌شود"], correct: 1, explain: "پایداری لایه‌بندی مانع جریان همرفت می‌شود." },
+      { q: "وارونگی دما چیست؟", options: ["سرد بالا، گرم پایین", "گرم بالا، سرد پایین", "دمای یکسان", "هوای مرطوب بالا"], correct: 1, explain: "در وارونگی، لایه گرم روی لایه سرد قرار می‌گیرد." },
+      { q: "نتیجه اصلی وارونگی دما در شهرها؟", options: ["باران شدید", "توقف همرفت و محبوس شدن آلاینده‌ها", "باد شدید", "کاهش دما در ارتفاع"], correct: 1, explain: "سقف گرم مانع بالا رفتن دود و آلودگی می‌شود." }
+    ]
+  }
+};
+
+let currentChapterNum = 1;
+let currentSlides = [];
+let currentSlideIdx = 0;
+let activeRaf = null;
+let playingConv = false, playingInv = false;
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function stopAllSims() {
+  if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+  playingConv = false;
+  playingInv = false;
+}
+
+function openChapter(n) {
+  stopAllSims();
+  currentChapterNum = n;
+  const data = CHAPTER_DATA[n];
+  document.getElementById('chapterTitle').textContent = data.title;
+
+  // اسلایدها
+  const manifest = window.IMAGE_MANIFEST || {};
+  currentSlides = manifest[data.slidesKey] || [];
+  currentSlideIdx = 0;
+  renderLessonView();
+
+  // شبیه‌ساز
+  renderSimulator(n);
+
+  // آزمون
+  renderQuiz(n);
+
+  // برگرداندن به تب درس‌نامه
+  const tabs = document.querySelectorAll('#viewChapter .tabs button');
+  tabs.forEach((b,i) => b.classList.toggle('active', i===0));
+  document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
+  document.getElementById('ch-lesson').classList.add('active');
+
+  showView('viewChapter');
+}
+
+function goHome() {
+  stopAllSims();
+  closeLightbox();
+  showView('viewHome');
+}
+
+function switchChapterTab(tab, btn) {
+  stopAllSims();
+  document.querySelectorAll('#viewChapter .tabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
+  document.getElementById('ch-' + tab).classList.add('active');
+}
+
+/* ---------- درس‌نامه اسلایدی ---------- */
+function renderLessonView() {
+  const area = document.getElementById('lessonView');
+  if (!currentSlides.length) {
+    area.innerHTML = '<div class="empty-note">📷 هنوز اسلایدی برای این فصل در پوشه pdfs/chapter' + currentChapterNum + ' آپلود نشده است.</div>';
+    return;
+  }
+  area.innerHTML = `
+    <div class="slide-card">
+      <div class="slide-num" id="slideCounter"></div>
+      <img id="currentSlideImg" src="" onclick="openLightbox()">
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn nav-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
+      <button class="nav-btn nav-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
+    </div>
+  `;
+  updateSlideView();
+}
+
+function updateSlideView() {
+  if (!currentSlides.length) return;
+  const img = document.getElementById('currentSlideImg');
+  const counter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  if (img) img.src = currentSlides[currentSlideIdx];
+  if (counter) counter.textContent = 'اسلاید ' + (currentSlideIdx + 1) + ' از ' + currentSlides.length;
+  if (prevBtn) prevBtn.disabled = (currentSlideIdx === 0);
+  if (nextBtn) nextBtn.disabled = (currentSlideIdx === currentSlides.length - 1);
+
+  // لایت‌باکس اگر باز بود
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCounter = document.getElementById('lbCounter');
+  if (lbImg) lbImg.src = currentSlides[currentSlideIdx];
+  if (lbCounter) lbCounter.textContent = (currentSlideIdx + 1) + ' / ' + currentSlides.length;
+}
+
+function nextSlide() {
+  if (currentSlideIdx < currentSlides.length - 1) {
+    currentSlideIdx++;
+    updateSlideView();
+  }
+}
+function prevSlide() {
+  if (currentSlideIdx > 0) {
+    currentSlideIdx--;
+    updateSlideView();
+  }
+}
+function openLightbox() {
+  if (!currentSlides.length) return;
+  updateSlideView();
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+// سوایپ
+let touchStartX = 0;
+document.getElementById('viewChapter').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+document.getElementById('viewChapter').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  }
+});
+
+/* ---------- شبیه‌سازها ---------- */
+function renderSimulator(n) {
+  stopAllSims();
+  const area = document.getElementById('simArea');
+  const type = CHAPTER_DATA[n].simType;
+
+  if (type === 'none') {
+    area.innerHTML = '<div class="empty-note">⚗️ شبیه‌ساز این فصل به‌زودی اضافه می‌شود.</div>';
+    return;
+  }
+  if (type === 'pressure') {
+    initPressureSim(area);
+    return;
+  }
+  if (type === 'ch4') {
+    initCh4SimSelector(area);
+    return;
+  }
+}
+
+/* شبیه‌ساز فشار در شاره‌ها */
+function initPressureSim(area) {
+  area.innerHTML = `
+    <div class="mode-switch">
+      <button class="mode-btn active-b" id="btnPrsSub">🌊 عمق و فشار</button>
+      <button class="mode-btn" id="btnPrsVessels">🏺 ظروف مرتبطه</button>
+      <button class="mode-btn" id="btnPrsU">🧪 لوله U شکل</button>
+    </div>
+    <div class="canvas-box"><canvas id="prsCanvas" width="680" height="390"></canvas></div>
+    <div class="slider-box">
+      <div class="slider-label"><span id="prsSliderTitle">📏 عمق (h)</span><span id="prsSliderVal">10 m</span></div>
+      <input type="range" id="prsRange" min="1" max="20" step="1" value="10">
+    </div>
+    <div class="sim-status" id="prsStatus">فشار با عمق زیاد می‌شود: P = P₀ + ρgh</div>
+  `;
+  const prsCanvas = document.getElementById('prsCanvas');
+  const prsCtx = prsCanvas.getContext('2d');
+  const prsRange = document.getElementById('prsRange');
+  const prsSliderTitle = document.getElementById('prsSliderTitle');
+  const prsSliderVal = document.getElementById('prsSliderVal');
+  let prsMode = 'sub';
+
+  function drawPrs() {
+    prsCtx.clearRect(0,0,prsCanvas.width,prsCanvas.height);
+    const val = parseFloat(prsRange.value);
+    if (prsMode === 'sub') {
+      prsSliderTitle.textContent = '📏 عمق (h)';
+      prsSliderVal.textContent = val + ' m';
+      const P0 = 1.01e5, rho = 1000, g = 9.8;
+      const P = P0 + rho*g*val; const A = 0.50; const F = P*A;
+      const grad = prsCtx.createLinearGradient(0,0,0,prsCanvas.height);
+      grad.addColorStop(0,'#38bdf8'); grad.addColorStop(1,'#0369a1');
+      prsCtx.fillStyle = grad; prsCtx.fillRect(0,0,prsCanvas.width,prsCanvas.height);
+      prsCtx.fillStyle = 'rgba(255,255,255,0.25)'; prsCtx.fillRect(0,0,prsCanvas.width,18);
+      const subY = 70 + (val/20)*220;
+      prsCtx.fillStyle = '#facc15'; prsCtx.strokeStyle = '#ca8a04'; prsCtx.lineWidth = 3;
+      prsCtx.beginPath(); prsCtx.roundRect(240,subY,200,70,35); prsCtx.fill(); prsCtx.stroke();
+      prsCtx.fillStyle = '#bae6fd'; prsCtx.beginPath(); prsCtx.arc(310,subY+35,22,0,Math.PI*2); prsCtx.fill(); prsCtx.stroke();
+      prsCtx.fillStyle = '#fff'; prsCtx.font = 'bold 15px Vazirmatn, sans-serif'; prsCtx.textAlign = 'center';
+      prsCtx.fillText('🌊 عمق: ' + val + ' متر', 340, 36);
+      prsCtx.font = 'bold 14px Vazirmatn, sans-serif';
+      prsCtx.fillText(`P = ${(P/1e5).toFixed(2)} × 10⁵ Pa`, 340, 340);
+      prsCtx.fillText(`نیرو روی پنجره (A=0.5m²): F = ${(F/1e5).toFixed(2)} × 10⁵ N`, 340, 365);
+    } else if (prsMode === 'vessels') {
+      prsSliderTitle.textContent = '📏 ارتفاع مایع';
+      prsSliderVal.textContent = (val*5) + ' cm';
+      prsCtx.fillStyle = '#eef7fc'; prsCtx.fillRect(0,0,prsCanvas.width,prsCanvas.height);
+      const bottomY = 320; const hPx = 40 + val*8; const liqTop = bottomY - hPx;
+      const drawVessel = (x,y,w,h,r) => { prsCtx.fillStyle='rgba(255,255,255,0.6)'; prsCtx.strokeStyle='#7cb8dc'; prsCtx.lineWidth=3; prsCtx.beginPath(); prsCtx.roundRect(x,y,w,h,r); prsCtx.fill(); prsCtx.stroke(); };
+      drawVessel(90,80,100,bottomY-80,14);
+      prsCtx.strokeStyle = '#7cb8dc'; prsCtx.lineWidth = 3;
+      prsCtx.beginPath(); prsCtx.roundRect(270,90,90,80,12); prsCtx.roundRect(300,170,90,80,12); prsCtx.roundRect(270,250,120,70,12); prsCtx.stroke();
+      prsCtx.beginPath(); prsCtx.moveTo(510,100); prsCtx.lineTo(590,100); prsCtx.lineTo(630,bottomY); prsCtx.lineTo(470,bottomY); prsCtx.closePath(); prsCtx.fillStyle='rgba(255,255,255,0.6)'; prsCtx.fill(); prsCtx.stroke();
+      prsCtx.fillStyle = 'rgba(244,114,182,0.55)';
+      prsCtx.fillRect(93,liqTop,94,bottomY-liqTop);
+      prsCtx.fillRect(273,liqTop,114,bottomY-liqTop);
+      const ratio = (bottomY-liqTop)/(bottomY-100);
+      prsCtx.beginPath(); prsCtx.moveTo(510-ratio*40,liqTop); prsCtx.lineTo(590+ratio*40,liqTop); prsCtx.lineTo(630,bottomY); prsCtx.lineTo(470,bottomY); prsCtx.closePath(); prsCtx.fill();
+      const depthLineY = liqTop + 40;
+      prsCtx.strokeStyle = '#1e3a5f'; prsCtx.setLineDash([6,5]); prsCtx.lineWidth = 2;
+      prsCtx.beginPath(); prsCtx.moveTo(70,depthLineY); prsCtx.lineTo(630,depthLineY); prsCtx.stroke(); prsCtx.setLineDash([]);
+      [140,330,550].forEach((px,idx) => {
+        prsCtx.fillStyle = '#1e3a5f'; prsCtx.beginPath(); prsCtx.arc(px,depthLineY,6,0,Math.PI*2); prsCtx.fill();
+        prsCtx.fillStyle = '#fff'; prsCtx.font = 'bold 13px Vazirmatn, sans-serif'; prsCtx.textAlign='center';
+        prsCtx.fillText(['A','B','C'][idx], px, depthLineY-12);
+      });
+      prsCtx.fillStyle = '#1e3a5f'; prsCtx.font = 'bold 14px Vazirmatn, sans-serif'; prsCtx.textAlign = 'center';
+      prsCtx.fillText('ظروف مرتبطه: در عمق یکسان، فشار یکسان است', 340, 36);
+      prsCtx.fillText('شکل ظرف در فشار اثری ندارد!', 340, 365);
+    } else {
+      prsSliderTitle.textContent = '📏 ارتفاع آب (h_w)';
+      prsSliderVal.textContent = (val*2.5) + ' cm';
+      prsCtx.fillStyle = '#eef7fc'; prsCtx.fillRect(0,0,prsCanvas.width,prsCanvas.height);
+      const hw = val*2.5; const hm = (1000/13600)*hw;
+      const centerX = 340, topY = 60, botY = 310, tubeW = 90;
+      prsCtx.strokeStyle = '#94a3b8'; prsCtx.lineWidth = 4; prsCtx.fillStyle = 'rgba(255,255,255,0.5)';
+      prsCtx.beginPath();
+      prsCtx.roundRect(centerX-160,topY,tubeW,botY-topY,10);
+      prsCtx.roundRect(centerX+70,topY,tubeW,botY-topY,10);
+      prsCtx.fill(); prsCtx.stroke();
+      const hgTopLeft = botY - 80 - hm*2; const hgTopRight = botY - 80;
+      prsCtx.fillStyle = '#94a3b8';
+      prsCtx.fillRect(centerX-158,hgTopLeft,tubeW-4,botY-hgTopLeft);
+      prsCtx.fillRect(centerX+72,hgTopRight,tubeW-4,botY-hgTopRight);
+      prsCtx.fillRect(centerX-158,botY-20,320,30);
+      const waterHpx = hw*3; const waterTop = hgTopRight - waterHpx;
+      prsCtx.fillStyle = 'rgba(59,130,246,0.65)'; prsCtx.fillRect(centerX+72,waterTop,tubeW-4,waterHpx);
+      const lineY = hgTopRight;
+      prsCtx.strokeStyle = '#1e3a5f'; prsCtx.setLineDash([6,5]); prsCtx.lineWidth = 2;
+      prsCtx.beginPath(); prsCtx.moveTo(centerX-175,lineY); prsCtx.lineTo(centerX+175,lineY); prsCtx.stroke(); prsCtx.setLineDash([]);
+      prsCtx.fillStyle = '#1e3a5f';
+      prsCtx.beginPath(); prsCtx.arc(centerX-115,lineY,6,0,Math.PI*2); prsCtx.fill();
+      prsCtx.beginPath(); prsCtx.arc(centerX+115,lineY,6,0,Math.PI*2); prsCtx.fill();
+      prsCtx.fillStyle = '#fff'; prsCtx.font = 'bold 13px Vazirmatn, sans-serif'; prsCtx.textAlign = 'center';
+      prsCtx.fillText('A',centerX-115,lineY-12); prsCtx.fillText('B',centerX+115,lineY-12);
+      prsCtx.fillStyle = '#1e3a5f'; prsCtx.font = 'bold 14px Vazirmatn, sans-serif';
+      prsCtx.fillText('🧪 لوله U شکل: جیوه و آب', 340, 32);
+      prsCtx.font = 'bold 13px Vazirmatn, sans-serif';
+      prsCtx.fillText(`آب: ${hw.toFixed(1)} cm | اختلاف جیوه: h_m = ${hm.toFixed(2)} cm`, 340, 365);
+      prsCtx.fillText('P_A = P_B ← ρ_m h_m = ρ_w h_w', 340, 388);
+    }
+  }
+
+  document.getElementById('btnPrsSub').addEventListener('click', () => {
+    prsMode = 'sub'; document.getElementById('btnPrsSub').classList.add('active-b');
+    document.getElementById('btnPrsVessels').classList.remove('active-inv');
+    document.getElementById('btnPrsU').classList.remove('active-pink');
+    prsRange.min = 1; prsRange.max = 20; prsRange.value = 10; drawPrs();
+  });
+  document.getElementById('btnPrsVessels').addEventListener('click', () => {
+    prsMode = 'vessels'; document.getElementById('btnPrsVessels').classList.add('active-inv');
+    document.getElementById('btnPrsSub').classList.remove('active-b');
+    document.getElementById('btnPrsU').classList.remove('active-pink');
+    prsRange.min = 1; prsRange.max = 20; prsRange.value = 10; drawPrs();
+  });
+  document.getElementById('btnPrsU').addEventListener('click', () => {
+    prsMode = 'u'; document.getElementById('btnPrsU').classList.add('active-pink');
+    document.getElementById('btnPrsSub').classList.remove('active-b');
+    document.getElementById('btnPrsVessels').classList.remove('active-inv');
+    prsRange.min = 2; prsRange.max = 20; prsRange.value = 13; drawPrs();
+  });
+  prsRange.addEventListener('input', drawPrs);
+  drawPrs();
+}
+
+/* شبیه‌ساز فصل ۴: همرفت و وارونگی */
+function initCh4SimSelector(area) {
+  area.innerHTML = `
+    <div class="mode-switch">
+      <button class="mode-btn active-a" id="btnCh4Conv">🧪 بطری‌های جادویی (همرفت)</button>
+      <button class="mode-btn" id="btnCh4Inv">🌫️ وارونگی هوا</button>
+    </div>
+    <div id="ch4SimContent"></div>
+  `;
+  document.getElementById('btnCh4Conv').addEventListener('click', () => {
+    document.getElementById('btnCh4Conv').classList.add('active-a');
+    document.getElementById('btnCh4Inv').classList.remove('active-inv');
+    stopAllSims();
+    initConvectionSim(document.getElementById('ch4SimContent'));
+  });
+  document.getElementById('btnCh4Inv').addEventListener('click', () => {
+    document.getElementById('btnCh4Inv').classList.add('active-inv');
+    document.getElementById('btnCh4Conv').classList.remove('active-a');
+    stopAllSims();
+    initInversionSim(document.getElementById('ch4SimContent'));
+  });
+  // پیش‌فرض: همرفت
+  initConvectionSim(document.getElementById('ch4SimContent'));
+}
+
+/* شبیه‌ساز بطری‌های جادویی (همرفت) */
+function initConvectionSim(container) {
+  container.innerHTML = `
+    <div class="mode-switch">
+      <button class="mode-btn active-a" id="btnModeA">🔥 حالت الف: گرم پایین</button>
+      <button class="mode-btn" id="btnModeB">❄️ حالت ب: سرد پایین</button>
+    </div>
+    <div class="canvas-box"><canvas id="simCanvas" width="680" height="460"></canvas></div>
+    <div class="mix-bar-wrap" id="mixBarWrap"><div class="mix-bar" id="mixBar"></div><div class="mix-bar-label" id="mixBarLabel">میزان اختلاط: ۰٪</div></div>
+    <div class="sim-controls">
+      <button class="btn-candy btn-play" id="playBtn">▶ شروع آزمایش</button>
+      <button class="btn-candy btn-reset" id="resetBtn">↺ بازنشانی</button>
+    </div>
+    <div class="sim-status" id="simStatus">حالت الف: آب گرم پایین است و آماده بالا رفتن...</div>
+  `;
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  const topBottle = { x:240, y:55, w:200, h:155 };
+  const botBottle = { x:240, y:250, w:200, h:155 };
+  let mode = 'A', particles = [], mixProgress = 0;
+
+  const COL = { hotLight:'#ffb3b3', hotDark:'#ff5c5c', coldLight:'#bfe4ff', coldDark:'#60b0ff', mixLight:'#d8b4fe', mixDark:'#a855f7' };
+
+  function hexToRgb(hex){ const num=parseInt(hex.replace('#',''),16); return {r:(num>>16)&255,g:(num>>8)&255,b:num&255}; }
+  function lerpColor(c1,c2,t){ const a=hexToRgb(c1),b=hexToRgb(c2); return `rgb(${Math.round(a.r+(b.r-a.r)*t)},${Math.round(a.g+(b.g-a.g)*t)},${Math.round(a.b+(b.b-a.b)*t)})`; }
+
+  function initParticles() {
+    particles = [];
+    for (let i=0; i<45; i++) {
+      const isHot = i < 22; let y;
+      if (mode === 'A') y = isHot ? botBottle.y+30+Math.random()*(botBottle.h-40) : topBottle.y+30+Math.random()*(topBottle.h-40);
+      else y = isHot ? topBottle.y+30+Math.random()*(topBottle.h-40) : botBottle.y+30+Math.random()*(botBottle.h-40);
+      particles.push({ x: topBottle.x+25+Math.random()*(topBottle.w-50), y, vx:(Math.random()-.5)*.8, vy:(Math.random()-.5)*.8, type:isHot?'hot':'cold', r:6+Math.random()*3 });
+    }
+  }
+
+  function drawBottle(bottle,cTop,cBot,label) {
+    const {x,y,w,h}=bottle, r=18;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
+    ctx.fillStyle='rgba(255,255,255,.55)'; ctx.fill();
+    ctx.strokeStyle='#7cb8dc'; ctx.lineWidth=3; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x+6,y+6,w-12,h-12,r-4); ctx.clip();
+    const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,cTop); g.addColorStop(1,cBot);
+    ctx.fillStyle=g; ctx.fillRect(x,y,w,h); ctx.restore();
+    ctx.fillStyle='#1e3a5f'; ctx.font='bold 14px Vazirmatn, sans-serif'; ctx.textAlign='center';
+    ctx.fillText(label, x+w/2, y-10);
+  }
+
+  function drawNeck() {
+    ctx.fillStyle='#e5e7eb'; ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(315,205,50,50,8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#d6b98c'; ctx.beginPath(); ctx.roundRect(305,218,70,16,6); ctx.fill(); ctx.stroke();
+    const gy=430; ctx.fillStyle='#b7e4c7'; ctx.beginPath(); ctx.roundRect(90,gy,500,24,12); ctx.fill();
+    ctx.strokeStyle='#74c69d'; ctx.stroke();
+    ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.fillText('🌱',140,gy+4); ctx.fillText('🌿',510,gy+4);
+  }
+
+  function drawParticles() {
+    particles.forEach(p => {
+      const base = p.type==='hot' ? lerpColor(COL.hotDark,COL.mixDark,mixProgress) : lerpColor(COL.coldDark,COL.mixDark,mixProgress);
+      const hi = p.type==='hot' ? lerpColor(COL.hotLight,COL.mixLight,mixProgress) : lerpColor(COL.coldLight,COL.mixLight,mixProgress);
+      const grd = ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,p.r);
+      grd.addColorStop(0,hi); grd.addColorStop(1,base);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=grd; ctx.fill();
+    });
+  }
+
+  function drawArrow(x1,y1,x2,y2,color,text) {
+    ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath(); ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-12*Math.cos(a-Math.PI/6), y2-12*Math.sin(a-Math.PI/6));
+    ctx.lineTo(x2-12*Math.cos(a+Math.PI/6), y2-12*Math.sin(a+Math.PI/6));
+    ctx.closePath(); ctx.fill();
+    ctx.font='bold 12px Vazirmatn, sans-serif'; ctx.textAlign='center';
+    ctx.fillText(text,(x1+x2)/2,(y1+y2)/2-10);
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if (mode==='A') {
+      const tT=lerpColor(COL.coldLight,COL.mixLight,mixProgress), tB=lerpColor(COL.coldDark,COL.mixDark,mixProgress);
+      const bT=lerpColor(COL.hotLight,COL.mixLight,mixProgress), bB=lerpColor(COL.hotDark,COL.mixDark,mixProgress);
+      const mixed=mixProgress>.85;
+      drawBottle(topBottle,tT,tB,mixed?'💜 مایع مخلوط‌شده':'آب سرد (آبی)');
+      drawBottle(botBottle,bT,bB,mixed?'💜 مایع مخلوط‌شده':'آب گرم (قرمز)');
+    } else {
+      drawBottle(topBottle,COL.hotLight,COL.hotDark,'آب گرم (قرمز)');
+      drawBottle(botBottle,COL.coldLight,COL.coldDark,'آب سرد (آبی)');
+    }
+    drawNeck(); drawParticles();
+    if (playingConv) {
+      if (mode==='A') {
+        drawArrow(400,330,400,130,'#ef4444','آب گرم بالا می‌رود');
+        drawArrow(280,130,280,330,'#3b82f6','آب سرد پایین می‌آید');
+      } else {
+        ctx.fillStyle='#64748b'; ctx.font='bold 13px Vazirmatn, sans-serif'; ctx.textAlign='center';
+        ctx.fillText('🚫 بدون جریان همرفت', 340, 235);
+      }
+    }
+    ctx.fillStyle = mode==='A' ? '#b91c1c' : '#1d4ed8';
+    ctx.font='bold 15px Vazirmatn, sans-serif'; ctx.textAlign='center';
+    let title;
+    if (mode==='A') {
+      if (mixProgress>=1) title='✅ اختلاط کامل شد! دو مایع یکنواخت شده‌اند';
+      else if (playingConv) title='🔥 همرفت فعال: آب‌ها در حال اختلاط هستند';
+      else title='حالت الف: گرم پایین، سرد بالا';
+    } else {
+      title = playingConv ? '❄️ پایدار: آب‌ها جدا مانده‌اند (بدون همرفت)' : 'حالت ب: سرد پایین، گرم بالا';
+    }
+    ctx.fillText(title, canvas.width/2, 32);
+  }
+
+  function updateUI() {
+    const wrap=document.getElementById('mixBarWrap'), bar=document.getElementById('mixBar'), label=document.getElementById('mixBarLabel'), status=document.getElementById('simStatus');
+    if (mode==='A' && (playingConv || mixProgress>0)) {
+      wrap.style.display='block';
+      const pct=Math.round(mixProgress*100);
+      bar.style.width=pct+'%'; label.textContent='میزان اختلاط: '+pct+'٪';
+      if (pct>=100) status.textContent='✅ اختلاط کامل شد! هر دو بطری بنفش یکنواخت شده‌اند.';
+      else if (playingConv) status.textContent=`🔥 همرفت در جریان است — اختلاط: ${pct}٪`;
+    } else wrap.style.display='none';
+  }
+
+  function update() {
+    if (!playingConv) return;
+    const sf = mode==='A' ? 1.6 : .3;
+    particles.forEach(p => {
+      if (mode==='A') {
+        if (p.type==='hot') { p.vy-=.05; if (p.y<topBottle.y+20) { p.x+=(p.x<340?2:-2)*.6; p.vy+=.08; } p.vx+=Math.sin(Date.now()/500+p.x)*.05; }
+        else { p.vy+=.05; if (p.y>botBottle.y+botBottle.h-25) { p.x+=(p.x<340?2:-2)*.6; p.vy-=.08; } p.vx+=Math.cos(Date.now()/500+p.x)*.05; }
+      } else { p.vx+=(Math.random()-.5)*.15; p.vy+=(Math.random()-.5)*.15; }
+      p.vx=Math.max(-2,Math.min(2,p.vx)); p.vy=Math.max(-1.8,Math.min(1.8,p.vy));
+      p.x+=p.vx*sf; p.y+=p.vy*sf;
+      if (mode==='A') {
+        if (p.x<topBottle.x+14) { p.x=topBottle.x+14; p.vx*=-1; }
+        if (p.x>topBottle.x+topBottle.w-14) { p.x=topBottle.x+topBottle.w-14; p.vx*=-1; }
+        if (p.y<topBottle.y+14) { p.y=topBottle.y+14; p.vy=Math.abs(p.vy); }
+        if (p.y>botBottle.y+botBottle.h-14) { p.y=botBottle.y+botBottle.h-14; p.vy=-Math.abs(p.vy); }
+      } else {
+        const b = p.type==='hot' ? topBottle : botBottle;
+        if (p.x<b.x+14) { p.x=b.x+14; p.vx*=-1; }
+        if (p.x>b.x+b.w-14) { p.x=b.x+b.w-14; p.vx*=-1; }
+        if (p.y<b.y+14) { p.y=b.y+14; p.vy*=-1; }
+        if (p.y>b.y+b.h-14) { p.y=b.y+b.h-14; p.vy*=-1; }
+      }
+    });
+    if (mode==='A') { mixProgress=Math.min(1,mixProgress+.005); updateUI(); }
+  }
+
+  function loop() {
+    update(); draw();
+    if (playingConv) activeRaf = requestAnimationFrame(loop);
+  }
+
+  function setMode(m) {
+    mode=m; playingConv=false; mixProgress=0;
+    if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+    document.getElementById('btnModeA').classList.toggle('active-a', m==='A');
+    document.getElementById('btnModeB').classList.toggle('active-b', m==='B');
+    document.getElementById('playBtn').textContent='▶ شروع آزمایش';
+    initParticles(); draw(); updateUI();
+  }
+
+  document.getElementById('btnModeA').addEventListener('click',()=>setMode('A'));
+  document.getElementById('btnModeB').addEventListener('click',()=>setMode('B'));
+  document.getElementById('playBtn').addEventListener('click', ()=>{
+    playingConv=!playingConv;
+    document.getElementById('playBtn').textContent = playingConv ? '⏸ توقف' : '▶ ادامه آزمایش';
+    if (playingConv) { updateUI(); loop(); } else if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    playingConv=false; mixProgress=0; if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+    document.getElementById('playBtn').textContent='▶ شروع آزمایش';
+    initParticles(); draw(); updateUI();
+  });
+
+  initParticles(); draw();
+}
+
+/* شبیه‌ساز وارونگی هوا */
+function initInversionSim(container) {
+  container.innerHTML = `
+    <div class="mode-switch">
+      <button class="mode-btn active-b" id="btnInvNormal">🌤️ حالت عادی</button>
+      <button class="mode-btn" id="btnInvInversion">🏭 وارونگی دما</button>
+    </div>
+    <div class="canvas-box"><canvas id="invCanvas" width="680" height="460"></canvas></div>
+    <div class="sim-controls">
+      <button class="btn-candy btn-play" id="invPlayBtn">▶ شروع شبیه‌سازی</button>
+      <button class="btn-candy btn-reset" id="invResetBtn">↺ بازنشانی</button>
+    </div>
+    <div class="sim-status" id="invStatus">حالت عادی: دود کارخانه بالا می‌رود و پخش می‌شود.</div>
+  `;
+  const invCanvas = document.getElementById('invCanvas');
+  const invCtx = invCanvas.getContext('2d');
+  let invMode = 'normal', invParticles = [], smoke = [], timeInv = 0;
+
+  function makeSmoke() {
+    return { x:200+(Math.random()-.5)*14, y:318+(Math.random()-.5)*8, vx:(Math.random()-.5)*.5, vy:-1-Math.random()*0.5, r:6+Math.random()*6, alpha:0.7 };
+  }
+
+  function initInv() {
+    invParticles=[]; smoke=[];
+    for (let i=0;i<40;i++) {
+      const isHot=i<20;
+      let y = invMode==='normal' ? (isHot?280+Math.random()*140:40+Math.random()*160) : (isHot?40+Math.random()*150:250+Math.random()*160);
+      invParticles.push({ x:40+Math.random()*600, y, vx:(Math.random()-.5)*.8, vy:(Math.random()-.5)*.8, type:isHot?'hot':'cold', r:5+Math.random()*3 });
+    }
+    for (let i=0;i<25;i++) smoke.push(makeSmoke());
+  }
+
+  function drawCity() {
+    const skyGrad=invCtx.createLinearGradient(0,0,0,340);
+    if (invMode==='normal') { skyGrad.addColorStop(0,'#bfe9ff'); skyGrad.addColorStop(1,'#e8f7ff'); }
+    else { skyGrad.addColorStop(0,'#fde6c8'); skyGrad.addColorStop(1,'#d9c2a3'); }
+    invCtx.fillStyle=skyGrad; invCtx.fillRect(0,0,invCanvas.width,340);
+    invCtx.fillStyle='#b7e4c7'; invCtx.beginPath(); invCtx.roundRect(0,340,invCanvas.width,120,16); invCtx.fill();
+    const buildings=[{x:40,y:240,w:55,h:100,c:'#94a3b8'},{x:110,y:200,w:60,h:140,c:'#cbd5e1'},{x:450,y:220,w:65,h:120,c:'#94a3b8'},{x:530,y:190,w:70,h:150,c:'#cbd5e1'}];
+    buildings.forEach(b=>{ invCtx.fillStyle=b.c; invCtx.fillRect(b.x,b.y,b.w,b.h); invCtx.fillStyle='#fde68a';
+      for (let wy=b.y+14; wy<b.y+b.h-14; wy+=22) for (let wx=b.x+10; wx<b.x+b.w-14; wx+=20) invCtx.fillRect(wx,wy,9,11); });
+    invCtx.fillStyle='#64748b'; invCtx.fillRect(180,295,90,45); invCtx.fillRect(230,260,16,40);
+    invCtx.fillStyle='#475569'; invCtx.fillRect(180,290,90,6);
+  }
+
+  function drawLayers() {
+    if (invMode==='inversion') {
+      invCtx.fillStyle='rgba(251,146,60,0.28)'; invCtx.beginPath(); invCtx.roundRect(20,70,640,120,20); invCtx.fill();
+      invCtx.strokeStyle='#fb923c'; invCtx.lineWidth=2; invCtx.setLineDash([8,6]); invCtx.stroke(); invCtx.setLineDash([]);
+      invCtx.fillStyle='#9a3412'; invCtx.font='bold 14px Vazirmatn, sans-serif'; invCtx.textAlign='center';
+      invCtx.fillText('🔥 لایه هوای گرم (سقف گرم)', 340, 92);
+      invCtx.fillStyle='rgba(96,165,250,0.18)'; invCtx.beginPath(); invCtx.roundRect(20,220,640,110,20); invCtx.fill();
+      invCtx.fillStyle='#1d4ed8'; invCtx.fillText('❄️ لایه هوای سرد نزدیک زمین', 340, 242);
+    } else {
+      invCtx.fillStyle='rgba(34,197,94,0.12)'; invCtx.beginPath(); invCtx.roundRect(20,70,640,260,20); invCtx.fill();
+      invCtx.fillStyle='#166534'; invCtx.font='bold 14px Vazirmatn, sans-serif'; invCtx.textAlign='center';
+      invCtx.fillText('🌤️ هوای گرم بالا می‌رود و هوای سرد پایین می‌آید', 340, 96);
+    }
+  }
+
+  function drawParticles() {
+    invParticles.forEach(p=>{ invCtx.beginPath(); invCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      invCtx.fillStyle = p.type==='hot' ? 'rgba(255,99,99,0.75)' : 'rgba(96,165,250,0.75)'; invCtx.fill(); });
+  }
+
+  function drawSmoke() {
+    smoke.forEach(s=>{
+      if (!playingInv) return;
+      if (invMode==='normal') {
+        s.vy-=0.015; s.vx+=(Math.random()-.5)*0.12; s.y+=s.vy; s.x+=s.vx;
+        if (s.y<60) s.alpha-=0.012;
+      } else {
+        if (s.y>205) { s.vy=-0.7; s.vx+=(Math.random()-.5)*0.25; }
+        else { s.vy=(Math.random()-.5)*0.1; s.vx+=(s.x<340?-0.06:0.06); }
+        s.y+=s.vy; s.x+=s.vx;
+        if (s.y<195) s.y=195+Math.random()*8;
+        if (s.x<30||s.x>650) s.vx*=-0.6;
+        if (s.y>240) { s.y=240; s.vy=-0.5; }
+      }
+      if (s.x<20) { s.x=20; s.vx*=-1; }
+      if (s.x>660) { s.x=660; s.vx*=-1; }
+      const grd=invCtx.createRadialGradient(s.x,s.y,1,s.x,s.y,s.r);
+      grd.addColorStop(0,`rgba(107,114,128,${s.alpha})`); grd.addColorStop(1,'rgba(107,114,128,0)');
+      invCtx.beginPath(); invCtx.arc(s.x,s.y,s.r,0,Math.PI*2); invCtx.fillStyle=grd; invCtx.fill();
+      if (invMode==='normal' && s.alpha<=0.05) Object.assign(s, makeSmoke());
+      if (invMode==='inversion' && s.y<=60) Object.assign(s, makeSmoke());
+    });
+  }
+
+  function drawInv() {
+    invCtx.clearRect(0,0,invCanvas.width,invCanvas.height);
+    drawCity(); drawLayers(); drawParticles(); drawSmoke();
+    invCtx.fillStyle = invMode==='inversion' ? '#9a3412' : '#166534';
+    invCtx.font='bold 15px Vazirmatn, sans-serif'; invCtx.textAlign='center';
+    invCtx.fillText(invMode==='inversion' ? '🏭 وارونگی دما: دود زیر سقف گرم محبوس شده است' : '🌤️ هوای عادی: دود بالا می‌رود و آلودگی پخش می‌شود', invCanvas.width/2, 28);
+  }
+
+  function updateInv() {
+    if (!playingInv) return;
+    timeInv+=0.016;
+    invParticles.forEach(p=>{
+      if (invMode==='normal') {
+        if (p.type==='hot') { p.vy-=0.04; if (p.y<60) { p.y=320; p.x=40+Math.random()*600; } }
+        else { p.vy+=0.04; if (p.y>380) { p.y=70; p.x=40+Math.random()*600; } }
+        p.vx+=Math.sin(timeInv+p.x*0.02)*0.04;
+      } else {
+        if (p.type==='hot') p.vy+=(150-p.y)*0.002; else p.vy+=(310-p.y)*0.002;
+        p.vx+=Math.cos(timeInv+p.y*0.02)*0.03;
+      }
+      p.vx=Math.max(-1.5,Math.min(1.5,p.vx)); p.vy=Math.max(-1.5,Math.min(1.5,p.vy));
+      p.x+=p.vx; p.y+=p.vy;
+      if (p.x<25) { p.x=25; p.vx*=-1; } if (p.x>655) { p.x=655; p.vx*=-1; }
+      if (invMode==='normal') {
+        if (p.y<55) { p.y=55; p.vy=Math.abs(p.vy); } if (p.y>370) { p.y=370; p.vy=-Math.abs(p.vy); }
+      } else {
+        if (p.type==='hot' && p.y>200) { p.y=200; p.vy=-Math.abs(p.vy); }
+        if (p.type==='hot' && p.y<60) { p.y=60; p.vy=Math.abs(p.vy); }
+        if (p.type==='cold' && p.y<240) { p.y=240; p.vy=Math.abs(p.vy); }
+        if (p.type==='cold' && p.y>370) { p.y=370; p.vy=-Math.abs(p.vy); }
+      }
+    });
+  }
+
+  function loopInv() {
+    updateInv(); drawInv();
+    if (playingInv) activeRaf = requestAnimationFrame(loopInv);
+  }
+
+  function setInvMode(m) {
+    invMode=m; playingInv=false;
+    if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+    document.getElementById('btnInvNormal').classList.toggle('active-b', m==='normal');
+    document.getElementById('btnInvInversion').classList.toggle('active-inv', m==='inversion');
+    document.getElementById('invPlayBtn').textContent='▶ شروع شبیه‌سازی';
+    initInv(); drawInv();
+  }
+
+  document.getElementById('btnInvNormal').addEventListener('click',()=>setInvMode('normal'));
+  document.getElementById('btnInvInversion').addEventListener('click',()=>setInvMode('inversion'));
+  document.getElementById('invPlayBtn').addEventListener('click',()=>{
+    playingInv=!playingInv;
+    document.getElementById('invPlayBtn').textContent = playingInv ? '⏸ توقف' : '▶ ادامه شبیه‌سازی';
+    if (playingInv) loopInv(); else if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+  });
+  document.getElementById('invResetBtn').addEventListener('click',()=>{
+    playingInv=false; if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+    document.getElementById('invPlayBtn').textContent='▶ شروع شبیه‌سازی';
+    initInv(); drawInv();
+  });
+
+  initInv(); drawInv();
+}
+
+/* ---------- آزمون ---------- */
+function renderQuiz(n) {
+  const area = document.getElementById('quizArea');
+  const list = CHAPTER_DATA[n].quiz || [];
+  area.innerHTML = '';
+  if (!list.length) {
+    area.innerHTML = '<div class="empty-note">✏️ آزمون این فصل به‌زودی اضافه می‌شود.</div>';
+    return;
+  }
+  list.forEach((q,i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.dataset.index = i;
+    let html = `<div class="q-title">${i+1}. ${q.q}</div>`;
+    q.options.forEach((opt,j) => {
+      html += `<label class="opt">
+        <input type="radio" name="q_${n}_${i}" value="${j}">
+        <span class="dot"></span>
+        <span>${opt}</span>
+      </label>`;
+    });
+    html += `<div class="fb" id="fb_${n}_${i}"></div>`;
+    card.innerHTML = html;
+    area.appendChild(card);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'btn-candy btn-play';
+  btn.style.width = '100%';
+  btn.textContent = '✓ تصحیح پاسخ‌ها';
+  btn.addEventListener('click', () => {
+    let score = 0;
+    list.forEach((q,i) => {
+      const selected = document.querySelector(`input[name="q_${n}_${i}"]:checked`);
+      const card = area.querySelector(`.quiz-card[data-index="${i}"]`);
+      const fb = document.getElementById(`fb_${n}_${i}`);
+      card.classList.remove('correct','wrong');
+      fb.classList.remove('ok','no','show');
+      if (!selected) {
+        fb.textContent = '⚠️ لطفاً یک گزینه انتخاب کنید.';
+        fb.classList.add('no','show');
+        return;
+      }
+      if (parseInt(selected.value) === q.correct) {
+        score++;
+        card.classList.add('correct');
+        fb.textContent = '✓ درست! ' + q.explain;
+        fb.classList.add('ok','show');
+      } else {
+        card.classList.add('wrong');
+        fb.textContent = '✗ نادرست. ' + q.explain;
+        fb.classList.add('no','show');
+      }
+    });
+    let box = area.querySelector('.score-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'score-box';
+      area.appendChild(box);
+    }
+    const pct = Math.round(score / list.length * 100);
+    box.textContent = `🌟 امتیاز شما: ${score} از ${list.length} (${pct}٪)`;
+    box.classList.add('show');
+  });
+  area.appendChild(btn);
+}
 </script>
 </body>
 </html>
