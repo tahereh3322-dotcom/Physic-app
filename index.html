@@ -3,49 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فیزیک دهم تجربی — مریم مولوی</title>
+<title>کافه فیزیک مولوی — فیزیک دهم تجربی</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;line-height:1.8;max-width:640px;margin:0 auto;min-height:100vh}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;line-height:1.8;max-width:640px;margin:0 auto;min-height:100vh}
 .view{display:none}.view.active{display:block;animation:popIn .3s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* صفحه اصلی */
-.hero{height:140px;background:linear-gradient(135deg,#d4ecfb,#fde2e4,#e2f7ef);display:flex;align-items:flex-end;justify-content:center;font-size:2.3rem;padding-bottom:10px}
-.credit{background:#d6eefc;text-align:center;padding:8px;font-size:.9rem;font-weight:800;border-bottom:2px solid #b8dcf5}
-.chapters-section{background:#fff9e6;padding:14px 14px 22px}
-.section-heading{font-size:1.05rem;font-weight:800;margin-bottom:12px;padding-right:10px;border-right:4px solid #f59e0b}
-.chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.chapter-card{border-radius:20px;padding:13px;min-height:115px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s}
-.chapter-card:active{transform:scale(.97)}
-.chapter-card .num{font-size:1rem;font-weight:800;opacity:.75}
-.chapter-card .title{font-size:.9rem;font-weight:700}
-.ch-1{background:#dceeff;color:#1d4ed8}
-.ch-2{background:#ffe4ec;color:#be185d}
-.ch-3{background:#dff5e1;color:#166534}
-.ch-4{background:#ede4ff;color:#6d28d9}
+/* ================= صفحه اسپلش (تصویر دوم کاربر) ================= */
+.splash-screen{
+  position:fixed;inset:0;z-index:600;
+  background:#071a2e;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .45s ease, visibility .45s ease;
+}
+.splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-bg-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+.splash-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,26,46,.15) 0%,rgba(7,26,46,.25) 60%,rgba(7,26,46,.88) 100%);
+}
+.splash-bottom{
+  position:relative;z-index:2;
+  margin-top:auto;width:100%;padding:18px 16px 26px;
+  text-align:center;color:#fff;
+}
+.splash-logo-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;
+}
+.splash-logo-mini{
+  width:46px;height:46px;border-radius:12px;object-fit:cover;
+  border:2px solid #f6c453;box-shadow:0 4px 12px rgba(0,0,0,.45);
+}
+.splash-welcome{
+  font-size:.92rem;font-weight:900;color:#ffe08a;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.splash-progress-wrap{
+  width:86%;max-width:360px;height:16px;margin:10px auto 6px;
+  background:rgba(255,255,255,.18);
+  border:1.5px solid rgba(255,224,138,.65);
+  border-radius:999px;overflow:hidden;position:relative;
+}
+.splash-progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#38bdf8,#facc15,#f59e0b);
+  border-radius:999px;
+  animation:splashLoad 2s ease-in-out forwards;
+}
+@keyframes splashLoad{0%{width:8%}60%{width:78%}100%{width:100%}}
+.splash-loading-text{
+  font-size:.78rem;font-weight:800;color:#e0f2fe;letter-spacing:1px;
+}
+.splash-skip{
+  position:absolute;top:14px;left:14px;z-index:3;
+  background:rgba(7,26,46,.65);color:#fff7d6;
+  border:1px solid rgba(255,224,138,.6);
+  border-radius:999px;padding:5px 12px;
+  font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer;
+}
 
-/* صفحه فصل */
-.book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:12px 11px 26px;margin:9px;position:relative;overflow:hidden}
-.back-btn{background:#fff;border:2px dashed #8cc4ea;color:#1e3a5f;border-radius:12px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:10px}
+/* ================= صفحه اصلی (کافه فیزیک مولوی) ================= */
+.cafe-hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,209,102,.26), transparent 55%),
+    linear-gradient(180deg,#071a2e 0%,#0d3050 55%,#134268 100%);
+  color:#fff;
+  padding:14px 14px 16px;
+  border-bottom:3px solid #f6c453;
+  overflow:hidden;
+  text-align:center;
+}
+.lights-row{
+  display:flex;justify-content:space-around;align-items:center;
+  margin:-4px -14px 10px;padding:0 8px;
+}
+.light-bulb{
+  width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff8d6,#ffd166 60%,#d97706);
+  box-shadow:0 0 12px 4px rgba(255,209,102,.75);
+  animation:glow 2.2s infinite alternate;
+}
+@keyframes glow{from{opacity:.75;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+
+.hero-top-row{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:10px;
+}
+.logo-badge{
+  width:78px;height:78px;flex-shrink:0;
+  border-radius:20px;
+  overflow:hidden;
+  border:2.5px solid #38bdf8;
+  box-shadow:0 0 20px rgba(56,189,248,.55), 0 4px 12px rgba(0,0,0,.45);
+  background:#0a2a4a;
+}
+.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.cafe-title{
+  font-size:1.55rem;font-weight:900;line-height:1.25;
+  color:#ffe08a;
+  text-shadow:0 2px 0 #b45309, 0 4px 14px rgba(0,0,0,.55);
+  text-align:right;
+}
+.cafe-sub{
+  font-size:.7rem;font-weight:800;letter-spacing:1.6px;
+  color:#93c5fd;margin-top:2px;text-align:right;
+}
+
+/* بنر تصویری صفحه اول در حالت عمودی (تصویر دوم کاربر) */
+.portrait-welcome-card{
+  position:relative;
+  margin:0 auto 12px;
+  max-width:520px;
+  border-radius:20px;
+  overflow:hidden;
+  border:2.5px solid #f6c453;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+  background:#071a2e;
+}
+.portrait-welcome-card img{
+  width:100%;height:230px;object-fit:cover;object-position:center 18%;
+  display:block;
+}
+.portrait-welcome-overlay{
+  position:absolute;inset:auto 0 0 0;
+  padding:24px 12px 9px;
+  background:linear-gradient(180deg,transparent,rgba(7,26,46,.92));
+  color:#fff7d6;font-size:.82rem;font-weight:800;text-align:center;
+}
+
+.credit{
+  background:linear-gradient(90deg,#0d3050,#164e7a,#0d3050);
+  color:#fde68a;
+  text-align:center;
+  padding:7px 10px;
+  font-size:.86rem;
+  font-weight:800;
+  border-bottom:2px solid #f6c453;
+}
+.chapters-section{background:#fff9e6;padding:12px 14px 24px;min-height:calc(100vh - 310px)}
+
+/* بنر گلدوزی Physics (تصویر سوم کاربر) */
+.chapters-banner{
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+  border:2.5px solid #1e3a5f;
+  box-shadow:0 5px 0 #d6c59a, 0 8px 18px rgba(0,0,0,.15);
+  margin-bottom:12px;
+  background:#0d2b4d;
+}
+.chapters-banner img{
+  width:100%;height:92px;object-fit:cover;object-position:center;
+  display:block;
+}
+
+.section-heading{
+  font-size:1.02rem;font-weight:900;margin-bottom:10px;
+  padding-right:10px;border-right:4px solid #f59e0b;color:#1e3a5f;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.section-heading span.sub{font-size:.74rem;font-weight:700;color:#b45309}
+.chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.chapter-card{
+  border-radius:20px;padding:13px;min-height:112px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  cursor:pointer;transition:transform .15s, box-shadow .15s;
+  border:2px solid rgba(255,255,255,.75);
+  box-shadow:0 4px 0 rgba(0,0,0,.08);
+}
+.chapter-card:active{transform:scale(.97)}
+.chapter-card .num{font-size:.96rem;font-weight:900;opacity:.85}
+.chapter-card .title{font-size:.88rem;font-weight:800;line-height:1.45}
+.ch-1{background:linear-gradient(145deg,#dceeff,#bfdbfe);color:#1d4ed8}
+.ch-2{background:linear-gradient(145deg,#ffe4ec,#fbcfe8);color:#be185d}
+.ch-3{background:linear-gradient(145deg,#dff5e1,#bbf7d0);color:#166534}
+.ch-4{background:linear-gradient(145deg,#ede4ff,#ddd6fe);color:#6d28d9}
+
+/* ================= صفحه فصل ================= */
+.book-frame{
+  background:linear-gradient(180deg,#e3f3fc,#cfeaf9);
+  border:3px dashed #a8d8f0;
+  border-radius:28px;
+  padding:48px 11px 26px;
+  margin:9px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* دکمه بازگشت شناور در هر دو حالت (عمودی و افقی) */
+.back-btn{
+  position:fixed;
+  top:10px;
+  right:10px;
+  z-index:300;
+  background:linear-gradient(180deg,#fff,#fef3c7);
+  border:2px solid #f59e0b;
+  color:#1e3a5f;
+  border-radius:999px;
+  padding:7px 14px;
+  font-family:inherit;
+  font-weight:900;
+  font-size:.82rem;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.back-btn:active{transform:scale(.95)}
+
 .cloud-title-wrap{text-align:center;margin-bottom:12px}
-.cloud-title{display:inline-block;background:#fff8e1;border:2.5px dashed #e6cf8b;padding:8px 18px;border-radius:999px;font-size:.95rem;font-weight:800;box-shadow:0 5px 0 #e2d3a8}
-.tabs{display:flex;gap:7px;background:rgba(255,255,255,.65);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px}
-.tabs button{flex:1;padding:8px 4px;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:#4a6b8a;border-radius:14px;cursor:pointer}
-.tabs button.active{background:linear-gradient(180deg,#fff3c4,#ffe380);color:#6b4e00;box-shadow:0 3px 0 #e6c34a}
+.cloud-title{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#5c3a1e,#3e2510);
+  border:2.5px solid #f6c453;
+  color:#ffe08a;
+  padding:6px 16px 6px 12px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:900;
+  box-shadow:0 4px 0 #b45309, 0 6px 14px rgba(0,0,0,.2);
+}
+.cloud-title img{
+  width:28px;height:28px;border-radius:8px;object-fit:cover;
+  border:1.5px solid #38bdf8;flex-shrink:0;
+}
+.tabs{
+  display:flex;gap:7px;
+  background:rgba(255,255,255,.72);
+  padding:5px;border-radius:20px;
+  border:2px dashed #8cc4ea;
+  margin-bottom:14px;z-index:150;
+}
+.tabs button{
+  flex:1;padding:8px 4px;border:none;background:transparent;
+  font-family:inherit;font-size:.8rem;font-weight:800;
+  color:#4a6b8a;border-radius:14px;cursor:pointer;
+}
+.tabs button.active{
+  background:linear-gradient(180deg,#fff3c4,#ffe380);
+  color:#6b4e00;box-shadow:0 3px 0 #e6c34a;
+}
 .section{display:none}.section.active{display:block;animation:popIn .3s ease}
 
 /* درس‌نامه اسلایدی */
 .slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:0 4px 0 #b8dcf5}
 .slide-card img{width:100%;display:block;border-radius:13px;cursor:zoom-in}
 .slide-num{font-size:.82rem;font-weight:800;color:#4a6b8a;padding:4px 8px 6px;text-align:center}
-.nav-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nav-btn{flex:1;padding:12px 8px;border:none;border-radius:16px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
-.nav-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00;box-shadow:0 5px 0 #d99e14}
-.nav-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26;box-shadow:0 5px 0 #2ea85c}
-.nav-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .empty-note{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:16px;padding:14px;font-size:.88rem;font-weight:700;text-align:center;color:#7c5600}
+
+/* دکمه‌های شناور قبلی/بعدی */
+.floating-slide-nav{
+  position:fixed;
+  bottom:16px;left:0;right:0;
+  display:flex;justify-content:space-between;
+  padding:0 16px;
+  pointer-events:none;
+  z-index:180;
+}
+.floating-slide-nav.hidden{display:none}
+.float-nav-btn{
+  pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-width:96px;height:48px;padding:0 16px;
+  border:none;border-radius:999px;
+  font-family:inherit;font-size:.95rem;font-weight:800;
+  cursor:pointer;transition:transform .12s,opacity .2s;
+  box-shadow:0 6px 18px rgba(0,0,0,0.22);
+}
+.float-nav-btn:active{transform:scale(.94)}
+.float-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00}
+.float-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26}
+.float-nav-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 
 /* شبیه‌ساز */
 .mode-switch{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
@@ -84,34 +316,188 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .score-box.show{display:block}
 
 /* لایت‌باکس */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;padding:10px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:400;padding:10px}
 .lightbox.show{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
-.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:42px;height:42px;font-size:1.2rem;font-weight:800;cursor:pointer;color:#1e3a5f}
+.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:46px;height:46px;font-size:1.25rem;font-weight:800;cursor:pointer;color:#1e3a5f;z-index:410;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .lb-close{top:14px;left:14px}.lb-prev{right:14px;top:50%;transform:translateY(-50%)}.lb-next{left:14px;top:50%;transform:translateY(-50%)}
 .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+
+/* ================= حالت افقی (Landscape) ================= */
+@media (orientation: landscape) {
+  body { max-width: 100%; padding: 0; }
+
+  /* اسپلش افقی */
+  .splash-bg-img { object-fit: cover; object-position: center 22%; }
+  .splash-bottom { padding: 8px 16px 12px; }
+  .splash-logo-row { display: none; }
+  .splash-progress-wrap { max-width: 280px; height: 13px; margin: 4px auto; }
+
+  /* صفحه اصلی فشرده‌تر در حالت افقی */
+  .cafe-hero {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 7px 14px; text-align: right;
+  }
+  .lights-row { display: none; }
+  .hero-top-row { margin-bottom: 0; gap: 10px; }
+  .logo-badge { width: 54px; height: 54px; border-radius: 14px; }
+  .cafe-title { font-size: 1.2rem; }
+  .cafe-sub { font-size: .6rem; margin-bottom: 0; }
+  .portrait-welcome-card { display: none; }
+  .credit { padding: 4px; font-size: .78rem; }
+  .chapters-section { padding: 8px 12px 12px; max-width: 860px; margin: 0 auto; min-height: auto; }
+  .chapters-banner { display: none; }
+  .section-heading { margin-bottom: 6px; font-size: .9rem; }
+  .chapters-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .chapter-card { min-height: 80px; padding: 9px; border-radius: 16px; }
+  .chapter-card .title { font-size: .78rem; }
+
+  /* صفحه فصل */
+  .book-frame {
+    margin: 5px 106px 5px 72px;
+    padding: 6px 8px 10px;
+    border-radius: 20px;
+  }
+  .back-btn {
+    position: fixed;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: .74rem;
+    z-index: 300;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  .cloud-title-wrap { margin-bottom: 5px; }
+  .cloud-title { font-size: .78rem; padding: 3px 12px 3px 8px; box-shadow: 0 2px 0 #b45309; }
+  .cloud-title img { width: 22px; height: 22px; }
+
+  /* تب‌ها در سمت راست عمودی */
+  .tabs {
+    position: fixed;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    flex-direction: column;
+    width: 94px;
+    padding: 6px 4px;
+    gap: 6px;
+    margin: 0;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    border-radius: 18px;
+    z-index: 170;
+  }
+  .tabs button { padding: 9px 4px; font-size: .74rem; line-height: 1.3; border-radius: 12px; }
+
+  /* دکمه‌های قبلی/بعدی در سمت چپ عمودی */
+  .floating-slide-nav {
+    bottom: auto;
+    top: 50%;
+    left: 6px;
+    right: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+    width: 62px;
+  }
+  .float-nav-btn {
+    width: 60px; height: 56px; padding: 0;
+    min-width: unset; flex-direction: column; gap: 1px;
+    font-size: .74rem; border-radius: 16px;
+  }
+
+  /* اسلاید و شبیه‌ساز */
+  .slide-card { padding: 4px; margin-bottom: 0; }
+  .slide-card img {
+    max-height: calc(100vh - 105px);
+    width: auto; max-width: 100%; margin: 0 auto; object-fit: contain;
+  }
+  .slide-num { padding: 2px 6px; font-size: .74rem; }
+  .canvas-box { padding: 4px; margin-bottom: 6px; }
+  canvas { max-height: 60vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .mode-switch { margin-bottom: 6px; }
+  .mode-btn { padding: 6px 4px; font-size: .74rem; }
+  .sim-status { padding: 5px 10px; font-size: .78rem; }
+}
 </style>
 </head>
 <body>
 
+<!-- صفحه اسپلش اولیه (تصویر دوم: انیشتین + نوار لودینگ) -->
+<div class="splash-screen" id="splashScreen" onclick="hideSplash()">
+  <img class="splash-bg-img" id="splashImg" src="splash.jpg" alt="کافه فیزیک مولوی" onerror="handleImgError(this,'splash')">
+  <div class="splash-overlay"></div>
+  <button class="splash-skip" onclick="event.stopPropagation();hideSplash()">رد کردن ⏭</button>
+  <div class="splash-bottom">
+    <div class="splash-logo-row">
+      <img class="splash-logo-mini" src="logo.jpg" alt="لوگو" onerror="handleImgError(this,'logo')">
+      <div class="splash-welcome">به دنیای جذاب فیزیک دهم خوش آمدید</div>
+    </div>
+    <div class="splash-progress-wrap"><div class="splash-progress-bar"></div></div>
+    <div class="splash-loading-text">Loading...</div>
+  </div>
+</div>
+
+<!-- صفحه اصلی کافه فیزیک مولوی -->
 <div class="view active" id="viewHome">
-  <div class="hero">🎓 🚗 📐 ⚗️</div>
+  <header class="cafe-hero">
+    <div class="lights-row" aria-hidden="true">
+      <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+      <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
+      <span class="light-bulb"></span>
+    </div>
+
+    <div class="hero-top-row">
+      <div class="logo-badge">
+        <img src="logo.jpg" alt="لوگوی کافه فیزیک مولوی" onerror="handleImgError(this,'logo')">
+      </div>
+      <div>
+        <h1 class="cafe-title">کافه فیزیک مولوی</h1>
+        <div class="cafe-sub">MOULAVI PHYSICS CAFE</div>
+      </div>
+    </div>
+
+    <!-- کارت خوش‌آمدگویی با تصویر دوم شما (فقط حالت عمودی) -->
+    <div class="portrait-welcome-card">
+      <img src="splash.jpg" alt="به دنیای جذاب فیزیک دهم خوش آمدید" onerror="handleImgError(this,'splash')">
+      <div class="portrait-welcome-overlay">☕ به دنیای جذاب فیزیک دهم خوش آمدید</div>
+    </div>
+  </header>
+
   <div class="credit">طراح و مدرس: مریم مولوی</div>
+
   <section class="chapters-section">
-    <div class="section-heading">فصل‌های کتاب</div>
+    <!-- بنر گلدوزی Physics (تصویر سوم شما) -->
+    <div class="chapters-banner">
+      <img src="banner.jpg" alt="Physics Banner" onerror="handleImgError(this,'banner')">
+    </div>
+
+    <div class="section-heading">
+      <span>منوی فصل‌های کتاب</span>
+      <span class="sub">فیزیک ۱ دهم تجربی</span>
+    </div>
     <div class="chapters-grid">
-      <div class="chapter-card ch-1" onclick="openChapter(1)"><span class="num">۱</span><span class="title">فیزیک و اندازه‌گیری</span></div>
-      <div class="chapter-card ch-2" onclick="openChapter(2)"><span class="num">۲</span><span class="title">ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)</span></div>
-      <div class="chapter-card ch-3" onclick="openChapter(3)"><span class="num">۳</span><span class="title">کار و انرژی و توان</span></div>
-      <div class="chapter-card ch-4" onclick="openChapter(4)"><span class="num">۴</span><span class="title">دما و گرما</span></div>
+      <div class="chapter-card ch-1" onclick="openChapter(1)"><span class="num">فصل ۱ ☕</span><span class="title">فیزیک و اندازه‌گیری</span></div>
+      <div class="chapter-card ch-2" onclick="openChapter(2)"><span class="num">فصل ۲ ⚗️</span><span class="title">ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)</span></div>
+      <div class="chapter-card ch-3" onclick="openChapter(3)"><span class="num">فصل ۳ ⚡</span><span class="title">کار و انرژی و توان</span></div>
+      <div class="chapter-card ch-4" onclick="openChapter(4)"><span class="num">فصل ۴ 🌡️</span><span class="title">دما و گرما</span></div>
     </div>
   </section>
 </div>
 
+<!-- صفحه فصل -->
 <div class="view" id="viewChapter">
   <div class="book-frame">
-    <button class="back-btn" onclick="goHome()">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap"><div class="cloud-title" id="chapterTitle">عنوان فصل</div></div>
+    <button class="back-btn" onclick="goHome()">🏠 بازگشت به کافه</button>
+    <div class="cloud-title-wrap">
+      <div class="cloud-title">
+        <img src="logo.jpg" alt="لوگو" onerror="handleImgError(this,'logo')">
+        <span id="chapterTitle">عنوان فصل</span>
+      </div>
+    </div>
 
     <nav class="tabs">
       <button class="active" onclick="switchChapterTab('lesson',this)">📖 درس‌نامه تصویری</button>
@@ -133,6 +519,13 @@ input[type=range]{width:100%;accent-color:#6366f1}
   </div>
 </div>
 
+<!-- دکمه‌های شناور قبلی/بعدی اسلاید -->
+<div class="floating-slide-nav hidden" id="floatingSlideNav">
+  <button class="float-nav-btn float-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
+  <button class="float-nav-btn float-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
+</div>
+
+<!-- لایت‌باکس -->
 <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
   <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
   <button class="lb-btn lb-prev" onclick="prevSlide()">❯</button>
@@ -152,6 +545,36 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
     this.closePath(); return this;
   };
 }
+
+/* ---------- مدیریت بارگذاری تصاویر کاربر + مسیرهای جایگزین ---------- */
+const IMG_FALLBACKS = {
+  logo: ['logo.jpg', 'cafe-logo.jpg', 'icon.jpg', 'images/logo.jpg', 'pdfs/logo.jpg'],
+  splash: ['splash.jpg', 'cafe-splash.jpg', 'welcome.jpg', 'images/splash.jpg', 'pdfs/splash.jpg'],
+  banner: ['banner.jpg', 'physics-banner.jpg', 'images/banner.jpg', 'pdfs/banner.jpg']
+};
+
+function handleImgError(img, kind) {
+  if (!img.dataset.tryIdx) img.dataset.tryIdx = '0';
+  const list = IMG_FALLBACKS[kind] || [];
+  const nextIdx = parseInt(img.dataset.tryIdx, 10);
+  if (nextIdx + 1 < list.length) {
+    img.dataset.tryIdx = String(nextIdx + 1);
+    img.src = list[nextIdx + 1];
+  } else {
+    img.onerror = null;
+    img.style.display = 'none';
+  }
+}
+
+/* بستن خودکار صفحه اسپلش */
+let splashTimer = null;
+function hideSplash() {
+  const sp = document.getElementById('splashScreen');
+  if (!sp) return;
+  sp.classList.add('hide');
+  if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+}
+splashTimer = setTimeout(hideSplash, 2300);
 
 const CHAPTER_DATA = {
   1: {
@@ -214,36 +637,40 @@ function stopAllSims() {
   playingInv = false;
 }
 
+function setFloatingNavVisible(visible) {
+  const nav = document.getElementById('floatingSlideNav');
+  if (!nav) return;
+  if (visible && currentSlides.length > 0) nav.classList.remove('hidden');
+  else nav.classList.add('hidden');
+}
+
 function openChapter(n) {
   stopAllSims();
   currentChapterNum = n;
   const data = CHAPTER_DATA[n];
   document.getElementById('chapterTitle').textContent = data.title;
 
-  // اسلایدها
   const manifest = window.IMAGE_MANIFEST || {};
   currentSlides = manifest[data.slidesKey] || [];
   currentSlideIdx = 0;
   renderLessonView();
 
-  // شبیه‌ساز
   renderSimulator(n);
-
-  // آزمون
   renderQuiz(n);
 
-  // برگرداندن به تب درس‌نامه
   const tabs = document.querySelectorAll('#viewChapter .tabs button');
   tabs.forEach((b,i) => b.classList.toggle('active', i===0));
   document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
   document.getElementById('ch-lesson').classList.add('active');
 
+  setFloatingNavVisible(true);
   showView('viewChapter');
 }
 
 function goHome() {
   stopAllSims();
   closeLightbox();
+  setFloatingNavVisible(false);
   showView('viewHome');
 }
 
@@ -253,6 +680,7 @@ function switchChapterTab(tab, btn) {
   btn.classList.add('active');
   document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
   document.getElementById('ch-' + tab).classList.add('active');
+  setFloatingNavVisible(tab === 'lesson');
 }
 
 /* ---------- درس‌نامه اسلایدی ---------- */
@@ -260,16 +688,13 @@ function renderLessonView() {
   const area = document.getElementById('lessonView');
   if (!currentSlides.length) {
     area.innerHTML = '<div class="empty-note">📷 هنوز اسلایدی برای این فصل در پوشه pdfs/chapter' + currentChapterNum + ' آپلود نشده است.</div>';
+    setFloatingNavVisible(false);
     return;
   }
   area.innerHTML = `
     <div class="slide-card">
       <div class="slide-num" id="slideCounter"></div>
       <img id="currentSlideImg" src="" onclick="openLightbox()">
-    </div>
-    <div class="nav-bar">
-      <button class="nav-btn nav-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
-      <button class="nav-btn nav-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
     </div>
   `;
   updateSlideView();
@@ -286,7 +711,6 @@ function updateSlideView() {
   if (prevBtn) prevBtn.disabled = (currentSlideIdx === 0);
   if (nextBtn) nextBtn.disabled = (currentSlideIdx === currentSlides.length - 1);
 
-  // لایت‌باکس اگر باز بود
   const lbImg = document.getElementById('lightboxImg');
   const lbCounter = document.getElementById('lbCounter');
   if (lbImg) lbImg.src = currentSlides[currentSlideIdx];
@@ -314,18 +738,21 @@ function closeLightbox() {
   document.getElementById('lightbox').classList.remove('show');
 }
 
-// سوایپ
-let touchStartX = 0;
+let touchStartX = null;
 document.getElementById('viewChapter').addEventListener('touchstart', e => {
+  if (!document.getElementById('ch-lesson').classList.contains('active')) { touchStartX = null; return; }
+  if (e.target.closest('input[type=range], canvas, button')) { touchStartX = null; return; }
   touchStartX = e.changedTouches[0].screenX;
-});
+}, { passive: true });
 document.getElementById('viewChapter').addEventListener('touchend', e => {
+  if (touchStartX === null) return;
   const dx = e.changedTouches[0].screenX - touchStartX;
+  touchStartX = null;
   if (Math.abs(dx) > 50) {
     if (dx < 0) nextSlide();
     else prevSlide();
   }
-});
+}, { passive: true });
 
 /* ---------- شبیه‌سازها ---------- */
 function renderSimulator(n) {
@@ -337,17 +764,10 @@ function renderSimulator(n) {
     area.innerHTML = '<div class="empty-note">⚗️ شبیه‌ساز این فصل به‌زودی اضافه می‌شود.</div>';
     return;
   }
-  if (type === 'pressure') {
-    initPressureSim(area);
-    return;
-  }
-  if (type === 'ch4') {
-    initCh4SimSelector(area);
-    return;
-  }
+  if (type === 'pressure') { initPressureSim(area); return; }
+  if (type === 'ch4') { initCh4SimSelector(area); return; }
 }
 
-/* شبیه‌ساز فشار در شاره‌ها */
 function initPressureSim(area) {
   area.innerHTML = `
     <div class="mode-switch">
@@ -472,7 +892,6 @@ function initPressureSim(area) {
   drawPrs();
 }
 
-/* شبیه‌ساز فصل ۴: همرفت و وارونگی */
 function initCh4SimSelector(area) {
   area.innerHTML = `
     <div class="mode-switch">
@@ -493,11 +912,9 @@ function initCh4SimSelector(area) {
     stopAllSims();
     initInversionSim(document.getElementById('ch4SimContent'));
   });
-  // پیش‌فرض: همرفت
   initConvectionSim(document.getElementById('ch4SimContent'));
 }
 
-/* شبیه‌ساز بطری‌های جادویی (همرفت) */
 function initConvectionSim(container) {
   container.innerHTML = `
     <div class="mode-switch">
@@ -678,7 +1095,6 @@ function initConvectionSim(container) {
   initParticles(); draw();
 }
 
-/* شبیه‌ساز وارونگی هوا */
 function initInversionSim(container) {
   container.innerHTML = `
     <div class="mode-switch">
@@ -856,6 +1272,7 @@ function renderQuiz(n) {
     card.innerHTML = html;
     area.appendChild(card);
   });
+
   const btn = document.createElement('button');
   btn.className = 'btn-candy btn-play';
   btn.style.width = '100%';
