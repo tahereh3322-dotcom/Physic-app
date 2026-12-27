@@ -18,16 +18,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android Platform, Build Tools & Pillow
+      - name: Install Tools, Pillow & PyMuPDF
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           echo "ANDROID_HOME=$ANDROID_HOME"
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow pymupdf
 
-      - name: Prepare Assets & Icon
+      - name: Prepare Assets, Convert PDFs & Icon
         run: |
           set -e
           HTMLFILE=$(find . -maxdepth 3 -iname "index.html" | grep -v ".github" | head -n 1)
@@ -40,14 +40,16 @@ jobs:
           cp "$HTMLFILE" app/assets/index.html
 
           python3 - << 'PYEOF'
-          import os
+          import os, json, re
           from PIL import Image, ImageDraw
+          import fitz
+
+          # 1) ساخت آیکون اپ
           os.makedirs("app/res/drawable", exist_ok=True)
-          out = "app/res/drawable/ic_launcher.png"
+          out_icon = "app/res/drawable/ic_launcher.png"
           if os.path.exists("icon.png"):
-              img = Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS)
-              img.save(out)
-              print("استفاده از icon.png")
+              Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS).save(out_icon)
+              print("Used custom icon.png")
           else:
               img = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
               d = ImageDraw.Draw(img)
@@ -58,8 +60,84 @@ jobs:
               d.ellipse([84, 84, 108, 108], fill=(236, 72, 153, 255))
               for (x, y) in [(46, 96), (146, 96), (96, 44), (96, 148)]:
                   d.ellipse([x-5, y-5, x+5, y+5], fill=(253, 224, 71, 255))
-              img.save(out)
-              print("آیکون پیش‌فرض ساخته شد")
+              img.save(out_icon)
+              print("Generated default icon")
+
+          out_root = "app/assets/images"
+          os.makedirs(out_root, exist_ok=True)
+          manifest = {}
+
+          def natural_key(s):
+              return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+
+          def save_compressed(pil_img, topic, index):
+              rel = f"images/{topic}/{index:02d}.jpg"
+              dest = os.path.join("app/assets", rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              w, h = pil_img.size
+              if w > 950:
+                  pil_img = pil_img.resize((950, int(h * 950 / w)), Image.LANCZOS)
+              pil_img.save(dest, "JPEG", quality=82, optimize=True)
+              return rel
+
+          def process_sources(topic, pdf_files, img_files):
+              rel_list = []
+              idx = 1
+              for pf in sorted(pdf_files, key=lambda x: natural_key(os.path.basename(x))):
+                  try:
+                      doc = fitz.open(pf)
+                      for page in doc:
+                          pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6))
+                          im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                          rel_list.append(save_compressed(im, topic, idx))
+                          idx += 1
+                      doc.close()
+                  except Exception as e:
+                      print("PDF skip:", pf, e)
+              for imf in sorted(set(img_files), key=lambda x: natural_key(os.path.basename(x))):
+                  try:
+                      im = Image.open(imf).convert("RGB")
+                      rel_list.append(save_compressed(im, topic, idx))
+                      idx += 1
+                  except Exception as e:
+                      print("Img skip:", imf, e)
+              if rel_list:
+                  manifest[topic] = rel_list
+                  print(f"Topic {topic}: {len(rel_list)} slides")
+
+          # 2) پیمایش بازگشتی پوشه pdfs (مثلاً pdfs/chapter2/1.pdf ...)
+          if os.path.isdir("pdfs"):
+              for root, dirs, files in os.walk("pdfs"):
+                  topic = os.path.basename(root)
+                  if topic == "pdfs":
+                      for f in files:
+                          if f.lower().endswith(".pdf"):
+                              t = os.path.splitext(f)[0]
+                              process_sources(t, [os.path.join(root, f)], [])
+                      continue
+                  pdfs = [os.path.join(root, f) for f in files if f.lower().endswith(".pdf")]
+                  imgs = [os.path.join(root, f) for f in files if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+                  if pdfs or imgs:
+                      process_sources(topic, pdfs, imgs)
+
+          # 3) PDFهای مستقیم در ریشه مخزن
+          for f in os.listdir("."):
+              if os.path.isfile(f) and f.lower().endswith(".pdf"):
+                  topic = os.path.splitext(f)[0]
+                  process_sources(topic, [f], [])
+
+          # 4) عکس‌های مستقیم در images/<topic>
+          if os.path.isdir("images"):
+              for sub in os.listdir("images"):
+                  sp = os.path.join("images", sub)
+                  if os.path.isdir(sp):
+                      imgs = [os.path.join(sp, x) for x in os.listdir(sp) if x.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+                      if imgs:
+                          process_sources(sub, [], imgs)
+
+          with open("app/assets/images_manifest.js", "w", encoding="utf-8") as mf:
+              mf.write("window.IMAGE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
+          print("Manifest:", manifest)
           PYEOF
 
       - name: Build & Sign APK
@@ -71,8 +149,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.molavi.physics10"
-              android:versionCode="1"
-              android:versionName="1.0">
+              android:versionCode="5"
+              android:versionName="1.4">
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
               <uses-permission android:name="android.permission.INTERNET" />
               <application
