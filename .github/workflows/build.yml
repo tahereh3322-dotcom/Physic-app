@@ -24,7 +24,8 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
-          python3 -m pip install --quiet pillow pymupdf
+          python3 -m pip install --break-system-packages --quiet pillow pymupdf || python3 -m pip install --quiet pillow pymupdf
+          python3 -c "import fitz, PIL; print('PDF tool OK')"
 
       - name: Prepare Assets, Convert PDFs & Icon
         run: |
@@ -84,6 +85,7 @@ jobs:
               for pf in sorted(pdf_files, key=lambda x: natural_key(os.path.basename(x))):
                   try:
                       doc = fitz.open(pf)
+                      print(f"PDF {pf}: {len(doc)} pages")
                       for page in doc:
                           pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6))
                           im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
@@ -127,8 +129,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.molavi.physics10"
-              android:versionCode="7"
-              android:versionName="1.6">
+              android:versionCode="8"
+              android:versionName="1.7">
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
               <uses-permission android:name="android.permission.INTERNET" />
               <application
