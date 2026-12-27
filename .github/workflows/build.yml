@@ -1,212 +1,114 @@
-name: ساخت اپ فیزیک دهم تجربی
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فیزیک دهم تجربی — مریم مولوی</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;line-height:1.85;max-width:640px;margin:0 auto;min-height:100vh}
+  .view{display:none}.view.active{display:block}
+  .hero{height:140px;background:linear-gradient(135deg,#d4ecfb,#fde2e4,#e2f7ef);display:flex;align-items:flex-end;justify-content:center}
+  .hero div{display:flex;gap:16px;padding-bottom:10px;font-size:2.3rem}
+  .credit{background:#d6eefc;text-align:center;padding:8px;font-size:.9rem;font-weight:800;border-bottom:2px solid #b8dcf5}
+  .chapters-section{background:#fff9e6;padding:14px 14px 24px}
+  .section-heading{font-size:1.05rem;font-weight:800;margin-bottom:12px;padding-right:10px;border-right:4px solid #f59e0b}
+  .chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .chapter-card{border-radius:20px;padding:13px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+  .chapter-card .num{font-size:1rem;font-weight:800;opacity:.75}
+  .chapter-card .title{font-size:.9rem;font-weight:700}
+  .ch-1{background:#dceeff;color:#1d4ed8}.ch-2{background:#ffe4ec;color:#be185d}.ch-3{background:#dff5e1;color:#166534}.ch-4{background:#ede4ff;color:#6d28d9}
+  .book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:12px 11px 26px;margin:9px}
+  .back-btn{background:#fff;border:2px dashed #8cc4ea;color:#1e3a5f;border-radius:12px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:10px}
+  .cloud-title-wrap{text-align:center;margin-bottom:14px}
+  .cloud-title{display:inline-block;background:#fff8e1;border:2.5px dashed #e6cf8b;padding:8px 18px;border-radius:999px;font-size:.95rem;font-weight:800;box-shadow:0 5px 0 #e2d3a8}
+  .slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:6px;margin-bottom:13px;box-shadow:0 4px 0 #b8dcf5}
+  .slide-card img{width:100%;display:block;border-radius:13px;cursor:zoom-in}
+  .slide-num{font-size:.75rem;font-weight:800;color:#4a6b8a;padding:4px 8px 2px;text-align:right}
+  .empty-note{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:16px;padding:14px;font-size:.88rem;font-weight:700;text-align:center;color:#7c5600}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;padding:10px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
+  .lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:42px;height:42px;font-size:1.2rem;font-weight:800;cursor:pointer;color:#1e3a5f}
+  .lb-close{top:14px;left:14px}.lb-prev{right:14px;top:50%;transform:translateY(-50%)}.lb-next{left:14px;top:50%;transform:translateY(-50%)}
+  .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
+</style>
+</head>
+<body>
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [ "main", "master" ]
+<div class="view active" id="viewHome">
+  <div class="hero"><div><span>🎓</span><span>🚗</span><span>📐</span><span>⚗️</span></div></div>
+  <div class="credit">طراح و مدرس: مریم مولوی</div>
+  <section class="chapters-section">
+    <div class="section-heading">فصل‌های کتاب</div>
+    <div class="chapters-grid">
+      <div class="chapter-card ch-1" onclick="openChapter(1)"><span class="num">۱</span><span class="title">فیزیک و اندازه‌گیری</span></div>
+      <div class="chapter-card ch-2" onclick="openChapter(2)"><span class="num">۲</span><span class="title">ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)</span></div>
+      <div class="chapter-card ch-3" onclick="openChapter(3)"><span class="num">۳</span><span class="title">کار و انرژی و توان</span></div>
+      <div class="chapter-card ch-4" onclick="openChapter(4)"><span class="num">۴</span><span class="title">دما و گرما</span></div>
+    </div>
+  </section>
+</div>
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+<div class="view" id="viewSlides">
+  <div class="book-frame">
+    <button class="back-btn" onclick="goHome()">← بازگشت به فهرست</button>
+    <div class="cloud-title-wrap"><div class="cloud-title" id="slidesTitle">درس‌نامه تصویری</div></div>
+    <div id="slidesArea"></div>
+  </div>
+</div>
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+<div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+  <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-btn lb-prev" onclick="prevSlide()">›</button>
+  <button class="lb-btn lb-next" onclick="nextSlide()">‹</button>
+  <img id="lightboxImg" src="">
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
 
-      - name: Install Tools, Pillow & PyMuPDF
-        run: |
-          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
-          python3 -m pip install --break-system-packages --quiet pillow pymupdf || python3 -m pip install --quiet pillow pymupdf
-          python3 -c "import fitz, PIL; print('PDF tool OK')"
+<script src="images_manifest.js"></script>
+<script>
+const TITLES = {
+  1: "فصل ۱: فیزیک و اندازه‌گیری",
+  2: "فصل ۲: ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)",
+  3: "فصل ۳: کار، انرژی و توان",
+  4: "فصل ۴: دما و گرما"
+};
+let currentSlides = [], currentIndex = 0;
 
-      - name: Prepare Assets, Convert PDFs & Icon
-        run: |
-          set -e
-          HTMLFILE=$(find . -maxdepth 3 -iname "index.html" | grep -v ".github" | head -n 1)
-          if [ -z "$HTMLFILE" ]; then
-            echo "ERROR: index.html پیدا نشد"
-            exit 1
-          fi
-          mkdir -p app/assets app/src/com/molavi/physics10 app/res/drawable build/classes
-          cp "$HTMLFILE" app/assets/index.html
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
 
-          python3 - << 'PYEOF'
-          import os, json, re
-          from PIL import Image, ImageDraw
-          try:
-              import fitz
-          except ImportError:
-              import pymupdf as fitz
+function openChapter(n) {
+  const manifest = window.IMAGE_MANIFEST || {};
+  const slides = manifest['chapter' + n] || [];
+  if (slides.length === 0) {
+    alert('برای این فصل هنوز PDF یا اسلایدی در پوشه pdfs/chapter' + n + ' آپلود نشده است.');
+    return;
+  }
+  currentSlides = slides;
+  document.getElementById('slidesTitle').textContent = TITLES[n] || ('فصل ' + n);
+  const area = document.getElementById('slidesArea');
+  area.innerHTML = '';
+  slides.forEach((src, i) => {
+    const card = document.createElement('div');
+    card.className = 'slide-card';
+    card.innerHTML = `<div class="slide-num">اسلاید ${i+1} از ${slides.length}</div><img src="${src}" onclick="openLightbox(${i})">`;
+    area.appendChild(card);
+  });
+  showView('viewSlides');
+}
 
-          os.makedirs("app/res/drawable", exist_ok=True)
-          out_icon = "app/res/drawable/ic_launcher.png"
-          if os.path.exists("icon.png"):
-              Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS).save(out_icon)
-          else:
-              img = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
-              d = ImageDraw.Draw(img)
-              d.rounded_rectangle([0, 0, 192, 192], radius=42, fill=(214, 238, 252, 255))
-              d.rounded_rectangle([12, 12, 180, 180], radius=34, fill=(99, 102, 241, 255))
-              for box in [(38, 60, 154, 132), (60, 38, 132, 154), (50, 50, 142, 142)]:
-                  d.ellipse(box, outline=(255, 255, 255, 230), width=4)
-              d.ellipse([84, 84, 108, 108], fill=(236, 72, 153, 255))
-              for (x, y) in [(46, 96), (146, 96), (96, 44), (96, 148)]:
-                  d.ellipse([x-5, y-5, x+5, y+5], fill=(253, 224, 71, 255))
-              img.save(out_icon)
-
-          out_root = "app/assets/images"
-          os.makedirs(out_root, exist_ok=True)
-          manifest = {}
-
-          def natural_key(s):
-              return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
-
-          def save_compressed(pil_img, topic, index):
-              rel = f"images/{topic}/{index:02d}.jpg"
-              dest = os.path.join("app/assets", rel)
-              os.makedirs(os.path.dirname(dest), exist_ok=True)
-              w, h = pil_img.size
-              if w > 1000:
-                  pil_img = pil_img.resize((1000, int(h * 1000 / w)), Image.LANCZOS)
-              pil_img.save(dest, "JPEG", quality=84, optimize=True)
-              return rel
-
-          def process_sources(topic, pdf_files, img_files):
-              rel_list = []
-              idx = 1
-              for pf in sorted(pdf_files, key=lambda x: natural_key(os.path.basename(x))):
-                  try:
-                      doc = fitz.open(pf)
-                      print(f"PDF {pf}: {len(doc)} pages")
-                      for page in doc:
-                          pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6))
-                          im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-                          rel_list.append(save_compressed(im, topic, idx))
-                          idx += 1
-                      doc.close()
-                  except Exception as e:
-                      print("PDF skip:", pf, e)
-              for imf in sorted(set(img_files), key=lambda x: natural_key(os.path.basename(x))):
-                  try:
-                      im = Image.open(imf).convert("RGB")
-                      rel_list.append(save_compressed(im, topic, idx))
-                      idx += 1
-                  except Exception as e:
-                      print("Img skip:", imf, e)
-              if rel_list:
-                  manifest[topic] = rel_list
-                  print(f"Topic {topic}: {len(rel_list)} slides")
-
-          if os.path.isdir("pdfs"):
-              for root, dirs, files in os.walk("pdfs"):
-                  topic = os.path.basename(root)
-                  if topic == "pdfs":
-                      continue
-                  pdfs = [os.path.join(root, f) for f in files if f.lower().endswith(".pdf")]
-                  imgs = [os.path.join(root, f) for f in files if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
-                  if pdfs or imgs:
-                      process_sources(topic, pdfs, imgs)
-
-          with open("app/assets/images_manifest.js", "w", encoding="utf-8") as mf:
-              mf.write("window.IMAGE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
-          print("Manifest:", manifest)
-          PYEOF
-
-      - name: Build & Sign APK
-        run: |
-          set -e
-          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-
-          cat > app/src/AndroidManifest.xml << 'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="com.molavi.physics10"
-              android:versionCode="8"
-              android:versionName="1.7">
-              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application
-                  android:label="فیزیک دهم تجربی"
-                  android:icon="@drawable/ic_launcher"
-                  android:allowBackup="true"
-                  android:hardwareAccelerated="true"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-
-          cat > app/src/com/molavi/physics10/MainActivity.java << 'EOF'
-          package com.molavi.physics10;
-          import android.app.Activity;
-          import android.os.Bundle;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-
-          public class MainActivity extends Activity {
-              private WebView webView;
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  webView = new WebView(this);
-                  WebSettings s = webView.getSettings();
-                  s.setJavaScriptEnabled(true);
-                  s.setDomStorageEnabled(true);
-                  s.setAllowFileAccess(true);
-                  s.setAllowContentAccess(true);
-                  s.setLoadWithOverviewMode(true);
-                  s.setUseWideViewPort(true);
-                  s.setBuiltInZoomControls(false);
-                  s.setDisplayZoomControls(false);
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.loadUrl("file:///android_asset/index.html");
-                  setContentView(webView);
-              }
-              @Override
-              public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
-                      super.onBackPressed();
-                  }
-              }
-          }
-          EOF
-
-          BT="$ANDROID_HOME/build-tools/34.0.0"
-          PLAT="$ANDROID_HOME/platforms/android-34/android.jar"
-
-          "$BT/aapt2" compile --dir app/res -o build/res.zip
-          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/AndroidManifest.xml -R build/res.zip -A app/assets
-          javac -Xlint:-options -source 8 -target 8 -bootclasspath "$PLAT" -d build/classes app/src/com/molavi/physics10/MainActivity.java
-          "$BT/d8" --lib "$PLAT" --min-api 24 --output build build/classes/com/molavi/physics10/*.class
-
-          cd build
-          zip -j base.apk classes.dex
-          "$BT/zipalign" -f 4 base.apk aligned.apk
-          keytool -genkeypair -v -keystore keystore.jks -alias physics -keyalg RSA -keysize 2048 -validity 10000 -storepass molavi123 -keypass molavi123 -dname "CN=Maryam Molavi, OU=Physics, O=Molavi, L=Tehran, S=Tehran, C=IR"
-          "$BT/apksigner" sign --ks keystore.jks --ks-pass pass:molavi123 --key-pass pass:molavi123 --out app-release.apk aligned.apk
-          "$BT/apksigner" verify --verbose app-release.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: physics-app-apk
-          path: build/app-release.apk
+function goHome() { closeLightbox(); showView('viewHome'); }
+function openLightbox(i) { currentIndex = i; updateLB(); document.getElementById('lightbox').classList.add('show'); }
+function updateLB() { document.getElementById('lightboxImg').src = currentSlides[currentIndex]; document.getElementById('lbCounter').textContent = (currentIndex+1) + ' / ' + currentSlides.length; }
+function nextSlide() { if (currentIndex < currentSlides.length-1) { currentIndex++; updateLB(); } }
+function prevSlide() { if (currentIndex > 0) { currentIndex--; updateLB(); } }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
+</script>
+</body>
+</html>
