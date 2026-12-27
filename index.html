@@ -11,7 +11,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;
 .view{display:none}.view.active{display:block;animation:popIn .3s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* ================= صفحه اسپلش (تصویر دوم کاربر) ================= */
+/* ================= صفحه اسپلش (تصویر دوم: splash.jpg) ================= */
 .splash-screen{
   position:fixed;inset:0;z-index:600;
   background:#071a2e;
@@ -25,7 +25,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;
 }
 .splash-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(7,26,46,.15) 0%,rgba(7,26,46,.25) 60%,rgba(7,26,46,.88) 100%);
+  background:linear-gradient(180deg,rgba(7,26,46,.10) 0%,rgba(7,26,46,.18) 60%,rgba(7,26,46,.88) 100%);
 }
 .splash-bottom{
   position:relative;z-index:2;
@@ -115,7 +115,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;
   color:#93c5fd;margin-top:2px;text-align:right;
 }
 
-/* بنر تصویری صفحه اول در حالت عمودی (تصویر دوم کاربر) */
+/* کارت خوش‌آمدگویی با تصویر دوم کاربر (splash.jpg) در حالت عمودی */
 .portrait-welcome-card{
   position:relative;
   margin:0 auto 12px;
@@ -148,7 +148,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;
 }
 .chapters-section{background:#fff9e6;padding:12px 14px 24px;min-height:calc(100vh - 310px)}
 
-/* بنر گلدوزی Physics (تصویر سوم کاربر) */
+/* بنر گلدوزی Physics (banner.png) */
 .chapters-banner{
   width:100%;
   border-radius:16px;
@@ -426,14 +426,14 @@ input[type=range]{width:100%;accent-color:#6366f1}
 </head>
 <body>
 
-<!-- صفحه اسپلش اولیه (تصویر دوم: انیشتین + نوار لودینگ) -->
+<!-- صفحه اسپلش اولیه (تصویر دوم: splash.jpg) -->
 <div class="splash-screen" id="splashScreen" onclick="hideSplash()">
   <img class="splash-bg-img" id="splashImg" src="splash.jpg" alt="کافه فیزیک مولوی" onerror="handleImgError(this,'splash')">
   <div class="splash-overlay"></div>
   <button class="splash-skip" onclick="event.stopPropagation();hideSplash()">رد کردن ⏭</button>
   <div class="splash-bottom">
     <div class="splash-logo-row">
-      <img class="splash-logo-mini" src="logo.jpg" alt="لوگو" onerror="handleImgError(this,'logo')">
+      <img class="splash-logo-mini" src="logo.png" alt="لوگو" onerror="handleImgError(this,'logo')">
       <div class="splash-welcome">به دنیای جذاب فیزیک دهم خوش آمدید</div>
     </div>
     <div class="splash-progress-wrap"><div class="splash-progress-bar"></div></div>
@@ -452,7 +452,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
 
     <div class="hero-top-row">
       <div class="logo-badge">
-        <img src="logo.jpg" alt="لوگوی کافه فیزیک مولوی" onerror="handleImgError(this,'logo')">
+        <img src="logo.png" alt="لوگوی کافه فیزیک مولوی" onerror="handleImgError(this,'logo')">
       </div>
       <div>
         <h1 class="cafe-title">کافه فیزیک مولوی</h1>
@@ -470,9 +470,9 @@ input[type=range]{width:100%;accent-color:#6366f1}
   <div class="credit">طراح و مدرس: مریم مولوی</div>
 
   <section class="chapters-section">
-    <!-- بنر گلدوزی Physics (تصویر سوم شما) -->
+    <!-- بنر گلدوزی Physics (banner.png) -->
     <div class="chapters-banner">
-      <img src="banner.jpg" alt="Physics Banner" onerror="handleImgError(this,'banner')">
+      <img src="banner.png" alt="Physics Banner" onerror="handleImgError(this,'banner')">
     </div>
 
     <div class="section-heading">
@@ -494,7 +494,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
     <button class="back-btn" onclick="goHome()">🏠 بازگشت به کافه</button>
     <div class="cloud-title-wrap">
       <div class="cloud-title">
-        <img src="logo.jpg" alt="لوگو" onerror="handleImgError(this,'logo')">
+        <img src="logo.png" alt="لوگو" onerror="handleImgError(this,'logo')">
         <span id="chapterTitle">عنوان فصل</span>
       </div>
     </div>
@@ -548,9 +548,9 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
 
 /* ---------- مدیریت بارگذاری تصاویر کاربر + مسیرهای جایگزین ---------- */
 const IMG_FALLBACKS = {
-  logo: ['logo.jpg', 'cafe-logo.jpg', 'icon.jpg', 'images/logo.jpg', 'pdfs/logo.jpg'],
-  splash: ['splash.jpg', 'cafe-splash.jpg', 'welcome.jpg', 'images/splash.jpg', 'pdfs/splash.jpg'],
-  banner: ['banner.jpg', 'physics-banner.jpg', 'images/banner.jpg', 'pdfs/banner.jpg']
+  logo: ['logo.png', 'logo.jpg', 'cafe-logo.png', 'cafe-logo.jpg'],
+  splash: ['splash.jpg', 'splash.png', 'cafe-splash.jpg', 'cafe-splash.png'],
+  banner: ['banner.png', 'banner.jpg', 'physics-banner.png', 'physics-banner.jpg']
 };
 
 function handleImgError(img, kind) {
