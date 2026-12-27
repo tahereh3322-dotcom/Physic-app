@@ -73,9 +73,9 @@ jobs:
               dest = os.path.join("app/assets", rel)
               os.makedirs(os.path.dirname(dest), exist_ok=True)
               w, h = pil_img.size
-              if w > 950:
-                  pil_img = pil_img.resize((950, int(h * 950 / w)), Image.LANCZOS)
-              pil_img.save(dest, "JPEG", quality=82, optimize=True)
+              if w > 1000:
+                  pil_img = pil_img.resize((1000, int(h * 1000 / w)), Image.LANCZOS)
+              pil_img.save(dest, "JPEG", quality=84, optimize=True)
               return rel
 
           def process_sources(topic, pdf_files, img_files):
@@ -107,31 +107,15 @@ jobs:
               for root, dirs, files in os.walk("pdfs"):
                   topic = os.path.basename(root)
                   if topic == "pdfs":
-                      for f in files:
-                          if f.lower().endswith(".pdf"):
-                              t = os.path.splitext(f)[0]
-                              process_sources(t, [os.path.join(root, f)], [])
                       continue
                   pdfs = [os.path.join(root, f) for f in files if f.lower().endswith(".pdf")]
                   imgs = [os.path.join(root, f) for f in files if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
                   if pdfs or imgs:
                       process_sources(topic, pdfs, imgs)
 
-          for f in os.listdir("."):
-              if os.path.isfile(f) and f.lower().endswith(".pdf"):
-                  topic = os.path.splitext(f)[0]
-                  process_sources(topic, [f], [])
-
-          if os.path.isdir("images"):
-              for sub in os.listdir("images"):
-                  sp = os.path.join("images", sub)
-                  if os.path.isdir(sp):
-                      imgs = [os.path.join(sp, x) for x in os.listdir(sp) if x.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
-                      if imgs:
-                          process_sources(sub, [], imgs)
-
           with open("app/assets/images_manifest.js", "w", encoding="utf-8") as mf:
               mf.write("window.IMAGE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
+          print("Manifest:", manifest)
           PYEOF
 
       - name: Build & Sign APK
@@ -143,8 +127,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.molavi.physics10"
-              android:versionCode="5"
-              android:versionName="1.4">
+              android:versionCode="7"
+              android:versionName="1.6">
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
               <uses-permission android:name="android.permission.INTERNET" />
               <application
@@ -215,20 +199,12 @@ jobs:
           cd build
           zip -j base.apk classes.dex
           "$BT/zipalign" -f 4 base.apk aligned.apk
-
-          if [ -f ../keystore.jks ]; then
-            cp ../keystore.jks keystore.jks
-          else
-            keytool -genkeypair -v -keystore keystore.jks -alias physics -keyalg RSA -keysize 2048 -validity 10000 -storepass molavi123 -keypass molavi123 -dname "CN=Maryam Molavi, OU=Physics, O=Molavi, L=Tehran, S=Tehran, C=IR"
-            mkdir -p ../signing-keystore
-            cp keystore.jks ../signing-keystore/keystore.jks
-          fi
-
+          keytool -genkeypair -v -keystore keystore.jks -alias physics -keyalg RSA -keysize 2048 -validity 10000 -storepass molavi123 -keypass molavi123 -dname "CN=Maryam Molavi, OU=Physics, O=Molavi, L=Tehran, S=Tehran, C=IR"
           "$BT/apksigner" sign --ks keystore.jks --ks-pass pass:molavi123 --key-pass pass:molavi123 --out app-release.apk aligned.apk
           "$BT/apksigner" verify --verbose app-release.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: physic-app-apk
+          name: physics-app-apk
           path: build/app-release.apk
