@@ -1,0 +1,160 @@
+name: Build Store Ready APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Platform, Build Tools & Pillow
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+
+      - name: Prepare Assets & Icon
+        run: |
+          set -e
+          HTMLFILE=$(find . -maxdepth 3 -iname "index.html" | grep -v ".github" | head -n 1)
+          if [ -z "$HTMLFILE" ]; then
+            echo "ERROR: index.html پیدا نشد"
+            exit 1
+          fi
+          echo "HTML: $HTMLFILE"
+          mkdir -p app/assets app/src/com/molavi/physics10 app/res/drawable build/classes
+          cp "$HTMLFILE" app/assets/index.html
+
+          python3 - << 'PYEOF'
+          import os
+          from PIL import Image, ImageDraw
+          os.makedirs("app/res/drawable", exist_ok=True)
+          out = "app/res/drawable/ic_launcher.png"
+          if os.path.exists("icon.png"):
+              img = Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS)
+              img.save(out)
+              print("استفاده از icon.png")
+          else:
+              img = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
+              d = ImageDraw.Draw(img)
+              d.rounded_rectangle([0, 0, 192, 192], radius=42, fill=(214, 238, 252, 255))
+              d.rounded_rectangle([12, 12, 180, 180], radius=34, fill=(99, 102, 241, 255))
+              for box in [(38, 60, 154, 132), (60, 38, 132, 154), (50, 50, 142, 142)]:
+                  d.ellipse(box, outline=(255, 255, 255, 230), width=4)
+              d.ellipse([84, 84, 108, 108], fill=(236, 72, 153, 255))
+              for (x, y) in [(46, 96), (146, 96), (96, 44), (96, 148)]:
+                  d.ellipse([x-5, y-5, x+5, y+5], fill=(253, 224, 71, 255))
+              img.save(out)
+              print("آیکون پیش‌فرض ساخته شد")
+          PYEOF
+
+      - name: Build & Sign APK
+        run: |
+          set -e
+          cat > app/src/AndroidManifest.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.molavi.physics10"
+              android:versionCode="1"
+              android:versionName="1.0">
+              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:label="فیزیک دهم"
+                  android:icon="@drawable/ic_launcher"
+                  android:allowBackup="true"
+                  android:hardwareAccelerated="true"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/com/molavi/physics10/MainActivity.java << 'EOF'
+          package com.molavi.physics10;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  webView = new WebView(this);
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setLoadWithOverviewMode(true);
+                  s.setUseWideViewPort(true);
+                  s.setBuiltInZoomControls(false);
+                  s.setDisplayZoomControls(false);
+                  webView.setWebViewClient(new WebViewClient());
+                  webView.loadUrl("file:///android_asset/index.html");
+                  setContentView(webView);
+              }
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          PLAT="$ANDROID_HOME/platforms/android-34/android.jar"
+
+          "$BT/aapt2" compile --dir app/res -o build/res.zip
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/AndroidManifest.xml -R build/res.zip -A app/assets
+          javac -Xlint:-options -source 8 -target 8 -bootclasspath "$PLAT" -d build/classes app/src/com/molavi/physics10/MainActivity.java
+          "$BT/d8" --lib "$PLAT" --min-api 24 --output build build/classes/com/molavi/physics10/*.class
+
+          cd build
+          zip -j base.apk classes.dex
+          "$BT/zipalign" -f 4 base.apk aligned.apk
+
+          if [ -f ../keystore.jks ]; then
+            cp ../keystore.jks keystore.jks
+          else
+            keytool -genkeypair -v -keystore keystore.jks -alias physics -keyalg RSA -keysize 2048 -validity 10000 -storepass molavi123 -keypass molavi123 -dname "CN=Maryam Molavi, OU=Physics, O=Molavi, L=Tehran, S=Tehran, C=IR"
+            mkdir -p ../signing-keystore
+            cp keystore.jks ../signing-keystore/keystore.jks
+          fi
+
+          "$BT/apksigner" sign --ks keystore.jks --ks-pass pass:molavi123 --key-pass pass:molavi123 --out app-release.apk aligned.apk
+          "$BT/apksigner" verify --verbose app-release.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-app-apk
+          path: build/app-release.apk
