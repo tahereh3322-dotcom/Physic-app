@@ -18,14 +18,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Platform, Build Tools & Pillow
+      - name: Install Android Platform, Build Tools & Pillow
         run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "ANDROID_HOME=$ANDROID_HOME"
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
-          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+          python3 -m pip install --quiet pillow
 
       - name: Prepare Assets & Icon
         run: |
@@ -65,6 +65,8 @@ jobs:
       - name: Build & Sign APK
         run: |
           set -e
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+
           cat > app/src/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
