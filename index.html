@@ -1,1607 +1,205 @@
-<!DOCTYPE html>
-<html dir="rtl" lang="fa">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فیزیک دهم — مریم مولوی</title>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-<style>
-  :root {
-    --sky-bg: #d9effc;
-    --sky-frame: #a8d8f0;
-    --cream: #fff8e1;
-    --cream-border: #e6cf8b;
-    --blue-card: #e8f4ff;
-    --blue-border: #8cc4ea;
-    --mint: #e6f9ed;
-    --mint-border: #7dd3a0;
-    --pink-card: #ffe4ec;
-    --pink-border: #f4a6c0;
-    --text-dark: #1e3a5f;
-    --text-soft: #4a6b8a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-    background: #c5e4f5;
-    color: var(--text-dark);
-    line-height: 1.85;
-    max-width: 640px;
-    margin: 0 auto;
-    min-height: 100vh;
-  }
-  .view { display: none; }
-  .view.active { display: block; animation: popIn .3s ease; }
-  @keyframes popIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-
-  /* صفحه اصلی */
-  .hero {
-    position: relative; height: 160px; overflow: hidden;
-    background: linear-gradient(135deg, #d4ecfb, #fde2e4, #e2f7ef);
-    display: flex; align-items: flex-end; justify-content: center;
-  }
-  .hero-fallback { display: flex; gap: 16px; padding-bottom: 12px; font-size: 2.5rem; }
-  .hero-fallback span { animation: bob 2.5s ease-in-out infinite; }
-  .hero-fallback span:nth-child(2){animation-delay:.3s}
-  .hero-fallback span:nth-child(3){animation-delay:.6s}
-  .hero-fallback span:nth-child(4){animation-delay:.9s}
-  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-  .credit {
-    background: #d6eefc; text-align: center; padding: 8px;
-    font-size: .9rem; font-weight: 800; border-bottom: 2px solid #b8dcf5;
-  }
-  .chapters-section { background: #fff9e6; padding: 14px 14px 20px; }
-  .section-heading {
-    font-size: 1.02rem; font-weight: 800; margin-bottom: 11px;
-    padding-right: 10px; border-right: 4px solid #f59e0b;
-  }
-  .chapters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .chapter-card {
-    border-radius: 20px; padding: 13px; min-height: 110px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    cursor: pointer; transition: transform .15s;
-  }
-  .chapter-card:active { transform: scale(.97); }
-  .chapter-card .num { font-size: 1rem; font-weight: 800; opacity: .75; }
-  .chapter-card .title { font-size: .9rem; font-weight: 700; }
-  .ch-1 { background: #dceeff; color: #1d4ed8; }
-  .ch-2 { background: #ffe4ec; color: #be185d; }
-  .ch-3 { background: #dff5e1; color: #166534; }
-  .ch-4 { background: #ede4ff; color: #6d28d9; }
-  .features-section {
-    background: #e2f7ef; padding: 14px 14px 24px; border-radius: 24px 24px 0 0;
-  }
-  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .feature-btn {
-    background: white; border: none; border-radius: 16px; padding: 12px 8px;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: inherit; font-size: .84rem; font-weight: 700; color: var(--text-dark);
-    cursor: pointer; box-shadow: 0 3px 0 #cfe5da;
-  }
-  .feature-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #cfe5da; }
-
-  /* صفحه درس */
-  .book-frame {
-    background: linear-gradient(180deg, #e3f3fc 0%, #cfeaf9 100%);
-    border: 3px dashed var(--sky-frame);
-    border-radius: 28px; padding: 12px 11px 26px;
-    margin: 9px; position: relative; overflow: hidden;
-  }
-  .star {
-    position: absolute; color: #ffd966; font-size: 1rem; pointer-events: none;
-    animation: twinkle 3s infinite ease-in-out;
-  }
-  @keyframes twinkle { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.25) rotate(15deg);opacity:1} }
-  .back-btn {
-    background: white; border: 2px dashed var(--blue-border); color: var(--text-dark);
-    border-radius: 12px; padding: 5px 11px; font-family: inherit; font-weight: 700;
-    font-size: .8rem; cursor: pointer; margin-bottom: 7px; position: relative; z-index: 3;
-  }
-  .cloud-title-wrap { text-align: center; margin-bottom: 12px; position: relative; z-index: 2; }
-  .cloud-title {
-    display: inline-block; background: var(--cream);
-    border: 2.5px dashed var(--cream-border); padding: 8px 18px;
-    border-radius: 999px; font-size: .95rem; font-weight: 800;
-    box-shadow: 0 5px 0 #e2d3a8;
-  }
-  .tabs {
-    display: flex; gap: 7px; background: rgba(255,255,255,.65);
-    padding: 5px; border-radius: 20px; border: 2px dashed var(--blue-border);
-    margin-bottom: 14px; position: relative; z-index: 2;
-  }
-  .tabs button {
-    flex: 1; padding: 8px 4px; border: none; background: transparent;
-    font-family: inherit; font-size: .85rem; font-weight: 700; color: var(--text-soft);
-    border-radius: 14px; cursor: pointer;
-  }
-  .tabs button.active {
-    background: linear-gradient(180deg, #fff3c4, #ffe380);
-    color: #6b4e00; box-shadow: 0 3px 0 #e6c34a;
-  }
-  .section { display: none; position: relative; z-index: 2; }
-  .section.active { display: block; animation: popIn .3s ease; }
-  .qa-row { display: flex; flex-direction: column; gap: 11px; margin-bottom: 13px; }
-  .card-cream, .card-blue, .card-mint, .card-pink {
-    border-radius: 20px; padding: 13px 15px; position: relative;
-  }
-  .card-cream { background: var(--cream); border: 2.5px dashed var(--cream-border); box-shadow: 0 4px 0 #eadba8; }
-  .card-blue  { background: var(--blue-card); border: 2.5px dashed var(--blue-border); box-shadow: 0 4px 0 #b8dcf5; }
-  .card-mint  { background: var(--mint); border: 2.5px dashed var(--mint-border); box-shadow: 0 4px 0 #b7ebd0; font-size: .9rem; }
-  .card-pink  { background: var(--pink-card); border: 2.5px dashed var(--pink-border); box-shadow: 0 4px 0 #f4b8cc; }
-  .card-label { display: inline-block; font-weight: 800; font-size: .9rem; margin-bottom: 4px; }
-  .card-cream .card-label { color: #9a6b00; }
-  .card-blue .card-label { color: #1462a8; }
-  .card-mint .card-label { color: #0e7a4b; }
-  .card-pink .card-label { color: #9d174d; }
-  .card-text { font-size: .9rem; color: #234162; line-height: 1.88; }
-  .formula-box {
-    background: rgba(255,255,255,0.75); border: 1.5px dashed #8cc4ea;
-    border-radius: 14px; padding: 10px; margin: 8px 0; text-align: center;
-    font-size: 1.15rem; font-weight: 800; color: #1d4ed8; direction: ltr;
-    font-family: 'Cambria Math', Tahoma, serif;
-  }
-  .q-icon { position: absolute; left: 12px; top: 7px; font-size: 1.7rem; color: #f5c242; text-shadow: 0 2px 0 #d9a61c; }
-
-  .mode-switch { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
-  .mode-btn {
-    flex: 1; min-width: 90px; padding: 8px 5px; border-radius: 14px; border: 2.5px dashed var(--blue-border);
-    background: white; font-family: inherit; font-size: .78rem; font-weight: 700;
-    color: var(--text-soft); cursor: pointer;
-  }
-  .mode-btn.active-a { background: #ffe5e5; border-color: #ff8e8e; color: #b91c1c; box-shadow: 0 3px 0 #fca5a5; }
-  .mode-btn.active-b { background: #dbeafe; border-color: #60a5fa; color: #1d4ed8; box-shadow: 0 3px 0 #93c5fd; }
-  .mode-btn.active-inv { background: #ffedd5; border-color: #fb923c; color: #9a3412; box-shadow: 0 3px 0 #fdba74; }
-  .mode-btn.active-pink { background: #fce7f3; border-color: #ec4899; color: #9d174d; box-shadow: 0 3px 0 #f9a8d4; }
-  .canvas-box {
-    background: #eaf6ff; border: 2.5px dashed var(--sky-frame);
-    border-radius: 22px; padding: 7px; margin-bottom: 9px;
-  }
-  canvas { display: block; width: 100%; height: auto; border-radius: 14px; background: linear-gradient(180deg,#f3fbff,#e0f2fe); }
-  .slider-box {
-    background: white; border: 2px dashed var(--cream-border);
-    border-radius: 14px; padding: 10px 12px; margin-bottom: 9px;
-  }
-  .slider-label { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 800; margin-bottom: 4px; color: #7c5600; }
-  input[type=range] { width: 100%; accent-color: #6366f1; }
-  .sim-controls { display: flex; gap: 9px; margin-bottom: 9px; }
-  .btn-candy {
-    flex: 1; padding: 10px; border: none; border-radius: 16px;
-    font-family: inherit; font-size: .9rem; font-weight: 800; cursor: pointer;
-  }
-  .btn-candy:active { transform: translateY(3px); }
-  .btn-play { background: linear-gradient(180deg,#7ee8a2,#4cd47a); color: #064e26; box-shadow: 0 5px 0 #2ea85c; }
-  .btn-reset { background: linear-gradient(180deg,#ffd980,#ffc233); color: #5c3d00; box-shadow: 0 5px 0 #d99e14; }
-  .sim-status {
-    background: var(--cream); border: 2px dashed var(--cream-border);
-    border-radius: 14px; padding: 8px 12px; font-size: .83rem;
-    font-weight: 700; text-align: center; color: #7c5600;
-  }
-  .mix-bar-wrap {
-    background: rgba(255,255,255,.7); border: 2px dashed var(--cream-border);
-    border-radius: 12px; height: 22px; margin-bottom: 9px;
-    overflow: hidden; position: relative; display: none;
-  }
-  .mix-bar { height: 100%; width: 0%; background: linear-gradient(90deg,#60b0ff,#a855f7,#ff5c5c); transition: width .15s linear; }
-  .mix-bar-label {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: .75rem; font-weight: 800; color: #4c1d95;
-  }
-
-  /* آزمون */
-  .quiz-card {
-    background: var(--cream); border: 2.5px dashed var(--cream-border);
-    border-radius: 20px; padding: 13px; margin-bottom: 11px; box-shadow: 0 4px 0 #eadba8;
-  }
-  .quiz-card .q-title { font-weight: 800; font-size: .9rem; margin-bottom: 8px; color: #5b4000; }
-  .opt {
-    display: flex; align-items: center; padding: 8px 11px; margin: 5px 0;
-    background: white; border: 2px solid #f0e2b6; border-radius: 12px;
-    cursor: pointer; font-size: .86rem; font-weight: 600; color: #334155;
-  }
-  .opt input { display: none; }
-  .opt .dot {
-    width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #cbd5e1;
-    margin-left: 9px; flex-shrink: 0; position: relative;
-  }
-  .opt input:checked + .dot { border-color: #f59e0b; background: #f59e0b; }
-  .opt input:checked + .dot::after {
-    content: ''; position: absolute; width: 7px; height: 7px;
-    background: white; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%);
-  }
-  .quiz-card.correct { background: #e2fbe8; border-color: #4ade80; box-shadow: 0 4px 0 #86efac; }
-  .quiz-card.wrong { background: #fee2e2; border-color: #f87171; box-shadow: 0 4px 0 #fca5a5; }
-  .fb { margin-top: 7px; padding: 7px 10px; border-radius: 10px; font-size: .82rem; font-weight: 700; display: none; }
-  .fb.show { display: block; }
-  .fb.ok { background: #bbf7d0; color: #166534; }
-  .fb.no { background: #fecaca; color: #991b1b; }
-  .score-box {
-    display: none; text-align: center;
-    background: linear-gradient(135deg,#fff8e1,#dbeafe);
-    border: 2.5px dashed #f59e0b; border-radius: 20px;
-    padding: 15px; margin-top: 9px; font-weight: 800; color: #92400e;
-  }
-  .score-box.show { display: block; }
-
-  /* مودال */
-  .modal-overlay {
-    position: fixed; inset: 0; background: rgba(15,23,42,.5);
-    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: white; border-radius: 22px; padding: 18px;
-    max-width: 360px; width: 100%; text-align: center;
-  }
-  .modal h3 { margin-bottom: 8px; font-size: 1.02rem; }
-  .modal p { font-size: .86rem; color: var(--text-soft); margin-bottom: 13px; }
-  .modal-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 11px; }
-  .modal-list button, .modal .close-btn {
-    background: linear-gradient(180deg,#7ee8a2,#4cd47a); color: #064e26;
-    border: none; padding: 9px; border-radius: 14px;
-    font-family: inherit; font-weight: 800; font-size: .88rem; cursor: pointer;
-    box-shadow: 0 4px 0 #2ea85c; width: 100%;
-  }
-  .modal-list button.alt { background: linear-gradient(180deg,#c4b5fd,#8b5cf6); color: white; box-shadow: 0 4px 0 #6d28d9; }
-  .modal-list button.pink { background: linear-gradient(180deg,#f9a8d4,#ec4899); color: white; box-shadow: 0 4px 0 #be185d; }
-</style>
-</head>
-<body>
-
-<!-- ================= صفحه اصلی ================= -->
-<div class="view active" id="viewHome">
-  <div class="hero">
-    <div class="hero-fallback"><span>🎓</span><span>🚗</span><span>📐</span><span>⚗️</span></div>
-  </div>
-  <div class="credit">طراح و مدرس: مریم مولوی</div>
-
-  <section class="chapters-section">
-    <div class="section-heading">فصل‌های کتاب</div>
-    <div class="chapters-grid">
-      <div class="chapter-card ch-1" onclick="openChapter(1)">
-        <span class="num">۱</span><span class="title">فیزیک و اندازه‌گیری</span>
-      </div>
-      <div class="chapter-card ch-2" onclick="openChapter(2)">
-        <span class="num">۲</span><span class="title">ویژگی‌های فیزیکی مواد</span>
-      </div>
-      <div class="chapter-card ch-3" onclick="openChapter(3)">
-        <span class="num">۳</span><span class="title">کار و انرژی و توان</span>
-      </div>
-      <div class="chapter-card ch-4" onclick="openChapter(4)">
-        <span class="num">۴</span><span class="title">دما و گرما</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="features-section">
-    <div class="section-heading">امکانات آموزشی</div>
-    <div class="features-grid">
-      <button class="feature-btn" onclick="openFeature('notes')"><span>📖</span> درس‌نامه تصویری</button>
-      <button class="feature-btn" onclick="openFeature('sim')"><span>⚗️</span> آزمایشگاه مجازی</button>
-      <button class="feature-btn" onclick="openFeature('quiz')"><span>📝</span> آزمون تعاملی</button>
-      <button class="feature-btn" onclick="openFeature('konkur')"><span>🎓</span> سوالات کنکور</button>
-    </div>
-  </section>
-</div>
-
-<!-- ================= فصل ۲: مویینگی ================= -->
-<div class="view" id="viewCapillary">
-  <div class="book-frame">
-    <span class="star" style="top:14px;right:18px;">★</span>
-    <span class="star" style="top:70px;left:14px;animation-delay:.7s;">✦</span>
-    <span class="star" style="bottom:30px;right:20px;animation-delay:1.4s;">★</span>
-
-    <button class="back-btn" onclick="showView('viewHome')">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">💧 مویینگی: آب در برابر جیوه</div>
-    </div>
-
-    <nav class="tabs">
-      <button class="active" onclick="switchTab(this,'tabCap-lesson')">📖 آموزش</button>
-      <button onclick="switchTab(this,'tabCap-sim')">⚗️ شبیه‌ساز</button>
-      <button onclick="switchTab(this,'tabCap-quiz')">✏️ آزمون</button>
-    </nav>
-
-    <section id="tabCap-lesson" class="section active">
-      <div class="qa-row">
-        <div class="card-blue">
-          <div class="card-label">💧 آب (Water) — منیسک مقعر (U-شکل)</div>
-          <div class="card-text">
-            نیروی <strong>دگرچسبی (آب-شیشه) &gt; همچسبی (آب-آب)</strong>.<br>
-            آب تمایل به چسبیدن به دیواره دارد، سطح شیشه را خیس می‌کند و در لوله مویین <strong>بالا می‌رود</strong>.
-          </div>
-        </div>
-        <div class="card-cream">
-          <div class="card-label">🪙 جیوه (Mercury) — منیسک محدب (گنبدی)</div>
-          <div class="card-text">
-            نیروی <strong>دگرچسبی (جیوه-شیشه) &lt; همچسبی (جیوه-جیوه)</strong>.<br>
-            جیوه سطح شیشه را خیس نمی‌کند و در لوله مویین <strong>پایین‌تر از سطح ظرف</strong> قرار می‌گیرد.
-          </div>
-        </div>
-      </div>
-
-      <div class="card-pink" style="margin-bottom:12px;">
-        <span class="q-icon">💡</span>
-        <div class="card-label">🏛️ فعالیت ۲-۶: نبرد با مویینگی در معماری</div>
-        <div class="card-text">
-          تراوش آب از منفذهای مویین دیوار می‌تواند خسارت‌بار باشد. امروزه دیوارها را با مواد ناتراوا (مانند قیر) می‌پوشانند.<br><br>
-          در معماری سنتی ایران، به جای قیر از <strong>ملات ساروج</strong> (مخلوطی مقاوم در برابر آب) و پایه‌های سنگی استفاده می‌کردند.<br>
-          <strong>نکته تاریخی:</strong> سازه‌های آبی شوشتر (از دوران هخامنشی تا ساسانی) نمونه‌ای درخشان از این معماری هستند.
-        </div>
-      </div>
-    </section>
-
-    <section id="tabCap-sim" class="section">
-      <div class="mode-switch">
-        <button class="mode-btn active-b" id="btnCapWater">💧 آب در شیشه</button>
-        <button class="mode-btn" id="btnCapMercury">🪙 جیوه در شیشه</button>
-      </div>
-      <div class="canvas-box">
-        <canvas id="capCanvas" width="680" height="380"></canvas>
-      </div>
-      <div class="slider-box">
-        <div class="slider-label">
-          <span>📏 شعاع لوله مویین</span>
-          <span id="capRVal">0.5 mm</span>
-        </div>
-        <input type="range" id="capR" min="0.2" max="1.5" step="0.1" value="0.5">
-      </div>
-      <div class="sim-status" id="capStatus">آب به دلیل دگرچسبی بیشتر، در لوله بالا می‌رود (منیسک مقعر).</div>
-    </section>
-
-    <section id="tabCap-quiz" class="section">
-      <div id="quizListCap"></div>
-      <button class="btn-candy btn-play" style="width:100%" onclick="checkQuiz('cap')">✓ تصحیح پاسخ‌ها</button>
-      <div class="score-box" id="scoreBoxCap"></div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= فصل ۲: فشار در شاره‌ها ================= -->
-<div class="view" id="viewPressure">
-  <div class="book-frame">
-    <span class="star" style="top:14px;left:18px;">★</span>
-    <span class="star" style="bottom:36px;right:18px;animation-delay:1s;">✦</span>
-
-    <button class="back-btn" onclick="showView('viewHome')">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">🌊 ۲-۳ فشار در شاره‌ها (مایعات و گازها)</div>
-    </div>
-
-    <nav class="tabs">
-      <button class="active" onclick="switchTab(this,'tabPrs-lesson')">📖 آموزش</button>
-      <button onclick="switchTab(this,'tabPrs-sim')">⚗️ شبیه‌ساز</button>
-      <button onclick="switchTab(this,'tabPrs-quiz')">✏️ آزمون</button>
-    </nav>
-
-    <section id="tabPrs-lesson" class="section active">
-      <div class="card-pink" style="margin-bottom:11px;">
-        <div class="card-label">📐 تعریف فشار</div>
-        <div class="card-text">فشار (P) برابر است با نسبت اندازه نیروی عمودی (F) وارد بر یک سطح فرضی، به مساحت آن سطح (A).</div>
-        <div class="formula-box">P = F / A</div>
-        <div class="card-text">یکای SI فشار، <strong>پاسکال (Pa)</strong> است: 1Pa = 1N/m²</div>
-      </div>
-
-      <div class="qa-row">
-        <div class="card-mint">
-          <div class="card-label">🚗 فشار گازها</div>
-          <div class="card-text">در گازهای رقیق، فشار ناشی از برخورد مداوم مولکول‌های گاز به دیواره است.</div>
-        </div>
-        <div class="card-cream">
-          <div class="card-label">🤿 احساس فشار در استخر</div>
-          <div class="card-text">احساس نیروی عمودی روی پرده گوش هنگام شنا در استخر، به دلیل فشار آب در عمق است.</div>
-        </div>
-      </div>
-
-      <div class="card-blue" style="margin-bottom:11px;">
-        <div class="card-label">🌊 رابطه کلی فشار با عمق</div>
-        <div class="card-text">چون شاره در تعادل است: <strong>P₂A = P₁A + mg</strong></div>
-        <div class="formula-box">P = P₀ + ρ g h</div>
-        <div class="card-text">P₀ فشار هوا در سطح آزاد (~۱٫۰۱۳×۱۰⁵ Pa)، ρ چگالی شاره، g شتاب گرانش و h عمق است.</div>
-      </div>
-
-      <div class="card-pink" style="margin-bottom:11px;">
-        <div class="card-label">❓ پرسش ۲-۴: آیا شکل ظرف در فشار تأثیر دارد؟</div>
-        <div class="card-text">
-          طبق P = P₀ + ρgh، فشار در شاره ساکن <strong>فقط به عمق h، چگالی ρ و فشار سطح P₀</strong> بستگی دارد.<br>
-          نقاط هم‌تراز (عمق یکسان) در ظرف‌های مرتبط، فشار یکسانی دارند و شکل ظرف اثری ندارد!<br>
-          در محفظه‌های کوچک گاز، چون ρ بسیار ناچیز است، ρgh صفر فرض شده و فشار در تمام محفظه یکسان است.
-        </div>
-      </div>
-
-      <div class="card-cream" style="margin-bottom:11px;">
-        <div class="card-label">🚢 مثال ۲-۱: زیردریایی</div>
-        <div class="card-text">
-          پنجره‌ای به شعاع r = 0.40m، فشار P = 9.0×10⁵ Pa:<br>
-          گام ۱: A = πr² = 3.14 × (0.40)² ≈ 0.50 m²<br>
-          گام ۲: F = PA = (9.0×10⁵)(0.50) = <strong>4.5×10⁵ N</strong> (معادل وزن جسمی به جرم 4.5×10⁴ kg!)
-        </div>
-      </div>
-
-      <div class="card-blue" style="margin-bottom:11px;">
-        <div class="card-label">🐸 مثال ۲-۲: دریاچه (h = 12m)</div>
-        <div class="card-text">
-          P = P₀ + ρgh = 1.01×10⁵ + (1000)(9.8)(12) = <strong>2.19×10⁵ Pa</strong><br>
-          نقاط هم‌تراز A و B فشار یکسانی دارند.
-        </div>
-      </div>
-
-      <div class="card-mint">
-        <div class="card-label">🧪 مثال ۲-۳: معمای لوله U شکل (جیوه و آب)</div>
-        <div class="card-text">
-          نقاط هم‌تراز A و B درون جیوه: P_A = P_B<br>
-          ρ_m h_m = ρ_w h_w ← (13600) h_m = (1000)(34cm)<br>
-          <strong>h_m = 2.5 cm</strong> (اختلاف ارتفاع جیوه)
-        </div>
-      </div>
-    </section>
-
-    <section id="tabPrs-sim" class="section">
-      <div class="mode-switch">
-        <button class="mode-btn active-b" id="btnPrsSub">🌊 عمق و فشار</button>
-        <button class="mode-btn" id="btnPrsVessels">🏺 ظروف مرتبطه</button>
-        <button class="mode-btn" id="btnPrsU">🧪 لوله U شکل</button>
-      </div>
-      <div class="canvas-box">
-        <canvas id="prsCanvas" width="680" height="390"></canvas>
-      </div>
-      <div class="slider-box" id="prsSliderBox">
-        <div class="slider-label">
-          <span id="prsSliderTitle">📏 عمق (h)</span>
-          <span id="prsSliderVal">10 m</span>
-        </div>
-        <input type="range" id="prsRange" min="1" max="20" step="1" value="10">
-      </div>
-      <div class="sim-status" id="prsStatus">فشار با عمق زیاد می‌شود: P = P₀ + ρgh</div>
-    </section>
-
-    <section id="tabPrs-quiz" class="section">
-      <div id="quizListPrs"></div>
-      <button class="btn-candy btn-play" style="width:100%" onclick="checkQuiz('prs')">✓ تصحیح پاسخ‌ها</button>
-      <div class="score-box" id="scoreBoxPrs"></div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= صفحه ۴-۱۳: بطری‌های جادویی ================= -->
-<div class="view" id="viewPage413">
-  <div class="book-frame">
-    <span class="star" style="top:14px;right:18px;">★</span>
-    <span class="star" style="top:70px;left:14px;animation-delay:.7s;">✦</span>
-    <span class="star" style="bottom:30px;right:20px;animation-delay:1.4s;">★</span>
-
-    <button class="back-btn" onclick="showView('viewHome')">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">🧪 فعالیت ۴-۱۳: آزمایش بطری‌های جادویی!</div>
-    </div>
-
-    <nav class="tabs">
-      <button class="active" onclick="switchTab(this,'tab413-lesson')">📖 آموزش</button>
-      <button onclick="switchTab(this,'tab413-sim')">⚗️ شبیه‌ساز</button>
-      <button onclick="switchTab(this,'tab413-quiz')">✏️ آزمون</button>
-    </nav>
-
-    <section id="tab413-lesson" class="section active">
-      <div class="qa-row">
-        <div class="card-cream">
-          <span class="q-icon">؟</span>
-          <div class="card-label">پرسش:</div>
-          <div class="card-text">چه ارتباطی بین انتقال گرما به روش همرفت و ضریب انبساط حجمی برای یک مایع وجود دارد؟</div>
-        </div>
-        <div class="card-blue">
-          <div class="card-label">پاسخ:</div>
-          <div class="card-text">هرچه ضریب انبساط حجمی یک مایع بیشتر باشد، با دریافت مقدار مشخصی گرما، حجم آن بیشتر افزایش می‌یابد. در نتیجه چگالی آن بخش سریع‌تر کاهش یافته و اختلاف چگالی شدیدی ایجاد می‌شود. این اختلاف باعث نیروی شناوری قوی‌تر شده و جریان همرفت با قدرت و سرعت بیشتری شکل می‌گیرد.</div>
-        </div>
-      </div>
-      <div class="card-blue" style="margin-bottom:11px;">
-        <div class="card-label">🔬 دو حالت آزمایش:</div>
-        <div class="card-text">
-          <strong>حالت الف:</strong> آب گرم در پایین، آب سرد در بالا ← همرفت و اختلاط رخ می‌دهد.<br><br>
-          <strong>حالت ب:</strong> آب سرد در پایین، آب گرم در بالا ← لایه‌ها پایدار می‌مانند و همرفت متوقف می‌شود.
-        </div>
-      </div>
-      <div class="card-mint">
-        <div class="card-label">💡 پاسخ علمی:</div>
-        آب گرم چگالی کمتری دارد و بالا می‌رود. اما وقتی آب سرد در پایین باشد، سر جای خود می‌ماند و چون آب گرم بالا توانایی پایین آمدن ندارد، جریان همرفت متوقف می‌شود.
-      </div>
-    </section>
-
-    <section id="tab413-sim" class="section">
-      <div class="mode-switch">
-        <button class="mode-btn active-a" id="btnModeA">🔥 حالت الف: گرم پایین</button>
-        <button class="mode-btn" id="btnModeB">❄️ حالت ب: سرد پایین</button>
-      </div>
-      <div class="canvas-box">
-        <canvas id="simCanvas" width="680" height="460"></canvas>
-      </div>
-      <div class="mix-bar-wrap" id="mixBarWrap">
-        <div class="mix-bar" id="mixBar"></div>
-        <div class="mix-bar-label" id="mixBarLabel">میزان اختلاط: ۰٪</div>
-      </div>
-      <div class="sim-controls">
-        <button class="btn-candy btn-play" id="playBtn">▶ شروع آزمایش</button>
-        <button class="btn-candy btn-reset" id="resetBtn">↺ بازنشانی</button>
-      </div>
-      <div class="sim-status" id="simStatus">حالت الف: آب گرم پایین است و آماده بالا رفتن...</div>
-    </section>
-
-    <section id="tab413-quiz" class="section">
-      <div id="quizList413"></div>
-      <button class="btn-candy btn-play" style="width:100%" onclick="checkQuiz(413)">✓ تصحیح پاسخ‌ها</button>
-      <div class="score-box" id="scoreBox413"></div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= صفحه وارونگی هوا ================= -->
-<div class="view" id="viewInversion">
-  <div class="book-frame">
-    <span class="star" style="top:14px;left:18px;">★</span>
-    <span class="star" style="bottom:36px;right:18px;animation-delay:1s;">✦</span>
-
-    <button class="back-btn" onclick="showView('viewHome')">← بازگشت به فهرست</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">🌫️ پدیده وارونگی هوا</div>
-    </div>
-
-    <nav class="tabs">
-      <button class="active" onclick="switchTab(this,'tabInv-lesson')">📖 آموزش</button>
-      <button onclick="switchTab(this,'tabInv-sim')">🏭 شبیه‌ساز</button>
-      <button onclick="switchTab(this,'tabInv-quiz')">✏️ آزمون</button>
-    </nav>
-
-    <section id="tabInv-lesson" class="section active">
-      <div class="qa-row">
-        <div class="card-cream">
-          <span class="q-icon">؟</span>
-          <div class="card-label">پرسش:</div>
-          <div class="card-text">در حالت عادی هوا، دما با افزایش ارتفاع چه تغییری می‌کند؟</div>
-        </div>
-        <div class="card-blue">
-          <div class="card-label">پاسخ:</div>
-          <div class="card-text">در حالت عادی، هوای نزدیک زمین گرم‌تر است و بالا می‌رود؛ هوای سردتر از بالا پایین می‌آید و جریان همرفت برقرار می‌شود.</div>
-        </div>
-      </div>
-      <div class="card-blue" style="margin-bottom:11px;">
-        <div class="card-label">پاسخ وارونگی:</div>
-        <div class="card-text">در وارونگی دما، یک لایه هوای <strong>گرم</strong> روی لایه هوای <strong>سرد</strong> نزدیک زمین قرار می‌گیرد. همرفت عمودی متوقف شده و دود و آلاینده‌ها زیر سقف گرم محبوس می‌مانند.</div>
-      </div>
-    </section>
-
-    <section id="tabInv-sim" class="section">
-      <div class="mode-switch">
-        <button class="mode-btn active-b" id="btnInvNormal">🌤️ حالت عادی</button>
-        <button class="mode-btn" id="btnInvInversion">🏭 وارونگی دما</button>
-      </div>
-      <div class="canvas-box">
-        <canvas id="invCanvas" width="680" height="460"></canvas>
-      </div>
-      <div class="sim-controls">
-        <button class="btn-candy btn-play" id="invPlayBtn">▶ شروع شبیه‌سازی</button>
-        <button class="btn-candy btn-reset" id="invResetBtn">↺ بازنشانی</button>
-      </div>
-      <div class="sim-status" id="invStatus">حالت عادی: دود کارخانه بالا می‌رود و پخش می‌شود.</div>
-    </section>
-
-    <section id="tabInv-quiz" class="section">
-      <div id="quizListInv"></div>
-      <button class="btn-candy btn-play" style="width:100%" onclick="checkQuiz('inv')">✓ تصحیح پاسخ‌ها</button>
-      <div class="score-box" id="scoreBoxInv"></div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= مودال ================= -->
-<div class="modal-overlay" id="modal" onclick="if(event.target.id==='modal') closeModal()">
-  <div class="modal">
-    <h3 id="modalTitle"></h3>
-    <div class="modal-list" id="modalList"></div>
-    <p id="modalText"></p>
-    <button class="close-btn" onclick="closeModal()">بستن</button>
-  </div>
-</div>
-
-<script>
-if (!CanvasRenderingContext2D.prototype.roundRect) {
-  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
-    if (w < 2*r) r = w/2;
-    if (h < 2*r) r = h/2;
-    this.beginPath(); this.moveTo(x+r,y);
-    this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
-    this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r);
-    this.closePath(); return this;
-  };
-}
-
-let activeRaf = null;
-let playing413 = false, playingInv = false;
-
-function stopAllAnimations() {
-  if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
-  playing413 = false; playingInv = false;
-}
-
-function showView(id) {
-  stopAllAnimations();
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
-  if (id === 'viewPage413') { update413UI(); draw413(); }
-  if (id === 'viewInversion') { drawInv(); }
-  if (id === 'viewCapillary') { drawCap(); }
-  if (id === 'viewPressure') { drawPrs(); }
-}
-
-function switchTab(btn, sectionId) {
-  const nav = btn.closest('.tabs');
-  nav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const parent = nav.closest('.book-frame');
-  parent.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById(sectionId).classList.add('active');
-  if (sectionId === 'tabCap-sim') drawCap();
-  if (sectionId === 'tabPrs-sim') drawPrs();
-}
-
-function openChapter(n) {
-  const ml = document.getElementById('modalList');
-  if (n === 2) {
-    document.getElementById('modalTitle').textContent = 'فصل ۲: ویژگی‌های فیزیکی مواد';
-    document.getElementById('modalText').textContent = 'بخش مورد نظر را انتخاب کن:';
-    ml.innerHTML = `
-      <button class="pink" onclick="closeModal(); showView('viewCapillary')">💧 مویینگی (آب و جیوه)</button>
-      <button class="alt" onclick="closeModal(); showView('viewPressure')">🌊 فشار در شاره‌ها</button>
-    `;
-    document.getElementById('modal').classList.add('show');
-  } else if (n === 4) {
-    document.getElementById('modalTitle').textContent = 'فصل ۴: دما و گرما';
-    document.getElementById('modalText').textContent = 'بخش مورد نظر را انتخاب کن:';
-    ml.innerHTML = `
-      <button onclick="closeModal(); showView('viewPage413')">🧪 آزمایش بطری‌های جادویی</button>
-      <button class="alt" onclick="closeModal(); showView('viewInversion')">🌫️ پدیده وارونگی هوا</button>
-    `;
-    document.getElementById('modal').classList.add('show');
-  } else {
-    showInfo('فصل ' + n, 'این فصل به‌زودی اضافه می‌شود.');
-  }
-}
-
-function openFeature(type) {
-  const ml = document.getElementById('modalList');
-  if (type === 'sim' || type === 'notes' || type === 'quiz') {
-    const titles = { sim: 'آزمایشگاه مجازی', notes: 'درس‌نامه تصویری', quiz: 'آزمون تعاملی' };
-    document.getElementById('modalTitle').textContent = titles[type];
-    document.getElementById('modalText').textContent = 'بخش مورد نظر را انتخاب کن:';
-    let suffix = type === 'sim' ? '-sim' : (type === 'notes' ? '-lesson' : '-quiz');
-    ml.innerHTML = `
-      <button class="pink" onclick="closeModal(); openPageTab('viewCapillary','tabCap${suffix}')">💧 مویینگی</button>
-      <button class="alt" onclick="closeModal(); openPageTab('viewPressure','tabPrs${suffix}')">🌊 فشار در شاره‌ها</button>
-      <button onclick="closeModal(); openPageTab('viewPage413','tab413${suffix}')">🧪 بطری‌های جادویی</button>
-      <button class="alt" onclick="closeModal(); openPageTab('viewInversion','tabInv${suffix}')">🌫️ وارونگی هوا</button>
-    `;
-    document.getElementById('modal').classList.add('show');
-  } else {
-    showInfo('سوالات کنکور', 'به‌زودی اضافه می‌شود.');
-  }
-}
-
-function openPageTab(viewId, tabId) {
-  showView(viewId);
-  const frame = document.getElementById(viewId).querySelector('.book-frame');
-  const targetBtn = [...frame.querySelectorAll('.tabs button')].find(b => b.getAttribute('onclick').includes(tabId));
-  if (targetBtn) switchTab(targetBtn, tabId);
-}
-
-function showInfo(title, text) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalList').innerHTML = '';
-  document.getElementById('modalText').textContent = text;
-  document.getElementById('modal').classList.add('show');
-}
-function closeModal() { document.getElementById('modal').classList.remove('show'); }
-
-// =========================================================
-// شبیه‌ساز مویینگی (فصل ۲)
-// =========================================================
-const capCanvas = document.getElementById('capCanvas');
-const capCtx = capCanvas.getContext('2d');
-const capR = document.getElementById('capR');
-const capRVal = document.getElementById('capRVal');
-let capMode = 'water';
-
-function drawCap() {
-  capCtx.clearRect(0, 0, capCanvas.width, capCanvas.height);
-  const r = parseFloat(capR.value);
-  capRVal.textContent = r.toFixed(1) + ' mm';
-
-  const isWater = capMode === 'water';
-  const baseY = 250;
-  const beaker = { x: 200, y: 120, w: 280, h: 210 };
-  const tube = { x: 315, y: 40, w: 50, h: 310 };
-
-  // پس‌زمینه
-  capCtx.fillStyle = isWater ? '#f0f9ff' : '#f8fafc';
-  capCtx.fillRect(0, 0, capCanvas.width, capCanvas.height);
-
-  // بشر
-  capCtx.fillStyle = 'rgba(255,255,255,0.6)';
-  capCtx.strokeStyle = '#7cb8dc';
-  capCtx.lineWidth = 3;
-  capCtx.beginPath(); capCtx.roundRect(beaker.x, beaker.y, beaker.w, beaker.h, 20);
-  capCtx.fill(); capCtx.stroke();
-
-  // مایع داخل بشر
-  const liqColor = isWater ? 'rgba(96,176,255,0.55)' : 'rgba(148,163,184,0.75)';
-  const liqBorder = isWater ? '#3b82f6' : '#64748b';
-  capCtx.save();
-  capCtx.beginPath(); capCtx.roundRect(beaker.x+4, beaker.y+4, beaker.w-8, beaker.h-8, 16); capCtx.clip();
-  capCtx.fillStyle = liqColor;
-  capCtx.fillRect(beaker.x, baseY, beaker.w, beaker.h);
-  capCtx.restore();
-
-  // لوله مویین
-  capCtx.strokeStyle = '#94a3b8';
-  capCtx.lineWidth = 2.5;
-  capCtx.fillStyle = 'rgba(255,255,255,0.45)';
-  capCtx.beginPath(); capCtx.roundRect(tube.x, tube.y, tube.w, tube.h, 8);
-  capCtx.fill(); capCtx.stroke();
-
-  // ارتفاع مویینگی: h ∝ 1/r
-  const hCap = (isWater ? 1 : -1) * (24 / r); // پیکسل
-  const surfaceInTube = baseY - hCap;
-
-  // مایع داخل لوله
-  capCtx.save();
-  capCtx.beginPath(); capCtx.roundRect(tube.x+3, tube.y+3, tube.w-6, tube.h-6, 6); capCtx.clip();
-  capCtx.fillStyle = liqColor;
-  capCtx.fillRect(tube.x, surfaceInTube, tube.w, tube.y + tube.h - surfaceInTube);
-  capCtx.restore();
-
-  // منیسک (مقعر برای آب، محدب برای جیوه)
-  capCtx.beginPath();
-  if (isWater) {
-    // U شکل (مقعر)
-    capCtx.moveTo(tube.x+3, surfaceInTube);
-    capCtx.quadraticCurveTo(tube.x + tube.w/2, surfaceInTube + 14, tube.x + tube.w - 3, surfaceInTube);
-  } else {
-    // گنبدی (محدب)
-    capCtx.moveTo(tube.x+3, surfaceInTube);
-    capCtx.quadraticCurveTo(tube.x + tube.w/2, surfaceInTube - 14, tube.x + tube.w - 3, surfaceInTube);
-  }
-  capCtx.strokeStyle = liqBorder; capCtx.lineWidth = 3; capCtx.stroke();
-
-  // فلش‌های بالا/پایین
-  capCtx.strokeStyle = isWater ? '#0ea5e9' : '#f59e0b';
-  capCtx.fillStyle = isWater ? '#0ea5e9' : '#f59e0b';
-  capCtx.lineWidth = 4;
-  const dir = isWater ? -1 : 1;
-  const startY = baseY + dir * 10;
-  const endY = surfaceInTube + dir * 25;
-  capCtx.beginPath(); capCtx.moveTo(370, startY); capCtx.lineTo(370, endY); capCtx.stroke();
-  capCtx.beginPath();
-  capCtx.moveTo(370, endY);
-  capCtx.lineTo(362, endY - dir*12);
-  capCtx.lineTo(378, endY - dir*12);
-  capCtx.closePath(); capCtx.fill();
-
-  // برچسب‌ها
-  capCtx.fillStyle = '#1e3a5f';
-  capCtx.font = 'bold 14px Vazirmatn, sans-serif';
-  capCtx.textAlign = 'center';
-  capCtx.fillText(isWater ? '💧 آب: منیسک مقعر (U-شکل)' : '🪙 جیوه: منیسک محدب (گنبدی)', 340, 28);
-  capCtx.font = 'bold 13px Vazirmatn, sans-serif';
-  capCtx.fillText(isWater ? 'دگرچسبی > همچسبی ← بالا می‌رود' : 'همچسبی > دگرچسبی ← پایین می‌رود', 110, 90);
-  capCtx.fillText(`h ≈ ${(isWater ? 1 : -1) * (12/r).toFixed(1)} mm`, 520, surfaceInTube);
-}
-
-document.getElementById('btnCapWater').addEventListener('click', () => {
-  capMode = 'water';
-  document.getElementById('btnCapWater').classList.add('active-b');
-  document.getElementById('btnCapMercury').classList.remove('active-a');
-  document.getElementById('capStatus').textContent = 'آب به دلیل دگرچسبی بیشتر، در لوله بالا می‌رود (منیسک مقعر).';
-  drawCap();
-});
-document.getElementById('btnCapMercury').addEventListener('click', () => {
-  capMode = 'mercury';
-  document.getElementById('btnCapMercury').classList.add('active-a');
-  document.getElementById('btnCapWater').classList.remove('active-b');
-  document.getElementById('capStatus').textContent = 'جیوه به دلیل همچسبی بیشتر، در لوله پایین‌تر می‌رود (منیسک محدب).';
-  drawCap();
-});
-capR.addEventListener('input', drawCap);
-
-// =========================================================
-// شبیه‌ساز فشار در شاره‌ها (فصل ۲)
-// =========================================================
-const prsCanvas = document.getElementById('prsCanvas');
-const prsCtx = prsCanvas.getContext('2d');
-const prsRange = document.getElementById('prsRange');
-const prsSliderTitle = document.getElementById('prsSliderTitle');
-const prsSliderVal = document.getElementById('prsSliderVal');
-let prsMode = 'sub'; // sub | vessels | u
-
-function drawPrs() {
-  prsCtx.clearRect(0, 0, prsCanvas.width, prsCanvas.height);
-  const val = parseFloat(prsRange.value);
-
-  if (prsMode === 'sub') {
-    prsSliderTitle.textContent = '📏 عمق (h)';
-    prsSliderVal.textContent = val + ' m';
-    const P0 = 1.01e5;
-    const rho = 1000;
-    const g = 9.8;
-    const P = P0 + rho * g * val;
-    const A = 0.50; // m² پنجره زیردریایی
-    const F = P * A;
-
-    // آب دریا
-    const grad = prsCtx.createLinearGradient(0, 0, 0, prsCanvas.height);
-    grad.addColorStop(0, '#38bdf8');
-    grad.addColorStop(1, '#0369a1');
-    prsCtx.fillStyle = grad;
-    prsCtx.fillRect(0, 0, prsCanvas.width, prsCanvas.height);
-
-    // موج سطح
-    prsCtx.fillStyle = 'rgba(255,255,255,0.25)';
-    prsCtx.fillRect(0, 0, prsCanvas.width, 18);
-
-    // زیردریایی
-    const subY = 70 + (val / 20) * 220;
-    prsCtx.fillStyle = '#facc15';
-    prsCtx.strokeStyle = '#ca8a04';
-    prsCtx.lineWidth = 3;
-    prsCtx.beginPath(); prsCtx.roundRect(240, subY, 200, 70, 35);
-    prsCtx.fill(); prsCtx.stroke();
-    // پنجره
-    prsCtx.fillStyle = '#bae6fd';
-    prsCtx.beginPath(); prsCtx.arc(310, subY+35, 22, 0, Math.PI*2); prsCtx.fill(); prsCtx.stroke();
-
-    // برچسب‌ها
-    prsCtx.fillStyle = '#ffffff';
-    prsCtx.font = 'bold 15px Vazirmatn, sans-serif';
-    prsCtx.textAlign = 'center';
-    prsCtx.fillText('🌊 عمق: ' + val + ' متر', 340, 36);
-    prsCtx.font = 'bold 14px Vazirmatn, sans-serif';
-    prsCtx.fillText(`P = ${(P/1e5).toFixed(2)} × 10⁵ Pa`, 340, 340);
-    prsCtx.fillText(`نیرو روی پنجره (A=0.5m²): F = ${(F/1e5).toFixed(2)} × 10⁵ N`, 340, 365);
-
-  } else if (prsMode === 'vessels') {
-    prsSliderTitle.textContent = '📏 ارتفاع مایع در ظرف اول (h)';
-    prsSliderVal.textContent = val * 5 + ' cm';
-
-    prsCtx.fillStyle = '#eef7fc';
-    prsCtx.fillRect(0, 0, prsCanvas.width, prsCanvas.height);
-
-    const bottomY = 320;
-    const hPx = 40 + val * 8; // ارتفاع مایع
-    const liqTop = bottomY - hPx;
-
-    // ظرف ۱ (استوانه ساده)
-    drawVesselShape(prsCtx, 90, 80, 100, bottomY-80, 14, '#7cb8dc');
-    // ظرف ۲ (زیگزاگ/کج)
-    prsCtx.strokeStyle = '#7cb8dc'; prsCtx.lineWidth = 3;
-    prsCtx.beginPath();
-    prsCtx.roundRect(270, 90, 90, 80, 12);
-    prsCtx.roundRect(300, 170, 90, 80, 12);
-    prsCtx.roundRect(270, 250, 120, 70, 12);
-    prsCtx.stroke();
-    // ظرف ۳ (ارلن مخروطی)
-    prsCtx.beginPath();
-    prsCtx.moveTo(510, 100); prsCtx.lineTo(590, 100);
-    prsCtx.lineTo(630, bottomY); prsCtx.lineTo(470, bottomY);
-    prsCtx.closePath(); prsCtx.fillStyle='rgba(255,255,255,0.6)'; prsCtx.fill(); prsCtx.stroke();
-
-    // مایع در سه ظرف (هم‌سطح)
-    prsCtx.fillStyle = 'rgba(244,114,182,0.55)';
-    prsCtx.fillRect(93, liqTop, 94, bottomY - liqTop);
-    prsCtx.fillRect(273, liqTop, 114, bottomY - liqTop);
-    prsCtx.beginPath();
-    const ratio = (bottomY - liqTop) / (bottomY - 100);
-    const topLeftX = 510 - ratio * 40;
-    const topRightX = 590 + ratio * 40;
-    prsCtx.moveTo(topLeftX, liqTop); prsCtx.lineTo(topRightX, liqTop);
-    prsCtx.lineTo(630, bottomY); prsCtx.lineTo(470, bottomY);
-    prsCtx.closePath(); prsCtx.fill();
-
-    // خط هم‌تراز و نقاط A,B,C
-    const depthLineY = liqTop + 40;
-    prsCtx.strokeStyle = '#1e3a5f'; prsCtx.setLineDash([6,5]); prsCtx.lineWidth = 2;
-    prsCtx.beginPath(); prsCtx.moveTo(70, depthLineY); prsCtx.lineTo(630, depthLineY); prsCtx.stroke();
-    prsCtx.setLineDash([]);
-
-    [140, 330, 550].forEach((px, idx) => {
-      prsCtx.fillStyle = '#1e3a5f';
-      prsCtx.beginPath(); prsCtx.arc(px, depthLineY, 6, 0, Math.PI*2); prsCtx.fill();
-      prsCtx.fillStyle = '#ffffff';
-      prsCtx.font = 'bold 13px Vazirmatn, sans-serif';
-      prsCtx.fillText(['A','B','C'][idx], px, depthLineY - 12);
-    });
-
-    prsCtx.fillStyle = '#1e3a5f';
-    prsCtx.font = 'bold 14px Vazirmatn, sans-serif';
-    prsCtx.textAlign = 'center';
-    prsCtx.fillText('ظروف مرتبطه: در عمق یکسان، فشار یکسان است (P_A = P_B = P_C)', 340, 36);
-    prsCtx.fillText('شکل ظرف در فشار اثری ندارد!', 340, 365);
-
-  } else if (prsMode === 'u') {
-    prsSliderTitle.textContent = '📏 ارتفاع آب (h_w)';
-    prsSliderVal.textContent = val * 2.5 + ' cm';
-
-    prsCtx.fillStyle = '#eef7fc';
-    prsCtx.fillRect(0, 0, prsCanvas.width, prsCanvas.height);
-
-    const hw = val * 2.5; // سانتی‌متر
-    const hm = (1000 / 13600) * hw; // اختلاف ارتفاع جیوه
-
-    const centerX = 340, topY = 60, botY = 310;
-    const tubeW = 90;
-
-    // لوله U
-    prsCtx.strokeStyle = '#94a3b8'; prsCtx.lineWidth = 4;
-    prsCtx.fillStyle = 'rgba(255,255,255,0.5)';
-    prsCtx.beginPath();
-    prsCtx.roundRect(centerX - 160, topY, tubeW, botY - topY, 10);
-    prsCtx.roundRect(centerX + 70, topY, tubeW, botY - topY, 10);
-    prsCtx.fill(); prsCtx.stroke();
-
-    // جیوه در پایین U
-    const hgTopLeft = botY - 80 - hm * 2;
-    const hgTopRight = botY - 80;
-    prsCtx.fillStyle = '#94a3b8';
-    prsCtx.fillRect(centerX - 158, hgTopLeft, tubeW - 4, botY - hgTopLeft);
-    prsCtx.fillRect(centerX + 72, hgTopRight, tubeW - 4, botY - hgTopRight);
-    prsCtx.fillRect(centerX - 158, botY - 20, 320, 30);
-
-    // آب در لوله راست
-    const waterHpx = hw * 3;
-    const waterTop = hgTopRight - waterHpx;
-    prsCtx.fillStyle = 'rgba(59,130,246,0.65)';
-    prsCtx.fillRect(centerX + 72, waterTop, tubeW - 4, waterHpx);
-
-    // خط هم‌تراز A و B
-    const lineY = hgTopRight;
-    prsCtx.strokeStyle = '#1e3a5f'; prsCtx.setLineDash([6,5]); prsCtx.lineWidth = 2;
-    prsCtx.beginPath(); prsCtx.moveTo(centerX - 175, lineY); prsCtx.lineTo(centerX + 175, lineY); prsCtx.stroke();
-    prsCtx.setLineDash([]);
-
-    prsCtx.fillStyle = '#1e3a5f';
-    prsCtx.beginPath(); prsCtx.arc(centerX - 115, lineY, 6, 0, Math.PI*2); prsCtx.fill();
-    prsCtx.beginPath(); prsCtx.arc(centerX + 115, lineY, 6, 0, Math.PI*2); prsCtx.fill();
-    prsCtx.fillStyle = '#ffffff';
-    prsCtx.font = 'bold 13px Vazirmatn, sans-serif';
-    prsCtx.textAlign = 'center';
-    prsCtx.fillText('A', centerX - 115, lineY - 12);
-    prsCtx.fillText('B', centerX + 115, lineY - 12);
-
-    prsCtx.fillStyle = '#1e3a5f';
-    prsCtx.font = 'bold 14px Vazirmatn, sans-serif';
-    prsCtx.fillText('🧪 لوله U شکل: جیوه و آب', 340, 32);
-    prsCtx.font = 'bold 13px Vazirmatn, sans-serif';
-    prsCtx.fillText(`آب: ${hw.toFixed(1)} cm  |  اختلاف جیوه: h_m = ${hm.toFixed(2)} cm`, 340, 365);
-    prsCtx.fillText('P_A = P_B ← ρ_m h_m = ρ_w h_w', 340, 388);
-  }
-}
-
-function drawVesselShape(ctx, x, y, w, h, r, strokeColor) {
-  ctx.fillStyle = 'rgba(255,255,255,0.6)';
-  ctx.strokeStyle = strokeColor;
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
-  ctx.fill(); ctx.stroke();
-}
-
-document.getElementById('btnPrsSub').addEventListener('click', () => {
-  prsMode = 'sub';
-  document.getElementById('btnPrsSub').classList.add('active-b');
-  document.getElementById('btnPrsVessels').classList.remove('active-inv');
-  document.getElementById('btnPrsU').classList.remove('active-pink');
-  prsRange.min = 1; prsRange.max = 20; prsRange.value = 10;
-  document.getElementById('prsStatus').textContent = 'فشار با عمق زیاد می‌شود: P = P₀ + ρgh';
-  drawPrs();
-});
-document.getElementById('btnPrsVessels').addEventListener('click', () => {
-  prsMode = 'vessels';
-  document.getElementById('btnPrsVessels').classList.add('active-inv');
-  document.getElementById('btnPrsSub').classList.remove('active-b');
-  document.getElementById('btnPrsU').classList.remove('active-pink');
-  prsRange.min = 1; prsRange.max = 20; prsRange.value = 10;
-  document.getElementById('prsStatus').textContent = 'در ظروف مرتبطه، فشار در عمق یکسان برابر است.';
-  drawPrs();
-});
-document.getElementById('btnPrsU').addEventListener('click', () => {
-  prsMode = 'u';
-  document.getElementById('btnPrsU').classList.add('active-pink');
-  document.getElementById('btnPrsSub').classList.remove('active-b');
-  document.getElementById('btnPrsVessels').classList.remove('active-inv');
-  prsRange.min = 2; prsRange.max = 20; prsRange.value = 13; // 34cm آب → 2.5cm جیوه
-  document.getElementById('prsStatus').textContent = 'در لوله U شکل، ρ_m h_m = ρ_w h_w برقرار است.';
-  drawPrs();
-});
-prsRange.addEventListener('input', drawPrs);
-
-// =========================================================
-// شبیه‌ساز ۴-۱۳: بطری‌های جادویی (فصل ۴)
-// =========================================================
-const canvas413 = document.getElementById('simCanvas');
-const ctx413 = canvas413.getContext('2d');
-let mode413 = 'A', particles413 = [], mixProgress = 0;
-const topBottle = { x: 240, y: 55, w: 200, h: 155 };
-const botBottle = { x: 240, y: 250, w: 200, h: 155 };
-
-function hexToRgb(hex) {
-  const m = hex.replace('#','');
-  const num = parseInt(m, 16);
-  return { r:(num>>16)&255, g:(num>>8)&255, b:num&255 };
-}
-function lerpColor(c1, c2, t) {
-  const a = hexToRgb(c1), b = hexToRgb(c2);
-  return `rgb(${Math.round(a.r+(b.r-a.r)*t)},${Math.round(a.g+(b.g-a.g)*t)},${Math.round(a.b+(b.b-a.b)*t)})`;
-}
-const COL = {
-  hotLight:'#ffb3b3', hotDark:'#ff5c5c',
-  coldLight:'#bfe4ff', coldDark:'#60b0ff',
-  mixLight:'#d8b4fe', mixDark:'#a855f7'
-};
-
-function init413() {
-  particles413 = [];
-  for (let i = 0; i < 45; i++) {
-    const isHot = i < 22;
-    let y;
-    if (mode413 === 'A') {
-      y = isHot ? botBottle.y + 30 + Math.random()*(botBottle.h-40)
-                : topBottle.y + 30 + Math.random()*(topBottle.h-40);
-    } else {
-      y = isHot ? topBottle.y + 30 + Math.random()*(topBottle.h-40)
-                : botBottle.y + 30 + Math.random()*(botBottle.h-40);
-    }
-    particles413.push({
-      x: topBottle.x + 25 + Math.random()*(topBottle.w-50), y,
-      vx: (Math.random()-.5)*.8, vy: (Math.random()-.5)*.8,
-      type: isHot ? 'hot' : 'cold', r: 6 + Math.random()*3
-    });
-  }
-}
-
-function drawBottle413(bottle, cTop, cBot, label) {
-  const {x,y,w,h} = bottle, r = 18;
-  ctx413.save();
-  ctx413.beginPath(); ctx413.roundRect(x,y,w,h,r);
-  ctx413.fillStyle = 'rgba(255,255,255,.55)'; ctx413.fill();
-  ctx413.strokeStyle = '#7cb8dc'; ctx413.lineWidth = 3; ctx413.stroke();
-  ctx413.restore();
-
-  ctx413.save();
-  ctx413.beginPath(); ctx413.roundRect(x+6,y+6,w-12,h-12,r-4); ctx413.clip();
-  const g = ctx413.createLinearGradient(0,y,0,y+h);
-  g.addColorStop(0,cTop); g.addColorStop(1,cBot);
-  ctx413.fillStyle = g; ctx413.fillRect(x,y,w,h);
-  ctx413.restore();
-
-  ctx413.fillStyle = '#1e3a5f';
-  ctx413.font = 'bold 14px Vazirmatn, sans-serif';
-  ctx413.textAlign = 'center';
-  ctx413.fillText(label, x+w/2, y-10);
-}
-
-function drawNeck413() {
-  ctx413.fillStyle = '#e5e7eb'; ctx413.strokeStyle = '#94a3b8'; ctx413.lineWidth = 2;
-  ctx413.beginPath(); ctx413.roundRect(315,205,50,50,8); ctx413.fill(); ctx413.stroke();
-  ctx413.fillStyle = '#d6b98c';
-  ctx413.beginPath(); ctx413.roundRect(305,218,70,16,6); ctx413.fill(); ctx413.stroke();
-  const gy = 430;
-  ctx413.fillStyle = '#b7e4c7';
-  ctx413.beginPath(); ctx413.roundRect(90,gy,500,24,12); ctx413.fill();
-  ctx413.strokeStyle = '#74c69d'; ctx413.stroke();
-  ctx413.font = '18px sans-serif'; ctx413.textAlign = 'center';
-  ctx413.fillText('🌱',140,gy+4); ctx413.fillText('🌿',510,gy+4);
-}
-
-function drawParticles413() {
-  particles413.forEach(p => {
-    const base = p.type === 'hot'
-      ? lerpColor(COL.hotDark, COL.mixDark, mixProgress)
-      : lerpColor(COL.coldDark, COL.mixDark, mixProgress);
-    const hi = p.type === 'hot'
-      ? lerpColor(COL.hotLight, COL.mixLight, mixProgress)
-      : lerpColor(COL.coldLight, COL.mixLight, mixProgress);
-    const grd = ctx413.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,p.r);
-    grd.addColorStop(0,hi); grd.addColorStop(1,base);
-    ctx413.beginPath(); ctx413.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx413.fillStyle = grd; ctx413.fill();
-  });
-}
-
-function drawArrow413(x1,y1,x2,y2,color,text) {
-  ctx413.strokeStyle = color; ctx413.fillStyle = color; ctx413.lineWidth = 4;
-  ctx413.beginPath(); ctx413.moveTo(x1,y1); ctx413.lineTo(x2,y2); ctx413.stroke();
-  const a = Math.atan2(y2-y1,x2-x1);
-  ctx413.beginPath(); ctx413.moveTo(x2,y2);
-  ctx413.lineTo(x2-12*Math.cos(a-Math.PI/6), y2-12*Math.sin(a-Math.PI/6));
-  ctx413.lineTo(x2-12*Math.cos(a+Math.PI/6), y2-12*Math.sin(a+Math.PI/6));
-  ctx413.closePath(); ctx413.fill();
-  ctx413.font = 'bold 12px Vazirmatn, sans-serif'; ctx413.textAlign = 'center';
-  ctx413.fillText(text, (x1+x2)/2, (y1+y2)/2 - 10);
-}
-
-function draw413() {
-  ctx413.clearRect(0,0,canvas413.width,canvas413.height);
-  if (mode413 === 'A') {
-    const tT = lerpColor(COL.coldLight,COL.mixLight,mixProgress);
-    const tB = lerpColor(COL.coldDark, COL.mixDark, mixProgress);
-    const bT = lerpColor(COL.hotLight, COL.mixLight,mixProgress);
-    const bB = lerpColor(COL.hotDark,  COL.mixDark, mixProgress);
-    const mixed = mixProgress > .85;
-    drawBottle413(topBottle, tT, tB, mixed ? '💜 مایع مخلوط‌شده' : 'آب سرد (آبی)');
-    drawBottle413(botBottle, bT, bB, mixed ? '💜 مایع مخلوط‌شده' : 'آب گرم (قرمز)');
-  } else {
-    drawBottle413(topBottle, COL.hotLight, COL.hotDark, 'آب گرم (قرمز)');
-    drawBottle413(botBottle, COL.coldLight, COL.coldDark, 'آب سرد (آبی)');
-  }
-  drawNeck413();
-  drawParticles413();
-
-  if (playing413) {
-    if (mode413 === 'A') {
-      drawArrow413(400,330,400,130,'#ef4444','آب گرم بالا می‌رود');
-      drawArrow413(280,130,280,330,'#3b82f6','آب سرد پایین می‌آید');
-    } else {
-      ctx413.fillStyle = '#64748b'; ctx413.font = 'bold 13px Vazirmatn, sans-serif';
-      ctx413.textAlign = 'center'; ctx413.fillText('🚫 بدون جریان همرفت', 340, 235);
-    }
-  }
-
-  ctx413.fillStyle = mode413 === 'A' ? '#b91c1c' : '#1d4ed8';
-  ctx413.font = 'bold 15px Vazirmatn, sans-serif'; ctx413.textAlign = 'center';
-  let title;
-  if (mode413 === 'A') {
-    if (mixProgress >= 1) title = '✅ اختلاط کامل شد! دو مایع یکنواخت شده‌اند';
-    else if (playing413) title = '🔥 همرفت فعال: آب‌ها در حال اختلاط هستند';
-    else title = 'حالت الف: گرم پایین، سرد بالا';
-  } else {
-    title = playing413 ? '❄️ پایدار: آب‌ها جدا مانده‌اند (بدون همرفت)' : 'حالت ب: سرد پایین، گرم بالا';
-  }
-  ctx413.fillText(title, canvas413.width/2, 32);
-}
-
-function updateParticles413() {
-  if (!playing413) return;
-  const sf = mode413 === 'A' ? 1.6 : .3;
-  particles413.forEach(p => {
-    if (mode413 === 'A') {
-      if (p.type === 'hot') {
-        p.vy -= .05;
-        if (p.y < topBottle.y + 20) { p.x += (p.x<340?2:-2)*.6; p.vy += .08; }
-        p.vx += Math.sin(Date.now()/500 + p.x)*.05;
-      } else {
-        p.vy += .05;
-        if (p.y > botBottle.y + botBottle.h - 25) { p.x += (p.x<340?2:-2)*.6; p.vy -= .08; }
-        p.vx += Math.cos(Date.now()/500 + p.x)*.05;
-      }
-    } else {
-      p.vx += (Math.random()-.5)*.15;
-      p.vy += (Math.random()-.5)*.15;
-    }
-    p.vx = Math.max(-2,Math.min(2,p.vx));
-    p.vy = Math.max(-1.8,Math.min(1.8,p.vy));
-    p.x += p.vx*sf; p.y += p.vy*sf;
-
-    if (mode413 === 'A') {
-      if (p.x < topBottle.x+14) { p.x = topBottle.x+14; p.vx *= -1; }
-      if (p.x > topBottle.x+topBottle.w-14) { p.x = topBottle.x+topBottle.w-14; p.vx *= -1; }
-      if (p.y < topBottle.y+14) { p.y = topBottle.y+14; p.vy = Math.abs(p.vy); }
-      if (p.y > botBottle.y+botBottle.h-14) { p.y = botBottle.y+botBottle.h-14; p.vy = -Math.abs(p.vy); }
-    } else {
-      const b = p.type === 'hot' ? topBottle : botBottle;
-      if (p.x < b.x+14) { p.x = b.x+14; p.vx *= -1; }
-      if (p.x > b.x+b.w-14) { p.x = b.x+b.w-14; p.vx *= -1; }
-      if (p.y < b.y+14) { p.y = b.y+14; p.vy *= -1; }
-      if (p.y > b.y+b.h-14) { p.y = b.y+b.h-14; p.vy *= -1; }
-    }
-  });
-
-  if (mode413 === 'A') {
-    mixProgress = Math.min(1, mixProgress + .005);
-    update413UI();
-  }
-}
-
-function update413UI() {
-  const wrap = document.getElementById('mixBarWrap');
-  const bar = document.getElementById('mixBar');
-  const label = document.getElementById('mixBarLabel');
-  const status = document.getElementById('simStatus');
-  if (mode413 === 'A' && (playing413 || mixProgress > 0)) {
-    wrap.style.display = 'block';
-    const pct = Math.round(mixProgress*100);
-    bar.style.width = pct + '%';
-    label.textContent = 'میزان اختلاط: ' + pct + '٪';
-    if (pct >= 100) status.textContent = '✅ اختلاط کامل شد! هر دو بطری بنفش یکنواخت شده‌اند.';
-    else if (playing413) status.textContent = `🔥 همرفت در جریان است — اختلاط: ${pct}٪`;
-  } else {
-    wrap.style.display = 'none';
-  }
-}
-
-function loop413() {
-  updateParticles413();
-  draw413();
-  if (playing413) activeRaf = requestAnimationFrame(loop413);
-}
-
-function setMode413(m) {
-  mode413 = m; playing413 = false; mixProgress = 0;
-  if (activeRaf) cancelAnimationFrame(activeRaf);
-  document.getElementById('btnModeA').classList.toggle('active-a', m === 'A');
-  document.getElementById('btnModeB').classList.toggle('active-b', m === 'B');
-  document.getElementById('playBtn').textContent = '▶ شروع آزمایش';
-  init413(); draw413(); update413UI();
-  document.getElementById('simStatus').textContent = m === 'A'
-    ? 'حالت الف: آب گرم پایین است. با شروع آزمایش، همرفت را ببینید.'
-    : 'حالت ب: آب سرد پایین است. لایه‌ها پایدار می‌مانند.';
-}
-
-document.getElementById('btnModeA').addEventListener('click', () => setMode413('A'));
-document.getElementById('btnModeB').addEventListener('click', () => setMode413('B'));
-document.getElementById('playBtn').addEventListener('click', () => {
-  playing413 = !playing413;
-  const btn = document.getElementById('playBtn');
-  if (playing413) {
-    btn.textContent = '⏸ توقف';
-    update413UI();
-    loop413();
-  } else {
-    btn.textContent = '▶ ادامه آزمایش';
-    if (activeRaf) cancelAnimationFrame(activeRaf);
-  }
-});
-document.getElementById('resetBtn').addEventListener('click', () => {
-  playing413 = false; mixProgress = 0;
-  if (activeRaf) cancelAnimationFrame(activeRaf);
-  document.getElementById('playBtn').textContent = '▶ شروع آزمایش';
-  init413(); draw413(); update413UI();
-});
-
-// =========================================================
-// شبیه‌ساز وارونگی هوا (فصل ۴)
-// =========================================================
-const invCanvas = document.getElementById('invCanvas');
-const invCtx = invCanvas.getContext('2d');
-let invMode = 'normal', invParticles = [], smoke = [], timeInv = 0;
-
-function initInv() {
-  invParticles = []; smoke = [];
-  for (let i = 0; i < 40; i++) {
-    const isHot = i < 20;
-    let y = invMode === 'normal'
-      ? (isHot ? 280 + Math.random()*140 : 40 + Math.random()*160)
-      : (isHot ? 40 + Math.random()*150 : 250 + Math.random()*160);
-    invParticles.push({
-      x: 40 + Math.random()*600, y,
-      vx: (Math.random()-.5)*.8, vy: (Math.random()-.5)*.8,
-      type: isHot ? 'hot' : 'cold', r: 5 + Math.random()*3
-    });
-  }
-  for (let i = 0; i < 25; i++) smoke.push(makeSmokeParticle());
-}
-function makeSmokeParticle() {
-  return {
-    x: 200 + (Math.random()-.5)*14, y: 318 + (Math.random()-.5)*8,
-    vx: (Math.random()-.5)*.5, vy: -1 - Math.random()*0.5,
-    r: 6 + Math.random()*6, alpha: 0.7
-  };
-}
-
-function drawCityInv() {
-  const skyGrad = invCtx.createLinearGradient(0,0,0,340);
-  if (invMode === 'normal') { skyGrad.addColorStop(0,'#bfe9ff'); skyGrad.addColorStop(1,'#e8f7ff'); }
-  else { skyGrad.addColorStop(0,'#fde6c8'); skyGrad.addColorStop(1,'#d9c2a3'); }
-  invCtx.fillStyle = skyGrad; invCtx.fillRect(0,0,invCanvas.width,340);
-  invCtx.fillStyle = '#b7e4c7';
-  invCtx.beginPath(); invCtx.roundRect(0,340,invCanvas.width,120,16); invCtx.fill();
-
-  const buildings = [
-    {x:40,y:240,w:55,h:100,c:'#94a3b8'}, {x:110,y:200,w:60,h:140,c:'#cbd5e1'},
-    {x:450,y:220,w:65,h:120,c:'#94a3b8'}, {x:530,y:190,w:70,h:150,c:'#cbd5e1'}
-  ];
-  buildings.forEach(b => {
-    invCtx.fillStyle = b.c; invCtx.fillRect(b.x,b.y,b.w,b.h);
-    invCtx.fillStyle = '#fde68a';
-    for (let wy = b.y+14; wy < b.y+b.h-14; wy += 22)
-      for (let wx = b.x+10; wx < b.x+b.w-14; wx += 20)
-        invCtx.fillRect(wx,wy,9,11);
-  });
-  invCtx.fillStyle = '#64748b'; invCtx.fillRect(180,295,90,45); invCtx.fillRect(230,260,16,40);
-  invCtx.fillStyle = '#475569'; invCtx.fillRect(180,290,90,6);
-}
-
-function drawInvLayers() {
-  if (invMode === 'inversion') {
-    invCtx.fillStyle = 'rgba(251,146,60,0.28)';
-    invCtx.beginPath(); invCtx.roundRect(20,70,640,120,20); invCtx.fill();
-    invCtx.strokeStyle = '#fb923c'; invCtx.lineWidth = 2; invCtx.setLineDash([8,6]);
-    invCtx.stroke(); invCtx.setLineDash([]);
-    invCtx.fillStyle = '#9a3412'; invCtx.font = 'bold 14px Vazirmatn, sans-serif'; invCtx.textAlign = 'center';
-    invCtx.fillText('🔥 لایه هوای گرم (سقف گرم)', 340, 92);
-    invCtx.fillStyle = 'rgba(96,165,250,0.18)';
-    invCtx.beginPath(); invCtx.roundRect(20,220,640,110,20); invCtx.fill();
-    invCtx.fillStyle = '#1d4ed8';
-    invCtx.fillText('❄️ لایه هوای سرد نزدیک زمین', 340, 242);
-  } else {
-    invCtx.fillStyle = 'rgba(34,197,94,0.12)';
-    invCtx.beginPath(); invCtx.roundRect(20,70,640,260,20); invCtx.fill();
-    invCtx.fillStyle = '#166534'; invCtx.font = 'bold 14px Vazirmatn, sans-serif'; invCtx.textAlign = 'center';
-    invCtx.fillText('🌤️ هوای گرم بالا می‌رود و هوای سرد پایین می‌آید', 340, 96);
-  }
-}
-
-function drawInvParticles() {
-  invParticles.forEach(p => {
-    invCtx.beginPath(); invCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    invCtx.fillStyle = p.type === 'hot' ? 'rgba(255,99,99,0.75)' : 'rgba(96,165,250,0.75)';
-    invCtx.fill();
-  });
-}
-
-function drawSmoke() {
-  smoke.forEach(s => {
-    if (!playingInv) return;
-    if (invMode === 'normal') {
-      s.vy -= 0.015; s.vx += (Math.random()-.5)*0.12;
-      s.y += s.vy; s.x += s.vx;
-      if (s.y < 60) s.alpha -= 0.012;
-    } else {
-      if (s.y > 205) { s.vy = -0.7; s.vx += (Math.random()-.5)*0.25; }
-      else { s.vy = (Math.random()-.5)*0.1; s.vx += (s.x < 340 ? -0.06 : 0.06); }
-      s.y += s.vy; s.x += s.vx;
-      if (s.y < 195) s.y = 195 + Math.random()*8;
-      if (s.x < 30 || s.x > 650) s.vx *= -0.6;
-      if (s.y > 240) { s.y = 240; s.vy = -0.5; }
-    }
-    if (s.x < 20) { s.x = 20; s.vx *= -1; }
-    if (s.x > 660) { s.x = 660; s.vx *= -1; }
-    const grd = invCtx.createRadialGradient(s.x,s.y,1,s.x,s.y,s.r);
-    grd.addColorStop(0, `rgba(107,114,128,${s.alpha})`);
-    grd.addColorStop(1, `rgba(107,114,128,0)`);
-    invCtx.beginPath(); invCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    invCtx.fillStyle = grd; invCtx.fill();
-    if (invMode === 'normal' && s.alpha <= 0.05) Object.assign(s, makeSmokeParticle());
-    if (invMode === 'inversion' && s.y <= 60) Object.assign(s, makeSmokeParticle());
-  });
-}
-
-function drawInv() {
-  invCtx.clearRect(0,0,invCanvas.width,invCanvas.height);
-  drawCityInv(); drawInvLayers(); drawInvParticles(); drawSmoke();
-  invCtx.fillStyle = invMode === 'inversion' ? '#9a3412' : '#166534';
-  invCtx.font = 'bold 15px Vazirmatn, sans-serif'; invCtx.textAlign = 'center';
-  invCtx.fillText(
-    invMode === 'inversion'
-      ? '🏭 وارونگی دما: دود زیر سقف گرم محبوس شده است'
-      : '🌤️ هوای عادی: دود بالا می‌رود و آلودگی پخش می‌شود',
-    invCanvas.width/2, 28
-  );
-}
-
-function updateInv() {
-  if (!playingInv) return;
-  timeInv += 0.016;
-  invParticles.forEach(p => {
-    if (invMode === 'normal') {
-      if (p.type === 'hot') { p.vy -= 0.04; if (p.y < 60) { p.y = 320; p.x = 40 + Math.random()*600; } }
-      else { p.vy += 0.04; if (p.y > 380) { p.y = 70; p.x = 40 + Math.random()*600; } }
-      p.vx += Math.sin(timeInv + p.x*0.02)*0.04;
-    } else {
-      if (p.type === 'hot') p.vy += (150 - p.y) * 0.002;
-      else p.vy += (310 - p.y) * 0.002;
-      p.vx += Math.cos(timeInv + p.y*0.02)*0.03;
-    }
-    p.vx = Math.max(-1.5,Math.min(1.5,p.vx)); p.vy = Math.max(-1.5,Math.min(1.5,p.vy));
-    p.x += p.vx; p.y += p.vy;
-    if (p.x < 25) { p.x = 25; p.vx *= -1; }
-    if (p.x > 655) { p.x = 655; p.vx *= -1; }
-    if (invMode === 'normal') {
-      if (p.y < 55) { p.y = 55; p.vy = Math.abs(p.vy); }
-      if (p.y > 370) { p.y = 370; p.vy = -Math.abs(p.vy); }
-    } else {
-      if (p.type === 'hot' && p.y > 200) { p.y = 200; p.vy = -Math.abs(p.vy); }
-      if (p.type === 'hot' && p.y < 60) { p.y = 60; p.vy = Math.abs(p.vy); }
-      if (p.type === 'cold' && p.y < 240) { p.y = 240; p.vy = Math.abs(p.vy); }
-      if (p.type === 'cold' && p.y > 370) { p.y = 370; p.vy = -Math.abs(p.vy); }
-    }
-  });
-}
-
-function loopInv() {
-  updateInv(); drawInv();
-  if (playingInv) activeRaf = requestAnimationFrame(loopInv);
-}
-
-function setInvMode(m) {
-  invMode = m; playingInv = false;
-  if (activeRaf) cancelAnimationFrame(activeRaf);
-  document.getElementById('btnInvNormal').classList.toggle('active-b', m === 'normal');
-  document.getElementById('btnInvInversion').classList.toggle('active-inv', m === 'inversion');
-  document.getElementById('invPlayBtn').textContent = '▶ شروع شبیه‌سازی';
-  initInv(); drawInv();
-  document.getElementById('invStatus').textContent = m === 'normal'
-    ? 'حالت عادی: دود بالا می‌رود و پخش می‌شود.'
-    : 'وارونگی دما: لایه گرم مانع بالا رفتن دود شده است.';
-}
-
-document.getElementById('btnInvNormal').addEventListener('click', () => setInvMode('normal'));
-document.getElementById('btnInvInversion').addEventListener('click', () => setInvMode('inversion'));
-document.getElementById('invPlayBtn').addEventListener('click', () => {
-  playingInv = !playingInv;
-  const btn = document.getElementById('invPlayBtn');
-  if (playingInv) { btn.textContent = '⏸ توقف'; loopInv(); }
-  else { btn.textContent = '▶ ادامه شبیه‌سازی'; if (activeRaf) cancelAnimationFrame(activeRaf); }
-});
-document.getElementById('invResetBtn').addEventListener('click', () => {
-  playingInv = false; if (activeRaf) cancelAnimationFrame(activeRaf);
-  document.getElementById('invPlayBtn').textContent = '▶ شروع شبیه‌سازی';
-  initInv(); drawInv();
-});
-
-// =========================================================
-// آزمون‌ها
-// =========================================================
-const quizCap = [
-  {
-    q: "در کدام حالت، مایع در لوله مویین بالا می‌رود و منیسک مقعر (U شکل) دارد؟",
-    options: ["جیوه، چون همچسبی > دگرچسبی", "آب، چون دگرچسبی (آب-شیشه) > همچسبی (آب-آب)", "جیوه، چون دگرچسبی > همچسبی", "آب، چون همچسبی > دگرچسبی"],
-    correct: 1,
-    explain: "در آب، نیروی چسبیدن به شیشه (دگرچسبی) بیشتر از چسبیدن مولکول‌های آب به هم است، پس آب بالا می‌رود و منیسک مقعر می‌شود."
-  },
-  {
-    q: "چرا جیوه در لوله مویین پایین‌تر از سطح ظرف قرار می‌گیرد؟",
-    options: ["چون چگالی جیوه کمتر است", "چون همچسبی (جیوه-جیوه) از دگرچسبی (جیوه-شیشه) بیشتر است", "چون جیوه یخ می‌زند", "چون فشار هوا زیاد است"],
-    correct: 1,
-    explain: "مولکول‌های جیوه بیشتر به هم می‌چسبند تا به شیشه؛ در نتیجه شیشه را خیس نمی‌کند و سطحش محدب و پایین‌تر است."
-  },
-  {
-    q: "در معماری سنتی ایران برای جلوگیری از تراوش آب از منفذهای مویین دیوار از چه استفاده می‌شد؟",
-    options: ["قیر", "ملات ساروج و پایه‌های سنگی", "پلاستیک", "شیشه"],
-    correct: 1,
-    explain: "ساروج مخلوطی مقاوم در برابر آب بود که در سازه‌های آبی شوشتر نیز به کار رفته است."
-  }
-];
-
-const quizPrs = [
-  {
-    q: "فشار در یک شاره ساکن به کدام موارد بستگی دارد؟",
-    options: ["فقط به جرم کل شاره", "فقط به عمق h، چگالی ρ و فشار سطح P₀", "به شکل ظرف و حجم آن", "به رنگ مایع"],
-    correct: 1,
-    explain: "طبق رابطه P = P₀ + ρgh فشار فقط به عمق، چگالی و فشار سطح بستگی دارد و شکل ظرف اثری ندارد."
-  },
-  {
-    q: "پنجره زیردریایی به مساحت 0.50 m² در فشار 9.0×10⁵ Pa. نیروی وارد بر پنجره چقدر است؟",
-    options: ["4.5×10⁵ N", "9.0×10⁵ N", "1.8×10⁶ N", "4.5×10⁴ N"],
-    correct: 0,
-    explain: "F = P × A = (9.0×10⁵) × 0.50 = 4.5×10⁵ N"
-  },
-  {
-    q: "در لوله U شکل حاوی جیوه و آب، اگر ارتفاع آب 34 cm باشد، اختلاف ارتفاع جیوه (h_m) چقدر است؟ (چگالی جیوه 13600)",
-    options: ["34 cm", "10 cm", "2.5 cm", "0.25 cm"],
-    correct: 2,
-    explain: "ρ_m h_m = ρ_w h_w ← 13600 × h_m = 1000 × 34 ← h_m = 34000/13600 = 2.5 cm"
-  },
-  {
-    q: "در عمق 12 متری یک دریاچه (ρ=1000، P₀=1.01×10⁵ Pa)، فشار کل چقدر است؟",
-    options: ["1.01×10⁵ Pa", "2.19×10⁵ Pa", "1.18×10⁵ Pa", "3.50×10⁵ Pa"],
-    correct: 1,
-    explain: "P = 1.01×10⁵ + 1000×9.8×12 = 1.01×10⁵ + 1.176×10⁵ ≈ 2.19×10⁵ Pa"
-  }
-];
-
-const quiz413 = [
-  {
-    q:"در کدام حالت آزمایش بطری‌های جادویی، جریان همرفت و اختلاط رخ می‌دهد؟",
-    options:["آب گرم در پایین، آب سرد در بالا","آب سرد در پایین، آب گرم در بالا","هر دو حالت یکسان‌اند","هیچ‌کدام"],
-    correct:0,
-    explain:"آب گرم چگالی کمتری دارد و بالا می‌رود، آب سرد سنگین‌تر است و پایین می‌آید ← همرفت."
-  },
-  {
-    q:"چرا وقتی آب سرد در پایین و آب گرم در بالا باشد، همرفت متوقف می‌شود؟",
-    options:["آب گرم چگالی بیشتری پیدا می‌کند","آب سرد سنگین پایین می‌ماند و آب گرم بالا نمی‌تواند پایین بیاید","دما سریع یکسان می‌شود","فشار هوا مانع می‌شود"],
-    correct:1,
-    explain:"لایه سرد سنگین در پایین پایدار است و آب گرم سبک در بالا می‌ماند."
-  },
-  {
-    q:"رابطه ضریب انبساط حجمی با شدت جریان همرفت چیست؟",
-    options:["ضریب بیشتر ← همرفت ضعیف‌تر","ضریب بیشتر ← اختلاف چگالی شدیدتر ← همرفت قوی‌تر","ارتباطی ندارند","فقط در جامدات مهم است"],
-    correct:1,
-    explain:"ضریب انبساط بیشتر یعنی تغییر حجم و چگالی شدیدتر و در نتیجه نیروی شناوری و همرفت قوی‌تر."
-  }
-];
-
-const quizInv = [
-  {
-    q:"وارونگی دما به چه حالتی گفته می‌شود؟",
-    options:["هوای سرد در بالا و گرم در پایین","هوای گرم در بالا و سرد در پایین","دمای هوا در همه جا یکسان","هوای مرطوب در بالا"],
-    correct:1,
-    explain:"در وارونگی، برخلاف حالت عادی، لایه هوای گرم روی لایه هوای سرد قرار می‌گیرد."
-  },
-  {
-    q:"نتیجه اصلی وارونگی دما در شهرهای بزرگ چیست؟",
-    options:["بارش شدید باران","توقف همرفت عمودی و محبوس شدن آلاینده‌ها","افزایش سرعت باد","کاهش دما در ارتفاع"],
-    correct:1,
-    explain:"سقف هوای گرم مانع بالا رفتن دود و آلاینده‌ها شده و آلودگی در سطح زمین محبوس می‌شود."
-  },
-  {
-    q:"وارونگی دما بیشتر در چه شرایطی رخ می‌دهد؟",
-    options:["روزهای گرم تابستان در ساحل","شب‌های سرد زمستان و دره‌ها","هنگام وزش باد شدید","در ارتفاعات بالای کوه"],
-    correct:1,
-    explain:"در شب‌های سرد، سطح زمین سریع‌تر سرد می‌شود و هوای گرم بالای آن لایه پایدار ایجاد می‌کند."
-  }
-];
-
-function renderQuiz(key, list, containerId) {
-  const cont = document.getElementById(containerId);
-  cont.innerHTML = '';
-  list.forEach((q,i) => {
-    const card = document.createElement('div');
-    card.className = 'quiz-card';
-    card.dataset.index = i;
-    let html = `<div class="q-title">${i+1}. ${q.q}</div>`;
-    q.options.forEach((opt,j) => {
-      html += `<label class="opt">
-        <input type="radio" name="q${key}_${i}" value="${j}">
-        <span class="dot"></span>
-        <span>${opt}</span>
-      </label>`;
-    });
-    html += `<div class="fb" id="fb_${key}_${i}"></div>`;
-    card.innerHTML = html;
-    cont.appendChild(card);
-  });
-}
-
-function checkQuiz(key) {
-  const map = {
-    413: { list: quiz413, cont: 'quizList413', box: 'scoreBox413' },
-    'inv': { list: quizInv, cont: 'quizListInv', box: 'scoreBoxInv' },
-    'cap': { list: quizCap, cont: 'quizListCap', box: 'scoreBoxCap' },
-    'prs': { list: quizPrs, cont: 'quizListPrs', box: 'scoreBoxPrs' }
-  };
-  const cfg = map[key];
-  const container = document.getElementById(cfg.cont);
-  const scoreBox = document.getElementById(cfg.box);
-  let score = 0;
-  cfg.list.forEach((q,i) => {
-    const selected = document.querySelector(`input[name="q${key}_${i}"]:checked`);
-    const card = container.querySelector(`.quiz-card[data-index="${i}"]`);
-    const fb = document.getElementById(`fb_${key}_${i}`);
-    card.classList.remove('correct','wrong');
-    fb.classList.remove('ok','no','show');
-    if (!selected) {
-      fb.textContent = '⚠️ لطفاً یک گزینه انتخاب کنید.';
-      fb.classList.add('no','show');
-      return;
-    }
-    if (parseInt(selected.value) === q.correct) {
-      score++;
-      card.classList.add('correct');
-      fb.textContent = '✓ درست! ' + q.explain;
-      fb.classList.add('ok','show');
-    } else {
-      card.classList.add('wrong');
-      fb.textContent = '✗ نادرست. ' + q.explain;
-      fb.classList.add('no','show');
-    }
-  });
-  const pct = Math.round(score/cfg.list.length*100);
-  scoreBox.textContent = `🌟 امتیاز شما: ${score} از ${cfg.list.length} (${pct}٪)`;
-  scoreBox.classList.add('show');
-}
-
-// مقداردهی اولیه
-init413(); draw413();
-initInv(); drawInv();
-drawCap(); drawPrs();
-renderQuiz(413, quiz413, 'quizList413');
-renderQuiz('inv', quizInv, 'quizListInv');
-renderQuiz('cap', quizCap, 'quizListCap');
-renderQuiz('prs', quizPrs, 'quizListPrs');
-</script>
-</body>
-</html>
+name: Build Physics 10 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Tools (Poppler + Pillow + Android SDK)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+          python3 -m pip install --break-system-packages --quiet pillow || python3 -m pip install --quiet pillow
+
+      - name: Prepare Assets, Convert PDFs & Icon
+        run: |
+          set -e
+          HTMLFILE=$(find . -maxdepth 3 -iname "index.html" | grep -v ".github" | head -n 1)
+          if [ -z "$HTMLFILE" ]; then echo "ERROR: index.html not found"; exit 1; fi
+          mkdir -p app/assets app/src/com/molavi/physics10 app/res/drawable build/classes
+          cp "$HTMLFILE" app/assets/index.html
+
+          python3 - << 'PYEOF'
+          import os, json, re, subprocess, tempfile
+          from PIL import Image, ImageDraw
+
+          os.makedirs("app/res/drawable", exist_ok=True)
+          out_icon = "app/res/drawable/ic_launcher.png"
+          if os.path.exists("icon.png"):
+              Image.open("icon.png").convert("RGBA").resize((192, 192), Image.LANCZOS).save(out_icon)
+          else:
+              img = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
+              d = ImageDraw.Draw(img)
+              d.rounded_rectangle([0, 0, 192, 192], radius=42, fill=(214, 238, 252, 255))
+              d.rounded_rectangle([12, 12, 180, 180], radius=34, fill=(99, 102, 241, 255))
+              for box in [(38, 60, 154, 132), (60, 38, 132, 154), (50, 50, 142, 142)]:
+                  d.ellipse(box, outline=(255, 255, 255, 230), width=4)
+              d.ellipse([84, 84, 108, 108], fill=(236, 72, 153, 255))
+              for (x, y) in [(46, 96), (146, 96), (96, 44), (96, 148)]:
+                  d.ellipse([x-5, y-5, x+5, y+5], fill=(253, 224, 71, 255))
+              img.save(out_icon)
+
+          os.makedirs("app/assets/images", exist_ok=True)
+          manifest = {}
+
+          def natural_key(s):
+              return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+
+          def save_compressed(pil_img, topic, index):
+              rel = f"images/{topic}/{index:02d}.jpg"
+              dest = os.path.join("app/assets", rel)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              w, h = pil_img.size
+              if w > 1000:
+                  pil_img = pil_img.resize((1000, int(h * 1000 / w)), Image.LANCZOS)
+              pil_img.save(dest, "JPEG", quality=84, optimize=True)
+              return rel
+
+          def process_pdf_with_poppler(pdf_path, topic, start_index):
+              rel_list = []
+              idx = start_index
+              with tempfile.TemporaryDirectory() as td:
+                  prefix = os.path.join(td, "page")
+                  subprocess.run(
+                      ["pdftoppm", "-jpeg", "-jpegopt", "quality=84", "-scale-to", "1200", pdf_path, prefix],
+                      check=True
+                  )
+                  outputs = sorted(
+                      [os.path.join(td, f) for f in os.listdir(td) if f.endswith(".jpg")],
+                      key=lambda x: natural_key(os.path.basename(x))
+                  )
+                  for fpath in outputs:
+                      im = Image.open(fpath).convert("RGB")
+                      rel_list.append(save_compressed(im, topic, idx))
+                      idx += 1
+              return rel_list, idx
+
+          def process_sources(topic, pdf_files, img_files):
+              rel_list = []
+              idx = 1
+              for pf in sorted(pdf_files, key=lambda x: natural_key(os.path.basename(x))):
+                  try:
+                      r, idx = process_pdf_with_poppler(pf, topic, idx)
+                      rel_list.extend(r)
+                  except Exception as e:
+                      print("PDF skip:", pf, e)
+              for imf in sorted(set(img_files), key=lambda x: natural_key(os.path.basename(x))):
+                  try:
+                      im = Image.open(imf).convert("RGB")
+                      rel_list.append(save_compressed(im, topic, idx))
+                      idx += 1
+                  except Exception as e:
+                      print("Img skip:", imf, e)
+              if rel_list:
+                  manifest[topic] = rel_list
+
+          if os.path.isdir("pdfs"):
+              for root, dirs, files in os.walk("pdfs"):
+                  topic = os.path.basename(root)
+                  if topic == "pdfs": continue
+                  pdfs = [os.path.join(root, f) for f in files if f.lower().endswith(".pdf")]
+                  imgs = [os.path.join(root, f) for f in files if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+                  if pdfs or imgs: process_sources(topic, pdfs, imgs)
+
+          with open("app/assets/images_manifest.js", "w", encoding="utf-8") as mf:
+              mf.write("window.IMAGE_MANIFEST = " + json.dumps(manifest, ensure_ascii=False) + ";\n")
+          PYEOF
+
+      - name: Build & Sign APK
+        run: |
+          set -e
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          cat > app/src/AndroidManifest.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.molavi.physics10"
+              android:versionCode="12"
+              android:versionName="2.2">
+              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:label="فیزیک دهم تجربی"
+                  android:icon="@drawable/ic_launcher"
+                  android:allowBackup="true"
+                  android:hardwareAccelerated="true"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/com/molavi/physics10/MainActivity.java << 'EOF'
+          package com.molavi.physics10;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  webView = new WebView(this);
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setLoadWithOverviewMode(true);
+                  s.setUseWideViewPort(true);
+                  webView.setWebViewClient(new WebViewClient());
+                  webView.loadUrl("file:///android_asset/index.html");
+                  setContentView(webView);
+              }
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) webView.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          PLAT="$ANDROID_HOME/platforms/android-34/android.jar"
+          "$BT/aapt2" compile --dir app/res -o build/res.zip
+          "$BT/aapt2" link -o build/base.apk -I "$PLAT" --manifest app/src/AndroidManifest.xml -R build/res.zip -A app/assets
+          javac -Xlint:-options -source 8 -target 8 -bootclasspath "$PLAT" -d build/classes app/src/com/molavi/physics10/MainActivity.java
+          "$BT/d8" --lib "$PLAT" --min-api 24 --output build build/classes/com/molavi/physics10/*.class
+          cd build
+          zip -j base.apk classes.dex
+          "$BT/zipalign" -f 4 base.apk aligned.apk
+          keytool -genkeypair -v -keystore keystore.jks -alias physics -keyalg RSA -keysize 2048 -validity 10000 -storepass molavi123 -keypass molavi123 -dname "CN=Maryam Molavi, OU=Physics, O=Molavi, L=Tehran, S=Tehran, C=IR"
+          "$BT/apksigner" sign --ks keystore.jks --ks-pass pass:molavi123 --key-pass pass:molavi123 --out app-release.apk aligned.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-app-apk
+          path: build/app-release.apk
