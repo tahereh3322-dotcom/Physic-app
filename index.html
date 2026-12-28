@@ -3,100 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>کافه فیزیک مولوی — فیزیک دهم تجربی</title>
+<title>فیزیک دهم تجربی — مریم مولوی</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b2239;color:#1e3a5f;line-height:1.8;max-width:640px;margin:0 auto;min-height:100vh}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;line-height:1.8;max-width:640px;margin:0 auto;min-height:100vh}
 .view{display:none}.view.active{display:block;animation:popIn .3s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* اسپلش */
-.splash-screen{position:fixed;inset:0;z-index:600;background:#071a2e;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease, visibility .45s ease}
-.splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.splash-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,46,.10) 0%,rgba(7,26,46,.18) 60%,rgba(7,26,46,.88) 100%)}
-.splash-bottom{position:relative;z-index:2;margin-top:auto;width:100%;padding:18px 16px 26px;text-align:center;color:#fff}
-.splash-logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
-.splash-logo-mini{width:46px;height:46px;border-radius:12px;object-fit:cover;border:2px solid #f6c453;box-shadow:0 4px 12px rgba(0,0,0,.45)}
-.splash-welcome{font-size:.92rem;font-weight:900;color:#ffe08a;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.splash-progress-wrap{width:86%;max-width:360px;height:16px;margin:10px auto 6px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,224,138,.65);border-radius:999px;overflow:hidden;position:relative}
-.splash-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#facc15,#f59e0b);border-radius:999px;animation:splashLoad 2s ease-in-out forwards}
-@keyframes splashLoad{0%{width:8%}60%{width:78%}100%{width:100%}}
-.splash-loading-text{font-size:.78rem;font-weight:800;color:#e0f2fe;letter-spacing:1px}
-.splash-skip{position:absolute;top:14px;left:14px;z-index:3;background:rgba(7,26,46,.65);color:#fff7d6;border:1px solid rgba(255,224,138,.6);border-radius:999px;padding:5px 12px;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer}
-
 /* صفحه اصلی */
-.cafe-hero{position:relative;background:radial-gradient(circle at 50% 0%, rgba(255,209,102,.26), transparent 55%),linear-gradient(180deg,#071a2e 0%,#0d3050 55%,#134268 100%);color:#fff;padding:14px 14px 16px;border-bottom:3px solid #f6c453;overflow:hidden;text-align:center}
-.lights-row{display:flex;justify-content:space-around;align-items:center;margin:-4px -14px 10px;padding:0 8px}
-.light-bulb{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8d6,#ffd166 60%,#d97706);box-shadow:0 0 12px 4px rgba(255,209,102,.75);animation:glow 2.2s infinite alternate}
-@keyframes glow{from{opacity:.75;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
-.hero-top-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
-.logo-badge{width:78px;height:78px;flex-shrink:0;border-radius:20px;overflow:hidden;border:2.5px solid #38bdf8;box-shadow:0 0 20px rgba(56,189,248,.55),0 4px 12px rgba(0,0,0,.45);background:#0a2a4a}
-.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
-.cafe-title{font-size:1.55rem;font-weight:900;line-height:1.25;color:#ffe08a;text-shadow:0 2px 0 #b45309,0 4px 14px rgba(0,0,0,.55);text-align:right}
-.cafe-sub{font-size:.7rem;font-weight:800;letter-spacing:1.6px;color:#93c5fd;margin-top:2px;text-align:right}
-.portrait-welcome-card{position:relative;margin:0 auto 12px;max-width:520px;border-radius:20px;overflow:hidden;border:2.5px solid #f6c453;box-shadow:0 8px 22px rgba(0,0,0,.45);background:#071a2e}
-.portrait-welcome-card img{width:100%;height:230px;object-fit:cover;object-position:center 18%;display:block}
-.portrait-welcome-overlay{position:absolute;inset:auto 0 0 0;padding:24px 12px 9px;background:linear-gradient(180deg,transparent,rgba(7,26,46,.92));color:#fff7d6;font-size:.82rem;font-weight:800;text-align:center}
-.credit{background:linear-gradient(90deg,#0d3050,#164e7a,#0d3050);color:#fde68a;text-align:center;padding:7px 10px;font-size:.86rem;font-weight:800;border-bottom:2px solid #f6c453}
-.chapters-section{background:#fff9e6;padding:12px 14px 28px;min-height:calc(100vh - 310px)}
-.chapters-banner{width:100%;border-radius:16px;overflow:hidden;border:2.5px solid #1e3a5f;box-shadow:0 5px 0 #d6c59a,0 8px 18px rgba(0,0,0,.15);margin-bottom:12px;background:#0d2b4d}
-.chapters-banner img{width:100%;height:92px;object-fit:cover;object-position:center;display:block}
-.section-heading{font-size:1.02rem;font-weight:900;margin-bottom:10px;padding-right:10px;border-right:4px solid #f59e0b;color:#1e3a5f;display:flex;align-items:center;justify-content:space-between}
-.section-heading span.sub{font-size:.74rem;font-weight:700;color:#b45309}
-.chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
-.chapter-card{border-radius:20px;padding:13px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.hero{height:140px;background:linear-gradient(135deg,#d4ecfb,#fde2e4,#e2f7ef);display:flex;align-items:flex-end;justify-content:center;font-size:2.3rem;padding-bottom:10px}
+.credit{background:#d6eefc;text-align:center;padding:8px;font-size:.9rem;font-weight:800;border-bottom:2px solid #b8dcf5}
+.chapters-section{background:#fff9e6;padding:14px 14px 22px}
+.section-heading{font-size:1.05rem;font-weight:800;margin-bottom:12px;padding-right:10px;border-right:4px solid #f59e0b}
+.chapters-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.chapter-card{border-radius:20px;padding:13px;min-height:115px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s}
 .chapter-card:active{transform:scale(.97)}
-.chapter-card .num{font-size:.96rem;font-weight:900;opacity:.85}
-.chapter-card .title{font-size:.88rem;font-weight:800;line-height:1.45}
-.ch-1{background:linear-gradient(145deg,#dceeff,#bfdbfe);color:#1d4ed8}
-.ch-2{background:linear-gradient(145deg,#ffe4ec,#fbcfe8);color:#be185d}
-.ch-3{background:linear-gradient(145deg,#dff5e1,#bbf7d0);color:#166534}
-.ch-4{background:linear-gradient(145deg,#ede4ff,#ddd6fe);color:#6d28d9}
+.chapter-card .num{font-size:1rem;font-weight:800;opacity:.75}
+.chapter-card .title{font-size:.9rem;font-weight:700}
+.ch-1{background:#dceeff;color:#1d4ed8}
+.ch-2{background:#ffe4ec;color:#be185d}
+.ch-3{background:#dff5e1;color:#166534}
+.ch-4{background:#ede4ff;color:#6d28d9}
 
-/* دکمه امتحان جامع در صفحه اصلی */
-.exam-entry-card{
-  background:linear-gradient(135deg,#1e3a5f,#0f2942);
-  border:2.5px solid #f6c453;
-  border-radius:22px;padding:15px 14px;margin-top:6px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  cursor:pointer;box-shadow:0 6px 0 #09192b,0 10px 22px rgba(0,0,0,.25);
-}
-.exam-entry-card:active{transform:scale(.98)}
-.exam-entry-text h3{color:#ffe08a;font-size:1rem;font-weight:900;margin-bottom:2px}
-.exam-entry-text p{color:#cbd5e1;font-size:.76rem;font-weight:700;line-height:1.5}
-.exam-entry-btn{
-  background:linear-gradient(180deg,#ffe08a,#f59e0b);color:#3b2300;
-  border:none;border-radius:14px;padding:9px 13px;
-  font-family:inherit;font-weight:900;font-size:.82rem;
-  box-shadow:0 4px 0 #b45309;white-space:nowrap;cursor:pointer;
-}
-
-/* قاب فصل و امتحان */
-.book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:48px 11px 26px;margin:9px;position:relative;overflow:hidden}
-.back-btn{position:fixed;top:10px;right:10px;z-index:300;background:linear-gradient(180deg,#fff,#fef3c7);border:2px solid #f59e0b;color:#1e3a5f;border-radius:999px;padding:7px 14px;font-family:inherit;font-weight:900;font-size:.82rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.back-btn:active{transform:scale(.95)}
+/* صفحه فصل */
+.book-frame{background:linear-gradient(180deg,#e3f3fc,#cfeaf9);border:3px dashed #a8d8f0;border-radius:28px;padding:12px 11px 26px;margin:9px;position:relative;overflow:hidden}
+.back-btn{background:#fff;border:2px dashed #8cc4ea;color:#1e3a5f;border-radius:12px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:10px}
 .cloud-title-wrap{text-align:center;margin-bottom:12px}
-.cloud-title{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#5c3a1e,#3e2510);border:2.5px solid #f6c453;color:#ffe08a;padding:6px 16px 6px 12px;border-radius:999px;font-size:.9rem;font-weight:900;box-shadow:0 4px 0 #b45309,0 6px 14px rgba(0,0,0,.2)}
-.cloud-title img{width:28px;height:28px;border-radius:8px;object-fit:cover;border:1.5px solid #38bdf8;flex-shrink:0}
-
-/* تب‌های ۴گانه فصل */
-.tabs{display:flex;gap:5px;background:rgba(255,255,255,.72);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px;z-index:150}
-.tabs button{flex:1;padding:7px 2px;border:none;background:transparent;font-family:inherit;font-size:.71rem;font-weight:800;color:#4a6b8a;border-radius:14px;cursor:pointer;line-height:1.35}
+.cloud-title{display:inline-block;background:#fff8e1;border:2.5px dashed #e6cf8b;padding:8px 18px;border-radius:999px;font-size:.95rem;font-weight:800;box-shadow:0 5px 0 #e2d3a8}
+.tabs{display:flex;gap:7px;background:rgba(255,255,255,.65);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px;z-index:150}
+.tabs button{flex:1;padding:8px 4px;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:#4a6b8a;border-radius:14px;cursor:pointer}
 .tabs button.active{background:linear-gradient(180deg,#fff3c4,#ffe380);color:#6b4e00;box-shadow:0 3px 0 #e6c34a}
 .section{display:none}.section.active{display:block;animation:popIn .3s ease}
 
-/* درس‌نامه */
+/* درس‌نامه اسلایدی */
 .slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:0 4px 0 #b8dcf5}
 .slide-card img{width:100%;display:block;border-radius:13px;cursor:zoom-in}
 .slide-num{font-size:.82rem;font-weight:800;color:#4a6b8a;padding:4px 8px 6px;text-align:center}
 .empty-note{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:16px;padding:14px;font-size:.88rem;font-weight:700;text-align:center;color:#7c5600}
 
-/* شناور قبلی/بعدی */
-.floating-slide-nav{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none;z-index:180}
+/* دکمه‌های شناور قبلی/بعدی */
+.floating-slide-nav{
+  position:fixed;
+  bottom:16px; left:0; right:0;
+  display:flex; justify-content:space-between;
+  padding:0 16px;
+  pointer-events:none;
+  z-index:180;
+}
 .floating-slide-nav.hidden{display:none}
-.float-nav-btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:96px;height:48px;padding:0 16px;border:none;border-radius:999px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer;transition:transform .12s,opacity .2s;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+.float-nav-btn{
+  pointer-events:auto;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-width:96px; height:48px; padding:0 16px;
+  border:none; border-radius:999px;
+  font-family:inherit; font-size:.95rem; font-weight:800;
+  cursor:pointer; transition:transform .12s, opacity .2s;
+  box-shadow:0 6px 18px rgba(0,0,0,0.22);
+}
 .float-nav-btn:active{transform:scale(.94)}
 .float-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00}
 .float-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26}
@@ -123,7 +87,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .mix-bar{height:100%;width:0%;background:linear-gradient(90deg,#60b0ff,#a855f7,#ff5c5c);transition:width .15s linear}
 .mix-bar-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#4c1d95}
 
-/* آزمون چهارگزینه‌ای */
+/* آزمون */
 .quiz-card{background:#fff8e1;border:2.5px dashed #e6cf8b;border-radius:20px;padding:13px;margin-bottom:11px;box-shadow:0 4px 0 #eadba8}
 .quiz-card .q-title{font-weight:800;font-size:.9rem;margin-bottom:8px;color:#5b4000}
 .opt{display:flex;align-items:center;padding:8px 11px;margin:5px 0;background:#fff;border:2px solid #f0e2b6;border-radius:12px;cursor:pointer;font-size:.86rem;font-weight:600;color:#334155}
@@ -138,111 +102,121 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .score-box{display:none;text-align:center;background:linear-gradient(135deg,#fff8e1,#dbeafe);border:2.5px dashed #f59e0b;border-radius:20px;padding:15px;margin-top:9px;font-weight:800;color:#92400e}
 .score-box.show{display:block}
 
-/* تمرینات پایانی کتاب */
-.exercise-card{background:#fff;border:2.5px dashed #93c5fd;border-radius:20px;padding:13px;margin-bottom:12px;box-shadow:0 4px 0 #bfdbfe}
-.exercise-card .ex-title{font-weight:900;font-size:.9rem;color:#1e3a5f;margin-bottom:6px;display:flex;gap:6px;align-items:flex-start}
-.exercise-card .ex-badge{background:#dbeafe;color:#1d4ed8;border-radius:10px;padding:1px 8px;font-size:.78rem;font-weight:900;flex-shrink:0}
-.exercise-card .ex-text{font-size:.85rem;font-weight:600;color:#334155;line-height:1.75}
-.exercise-card .ex-hint{margin-top:6px;font-size:.78rem;font-weight:700;color:#9a3412;background:#ffedd5;border:1.5px dashed #fdba74;border-radius:10px;padding:5px 9px}
-.ex-toggle-btn{margin-top:9px;width:100%;padding:8px 10px;border:none;border-radius:14px;background:linear-gradient(180deg,#93c5fd,#60a5fa);color:#0b2545;font-family:inherit;font-size:.82rem;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #3b82f6}
-.ex-toggle-btn:active{transform:scale(.98)}
-.ex-solution{display:none;margin-top:9px;padding:10px 12px;background:#f0fdf4;border:2px dashed #4ade80;border-radius:14px;font-size:.83rem;font-weight:700;color:#166534;line-height:1.8}
-.ex-solution.show{display:block;animation:popIn .25s ease}
-
-/* صفحه امتحان استاندارد نیمسال */
-.exam-wrap{background:#fff;border:2.5px solid #1e3a5f;border-radius:22px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.exam-top-head{text-align:center;border-bottom:2px dashed #94a3b8;padding-bottom:10px;margin-bottom:12px}
-.exam-top-head h2{font-size:1.05rem;font-weight:900;color:#0f2942}
-.exam-top-head p{font-size:.78rem;font-weight:700;color:#475569;margin-top:3px}
-.sem-switch{display:flex;gap:8px;margin-bottom:12px}
-.sem-btn{flex:1;padding:9px 6px;border-radius:14px;border:2px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
-.sem-btn.active{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b2300;border-color:#d97706;box-shadow:0 3px 0 #b45309}
-.exam-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.exam-meta-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:7px 10px;font-size:.78rem;font-weight:800;color:#334155}
-.exam-sec-title{background:linear-gradient(90deg,#1e3a5f,#0f2942);color:#ffe08a;padding:6px 12px;border-radius:12px;font-size:.86rem;font-weight:900;margin:14px 0 9px;display:flex;justify-content:space-between;align-items:center}
-.exam-sec-title span{font-size:.74rem;color:#fff}
-.exam-item{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:10px 11px;margin-bottom:9px;font-size:.84rem;font-weight:700;color:#1e293b}
-.tf-row{display:flex;gap:8px;margin-top:7px}
-.tf-choice{flex:1;padding:7px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer;color:#334155}
-.tf-choice.selected-true{background:#dcfce7;border-color:#22c55e;color:#166534}
-.tf-choice.selected-false{background:#fee2e2;border-color:#ef4444;color:#991b1b}
-.tf-choice.ok-ans{border-color:#16a34a;background:#bbf7d0}
-.tf-choice.no-ans{border-color:#dc2626;background:#fecaca}
-.match-select,.blank-input,.exam-textarea{
-  width:100%;margin-top:6px;padding:7px 10px;border:2px solid #cbd5e1;
-  border-radius:10px;font-family:inherit;font-size:.83rem;font-weight:700;color:#1e293b;background:#fff;
-}
-.exam-textarea{min-height:72px;resize:vertical;line-height:1.7}
-.match-select:focus,.blank-input:focus,.exam-textarea:focus{outline:none;border-color:#3b82f6}
-.model-answer{display:none;margin-top:8px;padding:9px 11px;background:#ecfdf5;border:1.5px dashed #22c55e;border-radius:10px;font-size:.8rem;font-weight:700;color:#166534;line-height:1.8}
-.model-answer.show{display:block}
-.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.exam-result-box{
-  display:none;margin-top:12px;background:linear-gradient(135deg,#fffbeb,#dbeafe);
-  border:2.5px dashed #f59e0b;border-radius:16px;padding:12px;
-  font-size:.86rem;font-weight:900;color:#92400e;line-height:1.9;
-}
-.exam-result-box.show{display:block}
-.print-btn{background:linear-gradient(180deg,#cbd5e1,#94a3b8);color:#0f172a;box-shadow:0 4px 0 #64748b}
-
 /* لایت‌باکس */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:400;padding:10px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:250;padding:10px}
 .lightbox.show{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
-.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:46px;height:46px;font-size:1.25rem;font-weight:800;cursor:pointer;color:#1e3a5f;z-index:410;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:46px;height:46px;font-size:1.25rem;font-weight:800;cursor:pointer;color:#1e3a5f;z-index:260;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .lb-close{top:14px;left:14px}.lb-prev{right:14px;top:50%;transform:translateY(-50%)}.lb-next{left:14px;top:50%;transform:translateY(-50%)}
 .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
 
-/* چاپ */
-@media print{
-  body{background:#fff;max-width:100%}
-  .back-btn,.tabs,.floating-slide-nav,.sem-switch,.exam-actions,.splash-screen,.no-print{display:none!important}
-  .book-frame{border:none;background:#fff;margin:0;padding:0}
-  .model-answer{display:block!important}
-}
-
 /* ================= حالت افقی (Landscape) ================= */
 @media (orientation: landscape) {
-  body { max-width: 100%; padding: 0; }
-  .splash-bg-img { object-fit: cover; object-position: center 22%; }
-  .splash-bottom { padding: 8px 16px 12px; }
-  .splash-logo-row { display: none; }
-  .splash-progress-wrap { max-width: 280px; height: 13px; margin: 4px auto; }
-
-  .cafe-hero { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 7px 14px; text-align: right; }
-  .lights-row { display: none; }
-  .hero-top-row { margin-bottom: 0; gap: 10px; }
-  .logo-badge { width: 54px; height: 54px; border-radius: 14px; }
-  .cafe-title { font-size: 1.2rem; }
-  .cafe-sub { font-size: .6rem; margin-bottom: 0; }
-  .portrait-welcome-card { display: none; }
-  .credit { padding: 4px; font-size: .78rem; }
-  .chapters-section { padding: 8px 12px 12px; max-width: 860px; margin: 0 auto; min-height: auto; }
-  .chapters-banner { display: none; }
-  .section-heading { margin-bottom: 6px; font-size: .9rem; }
-  .chapters-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-  .chapter-card { min-height: 80px; padding: 9px; border-radius: 16px; }
+  body {
+    max-width: 100%;
+    padding: 0;
+  }
+  /* صفحه اصلی فشرده‌تر */
+  .hero { height: 75px; font-size: 1.7rem; padding-bottom: 4px; }
+  .credit { padding: 4px; font-size: .8rem; }
+  .chapters-section { padding: 8px 12px 12px; max-width: 860px; margin: 0 auto; }
+  .section-heading { margin-bottom: 6px; font-size: .92rem; }
+  .chapters-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .chapter-card { min-height: 82px; padding: 9px; border-radius: 16px; }
   .chapter-card .title { font-size: .78rem; }
-  .exam-entry-card { max-width: 860px; margin: 0 auto; padding: 9px 14px; }
 
-  .book-frame { margin: 5px 106px 5px 72px; padding: 6px 8px 10px; border-radius: 20px; }
-  #viewExam .book-frame { margin: 5px 72px 5px 10px; }
-  .back-btn { position: fixed; top: 6px; right: 6px; margin: 0; padding: 5px 10px; font-size: .74rem; z-index: 300; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+  /* صفحه فصل: فضای چپ و راست برای دکمه‌های شناور */
+  .book-frame {
+    margin: 5px 106px 5px 72px;
+    padding: 6px 8px 10px;
+    border-radius: 20px;
+  }
+  .back-btn {
+    position: fixed;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: .74rem;
+    z-index: 190;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
   .cloud-title-wrap { margin-bottom: 5px; }
-  .cloud-title { font-size: .78rem; padding: 3px 12px 3px 8px; box-shadow: 0 2px 0 #b45309; }
-  .cloud-title img { width: 22px; height: 22px; }
+  .cloud-title { font-size: .82rem; padding: 4px 14px; box-shadow: 0 3px 0 #e2d3a8; }
 
-  .tabs { position: fixed; top: 50%; right: 6px; transform: translateY(-50%); flex-direction: column; width: 98px; padding: 6px 4px; gap: 5px; margin: 0; background: rgba(255,255,255,0.94); box-shadow: 0 6px 20px rgba(0,0,0,0.18); border-radius: 18px; z-index: 170; }
-  .tabs button { padding: 7px 3px; font-size: .68rem; line-height: 1.3; border-radius: 12px; }
+  /* تب‌ها در سمت راست به صورت عمودی و شناور */
+  .tabs {
+    position: fixed;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    flex-direction: column;
+    width: 94px;
+    padding: 6px 4px;
+    gap: 6px;
+    margin: 0;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    border-radius: 18px;
+    z-index: 170;
+  }
+  .tabs button {
+    padding: 9px 4px;
+    font-size: .74rem;
+    line-height: 1.3;
+    border-radius: 12px;
+  }
 
-  .floating-slide-nav { bottom: auto; top: 50%; left: 6px; right: auto; transform: translateY(-50%); flex-direction: column; justify-content: center; gap: 12px; padding: 0; width: 62px; }
-  .float-nav-btn { width: 60px; height: 56px; padding: 0; min-width: unset; flex-direction: column; gap: 1px; font-size: .74rem; border-radius: 16px; }
+  /* دکمه‌های قبلی/بعدی در سمت چپ به صورت عمودی و شناور */
+  .floating-slide-nav {
+    bottom: auto;
+    top: 50%;
+    left: 6px;
+    right: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+    width: 62px;
+  }
+  .float-nav-btn {
+    width: 60px;
+    height: 56px;
+    padding: 0;
+    min-width: unset;
+    flex-direction: column;
+    gap: 1px;
+    font-size: .74rem;
+    border-radius: 16px;
+  }
 
-  .slide-card { padding: 4px; margin-bottom: 0; }
-  .slide-card img { max-height: calc(100vh - 105px); width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
-  .slide-num { padding: 2px 6px; font-size: .74rem; }
-  .canvas-box { padding: 4px; margin-bottom: 6px; }
-  canvas { max-height: 60vh; width: auto; max-width: 100%; margin: 0 auto; }
+  /* اسلاید و شبیه‌ساز متناسب با ارتفاع افقی */
+  .slide-card {
+    padding: 4px;
+    margin-bottom: 0;
+  }
+  .slide-card img {
+    max-height: calc(100vh - 105px);
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+  .slide-num {
+    padding: 2px 6px;
+    font-size: .74rem;
+  }
+  .canvas-box {
+    padding: 4px;
+    margin-bottom: 6px;
+  }
+  canvas {
+    max-height: 60vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
   .mode-switch { margin-bottom: 6px; }
   .mode-btn { padding: 6px 4px; font-size: .74rem; }
   .sim-status { padding: 5px 10px; font-size: .78rem; }
@@ -251,119 +225,51 @@ input[type=range]{width:100%;accent-color:#6366f1}
 </head>
 <body>
 
-<!-- اسپلش -->
-<div class="splash-screen" id="splashScreen" onclick="hideSplash()">
-  <img class="splash-bg-img" id="splashImg" src="splash.jpg" alt="کافه فیزیک مولوی" onerror="handleImgError(this,'splash')">
-  <div class="splash-overlay"></div>
-  <button class="splash-skip" onclick="event.stopPropagation();hideSplash()">رد کردن ⏭</button>
-  <div class="splash-bottom">
-    <div class="splash-logo-row">
-      <img class="splash-logo-mini" src="logo.png" alt="لوگو" onerror="handleImgError(this,'logo')">
-      <div class="splash-welcome">به دنیای جذاب فیزیک دهم خوش آمدید</div>
-    </div>
-    <div class="splash-progress-wrap"><div class="splash-progress-bar"></div></div>
-    <div class="splash-loading-text">Loading...</div>
-  </div>
-</div>
-
-<!-- صفحه اصلی -->
 <div class="view active" id="viewHome">
-  <header class="cafe-hero">
-    <div class="lights-row" aria-hidden="true">
-      <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
-      <span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span>
-      <span class="light-bulb"></span>
-    </div>
-    <div class="hero-top-row">
-      <div class="logo-badge">
-        <img src="logo.png" alt="لوگوی کافه فیزیک مولوی" onerror="handleImgError(this,'logo')">
-      </div>
-      <div>
-        <h1 class="cafe-title">کافه فیزیک مولوی</h1>
-        <div class="cafe-sub">MOULAVI PHYSICS CAFE</div>
-      </div>
-    </div>
-    <div class="portrait-welcome-card">
-      <img src="splash.jpg" alt="به دنیای جذاب فیزیک دهم خوش آمدید" onerror="handleImgError(this,'splash')">
-      <div class="portrait-welcome-overlay">☕ به دنیای جذاب فیزیک دهم خوش آمدید</div>
-    </div>
-  </header>
-
+  <div class="hero">🎓 🚗 📐 ⚗️</div>
   <div class="credit">طراح و مدرس: مریم مولوی</div>
-
   <section class="chapters-section">
-    <div class="chapters-banner">
-      <img src="banner.png" alt="Physics Banner" onerror="handleImgError(this,'banner')">
-    </div>
-
-    <div class="section-heading">
-      <span>منوی فصل‌های کتاب</span>
-      <span class="sub">فیزیک ۱ دهم تجربی</span>
-    </div>
+    <div class="section-heading">فصل‌های کتاب</div>
     <div class="chapters-grid">
-      <div class="chapter-card ch-1" onclick="openChapter(1)"><span class="num">فصل ۱ ☕</span><span class="title">فیزیک و اندازه‌گیری</span></div>
-      <div class="chapter-card ch-2" onclick="openChapter(2)"><span class="num">فصل ۲ ⚗️</span><span class="title">ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)</span></div>
-      <div class="chapter-card ch-3" onclick="openChapter(3)"><span class="num">فصل ۳ ⚡</span><span class="title">کار و انرژی و توان</span></div>
-      <div class="chapter-card ch-4" onclick="openChapter(4)"><span class="num">فصل ۴ 🌡️</span><span class="title">دما و گرما</span></div>
-    </div>
-
-    <!-- دکمه ورود به امتحان استاندارد نیمسال اول و دوم -->
-    <div class="exam-entry-card" onclick="openExamView()">
-      <div class="exam-entry-text">
-        <h3>📝 امتحان استاندارد نیمسال اول و دوم</h3>
-        <p>شامل صحیح/غلط، جور کردنی، جای خالی، چهارگزینه‌ای، تشریحی و حل کردنی (۲۰ نمره‌ای)</p>
-      </div>
-      <button class="exam-entry-btn">شروع امتحان</button>
+      <div class="chapter-card ch-1" onclick="openChapter(1)"><span class="num">۱</span><span class="title">فیزیک و اندازه‌گیری</span></div>
+      <div class="chapter-card ch-2" onclick="openChapter(2)"><span class="num">۲</span><span class="title">ویژگی‌های فیزیکی مواد (فشار در شاره‌ها)</span></div>
+      <div class="chapter-card ch-3" onclick="openChapter(3)"><span class="num">۳</span><span class="title">کار و انرژی و توان</span></div>
+      <div class="chapter-card ch-4" onclick="openChapter(4)"><span class="num">۴</span><span class="title">دما و گرما</span></div>
     </div>
   </section>
 </div>
 
-<!-- صفحه فصل -->
 <div class="view" id="viewChapter">
   <div class="book-frame">
-    <button class="back-btn" onclick="goHome()">🏠 بازگشت به کافه</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">
-        <img src="logo.png" alt="لوگو" onerror="handleImgError(this,'logo')">
-        <span id="chapterTitle">عنوان فصل</span>
-      </div>
-    </div>
+    <button class="back-btn" onclick="goHome()">← بازگشت</button>
+    <div class="cloud-title-wrap"><div class="cloud-title" id="chapterTitle">عنوان فصل</div></div>
 
     <nav class="tabs">
-      <button class="active" onclick="switchChapterTab('lesson',this)">📖 درس‌نامه</button>
-      <button onclick="switchChapterTab('sim',this)">⚗️ آزمایشگاه</button>
+      <button class="active" onclick="switchChapterTab('lesson',this)">📖 درس‌نامه تصویری</button>
+      <button onclick="switchChapterTab('sim',this)">⚗️ آزمایشگاه مجازی</button>
       <button onclick="switchChapterTab('quiz',this)">✏️ آزمون</button>
-      <button onclick="switchChapterTab('exercises',this)">📝 تمرینات کتاب</button>
     </nav>
 
-    <section id="ch-lesson" class="section active"><div id="lessonView"></div></section>
-    <section id="ch-sim" class="section"><div id="simArea"></div></section>
-    <section id="ch-quiz" class="section"><div id="quizArea"></div></section>
-    <section id="ch-exercises" class="section"><div id="exerciseArea"></div></section>
+    <section id="ch-lesson" class="section active">
+      <div id="lessonView"></div>
+    </section>
+
+    <section id="ch-sim" class="section">
+      <div id="simArea"></div>
+    </section>
+
+    <section id="ch-quiz" class="section">
+      <div id="quizArea"></div>
+    </section>
   </div>
 </div>
 
-<!-- صفحه امتحان استاندارد نیمسال -->
-<div class="view" id="viewExam">
-  <div class="book-frame">
-    <button class="back-btn" onclick="goHome()">🏠 بازگشت به کافه</button>
-    <div class="cloud-title-wrap">
-      <div class="cloud-title">
-        <img src="logo.png" alt="لوگو" onerror="handleImgError(this,'logo')">
-        <span>امتحان استاندارد نیمسال</span>
-      </div>
-    </div>
-    <div id="examArea"></div>
-  </div>
-</div>
-
-<!-- شناور قبلی/بعدی -->
+<!-- دکمه‌های شناور قبلی/بعدی اسلاید -->
 <div class="floating-slide-nav hidden" id="floatingSlideNav">
   <button class="float-nav-btn float-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
   <button class="float-nav-btn float-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
 </div>
 
-<!-- لایت‌باکس -->
 <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
   <button class="lb-btn lb-close" onclick="closeLightbox()">✕</button>
   <button class="lb-btn lb-prev" onclick="prevSlide()">❯</button>
@@ -384,30 +290,6 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
   };
 }
 
-const IMG_FALLBACKS = {
-  logo: ['logo.png', 'logo.jpg', 'cafe-logo.png', 'cafe-logo.jpg'],
-  splash: ['splash.jpg', 'splash.png', 'cafe-splash.jpg', 'cafe-splash.png'],
-  banner: ['banner.png', 'banner.jpg', 'physics-banner.png', 'physics-banner.jpg']
-};
-function handleImgError(img, kind) {
-  if (!img.dataset.tryIdx) img.dataset.tryIdx = '0';
-  const list = IMG_FALLBACKS[kind] || [];
-  const nextIdx = parseInt(img.dataset.tryIdx, 10);
-  if (nextIdx + 1 < list.length) {
-    img.dataset.tryIdx = String(nextIdx + 1);
-    img.src = list[nextIdx + 1];
-  } else { img.onerror = null; img.style.display = 'none'; }
-}
-
-let splashTimer = null;
-function hideSplash() {
-  const sp = document.getElementById('splashScreen');
-  if (!sp) return;
-  sp.classList.add('hide');
-  if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
-}
-splashTimer = setTimeout(hideSplash, 2300);
-
 const CHAPTER_DATA = {
   1: {
     title: "فصل ۱: فیزیک و اندازه‌گیری",
@@ -416,13 +298,6 @@ const CHAPTER_DATA = {
     quiz: [
       { q: "یکای SI جرم کدام است؟", options: ["کیلوگرم", "نیوتن", "ژول", "پاسکال"], correct: 0, explain: "کیلوگرم یکای اصلی جرم در SI است." },
       { q: "چگالی جسمی با جرم ۲۰۰ گرم و حجم ۵۰ سانتی‌متر مکعب چند کیلوگرم بر متر مکعب است؟", options: ["۴۰۰۰", "۴۰۰", "۴", "۲۵۰۰"], correct: 0, explain: "۰٫۲kg ÷ ۵۰×۱۰⁻⁶m³ = ۴۰۰۰ kg/m³" }
-    ],
-    textbookExercises: [
-      { q: "پرسش ۱: کمیت‌های اصلی در SI را نام ببرید و یکای هر یک را بنویسید.", hint: "۷ کمیت اصلی وجود دارد؛ در فیزیک دهم بیشتر با طول، جرم و زمان سر و کار داریم.", answer: "طول (متر m)، جرم (کیلوگرم kg)، زمان (ثانیه s)، دما (کلوین K)، جریان برق (آمپر A)، مقدار ماده (مول mol) و شدت روشنایی (کاندلا cd)." },
-      { q: "پرسش ۲: تفاوت کمیت نرده‌ای و برداری را با مثال توضیح دهید.", hint: "به جهت داشتن یا نداشتن دقت کنید.", answer: "کمیت نرده‌ای فقط اندازه دارد (مانند جرم، زمان و دما)؛ کمیت برداری علاوه بر اندازه، جهت نیز دارد (مانند جابه‌جایی، سرعت و نیرو)." },
-      { q: "مسئله ۱: چگالی ماده‌ای ۲۷۰۰ kg/m³ است. جرم ۵۴۰ گرم از این ماده چه حجمی (بر حسب cm³) اشغال می‌کند؟", hint: "ρ = m/V ⇒ V = m/ρ و تبدیل kg به g.", answer: "m = 0.54 kg ⇒ V = 0.54 ÷ 2700 = 2×10⁻⁴ m³ = 200 cm³." },
-      { q: "مسئله ۲: خودرویی با سرعت ۷۲ km/h حرکت می‌کند. سرعت آن چند m/s است؟", hint: "تقسیم بر ۳٫۶", answer: "72 ÷ 3.6 = 20 m/s." },
-      { q: "مسئله ۳: قطعه فلزی جرم ۱۲۵ گرم و حجم ۲۵ cm³ دارد. چگالی آن چند kg/m³ است؟", hint: "جرم را به کیلوگرم و حجم را به متر مکعب تبدیل کنید.", answer: "m = 0.125 kg و V = 25×10⁻⁶ m³ ⇒ ρ = 0.125 / (25×10⁻⁶) = 5000 kg/m³." }
     ]
   },
   2: {
@@ -430,15 +305,10 @@ const CHAPTER_DATA = {
     slidesKey: "chapter2",
     simType: "pressure",
     quiz: [
-      { q: "فشار در شاره ساکن به چه چیزهایی بستگی دارد؟", options: ["جرم کل شاره", "عمق h، چگالی ρ و فشار سطح P₀", "شکل ظرف", "رنگ مایع"], correct: 1, explain: "طبق P = P₀ + ρgh فشار فقط به عمق، چگالی و فشار سطح بستگی دارد." },
-      { q: "پنجره‌ای به مساحت 0.50 m² در فشار 9.0×10⁵ Pa. نیروی وارد بر آن چقدر است؟", options: ["4.5×10⁵ N", "9.0×10⁵ N", "1.8×10⁶ N", "4.5×10⁴ N"], correct: 0, explain: "F = P × A = 9.0×10⁵ × 0.50 = 4.5×10⁵ N" }
-    ],
-    textbookExercises: [
-      { q: "پرسش ۱: فشار را تعریف کنید و رابطه و یکای آن را بنویسید.", hint: "نیروی عمودی وارد بر واحد سطح.", answer: "فشار برابر نیروی عمودی وارد بر واحد سطح است: P = F/A و یکای آن پاسکال (Pa = N/m²) است." },
-      { q: "پرسش ۲: اصل پاسکال را بیان کنید و یک کاربرد آن را نام ببرید.", hint: "تغییر فشار در یک نقطه از شاره محبوس.", answer: "فشار وارد بر بخشی از شاره محبوس، بدون کاهش به تمام نقاط شاره و دیواره‌ها منتقل می‌شود؛ کاربرد: جک هیدرولیک و ترمز خودرو." },
-      { q: "مسئله ۱: در عمق ۱۰ متری آب دریاچه (ρ=1000 kg/m³، P₀=1.01×10⁵ Pa) فشار کل چقدر است؟", hint: "P = P₀ + ρgh", answer: "P = 1.01×10⁵ + 1000×9.8×10 ≈ 1.99×10⁵ Pa (حدود ۲ اتمسفر)." },
-      { q: "مسئله ۲: جسمی به حجم 200 cm³ کاملاً در آب فرو رفته است. نیروی شناوری وارد بر آن چقدر است؟", hint: "F_b = ρ_water · g · V", answer: "V = 200×10⁻⁶ m³ ⇒ F_b = 1000×9.8×200×10⁻⁶ = 1.96 N." },
-      { q: "مسئله ۳: در لوله U شکل، ارتفاع آب ۳۴ cm است. اختلاف ارتفاع جیوه چقدر است؟ (ρ_Hg = 13600 kg/m³)", hint: "ρ_w h_w = ρ_Hg h_Hg", answer: "13600 × h_Hg = 1000 × 34 ⇒ h_Hg = 2.5 cm." }
+      { q: "فشار در شاره ساکن به چه چیزهایی بستگی دارد؟", options: ["جرم کل شاره", "عمق h، چگالی ρ و فشار سطح P₀", "شکل ظرف", "رنگ مایع"], correct: 1, explain: "طبق P = P₀ + ρgh فشار فقط به عمق، چگالی و فشار سطح بستگی دارد و شکل ظرف اثری ندارد." },
+      { q: "پنجره‌ای به مساحت 0.50 m² در فشار 9.0×10⁵ Pa. نیروی وارد بر آن چقدر است؟", options: ["4.5×10⁵ N", "9.0×10⁵ N", "1.8×10⁶ N", "4.5×10⁴ N"], correct: 0, explain: "F = P × A = 9.0×10⁵ × 0.50 = 4.5×10⁵ N" },
+      { q: "در لوله U شکل، ارتفاع آب 34cm است. اختلاف ارتفاع جیوه چقدر است؟ (ρ_Hg=13600)", options: ["34 cm", "10 cm", "2.5 cm", "0.25 cm"], correct: 2, explain: "13600 h_m = 1000×34 ⇒ h_m = 2.5 cm" },
+      { q: "در کدام حالت مایع در لوله مویین بالا می‌رود و منیسک مقعر دارد؟", options: ["جیوه، چون همچسبی بیشتر است", "آب، چون دگرچسبی (آب-شیشه) بیشتر از همچسبی است", "جیوه، چون دگرچسبی بیشتر است", "آب، چون همچسبی بیشتر است"], correct: 1, explain: "در آب دگرچسبی بیشتر است، پس بالا می‌رود و منیسک U-شکل می‌شود." }
     ]
   },
   3: {
@@ -448,13 +318,6 @@ const CHAPTER_DATA = {
     quiz: [
       { q: "کار نیروی ۱۰ نیوتن در جابه‌جایی ۲ متر در جهت نیرو چقدر است؟", options: ["۲۰ ژول", "۵ ژول", "۱۲ ژول", "۸ ژول"], correct: 0, explain: "W = F × d = 10 × 2 = 20 J" },
       { q: "توان دستگاهی که ۶۰۰ ژول کار را در ۵ ثانیه انجام می‌دهد چقدر است؟", options: ["۱۲۰ وات", "۳۰۰۰ وات", "۶۰۵ وات", "۳ وات"], correct: 0, explain: "P = W / t = 600 / 5 = 120 W" }
-    ],
-    textbookExercises: [
-      { q: "پرسش ۱: چه زمانی کار نیرو صفر است؟ (دو مثال بزنید)", hint: "به زاویه بین نیرو و جابه‌جایی فکر کنید.", answer: "وقتی جابه‌جایی صفر باشد یا نیرو عمود بر جابه‌جایی باشد (مثل نیروی عمودی وزن هنگام حرکت افقی روی سطح یا نیروی مرکزگرا)." },
-      { q: "پرسش ۲: قضیه کار و انرژی جنبشی را بیان کنید.", hint: "ارتباط کار کل با تغییر انرژی جنبشی.", answer: "کار کل نیروهای وارد بر جسم برابر تغییر انرژی جنبشی آن است: W_net = ΔK = ½mv₂² − ½mv₁²." },
-      { q: "مسئله ۱: جرمی ۲ kg از ارتفاع ۵ متری رها می‌شود. سرعت آن هنگام رسیدن به زمین چقدر است؟ (g=10 m/s²)", hint: "پایستگی انرژی مکانیکی: mgh = ½mv²", answer: "v = √(2gh) = √(2×10×5) = 10 m/s." },
-      { q: "مسئله ۲: موتوری در ۱۰ ثانیه جسمی را با نیروی ۵۰ N به اندازه ۲۰ متر جابه‌جا می‌کند. توان متوسط آن چقدر است؟", hint: "P = W/t = Fd/t", answer: "W = 50×20 = 1000 J ⇒ P = 1000 ÷ 10 = 100 W." },
-      { q: "مسئله ۳: جسمی ۴ kg با سرعت ۳ m/s حرکت می‌کند و پس از مدتی به سرعت ۵ m/s می‌رسد. کار کل انجام‌شده چقدر است؟", hint: "W = ΔK", answer: "K₁ = ½×4×3² = 18 J و K₂ = ½×4×5² = 50 J ⇒ W = 50 − 18 = 32 J." }
     ]
   },
   4: {
@@ -463,112 +326,9 @@ const CHAPTER_DATA = {
     simType: "ch4",
     quiz: [
       { q: "در کدام حالت همرفت و اختلاط رخ می‌دهد؟", options: ["آب گرم پایین، سرد بالا", "آب سرد پایین، گرم بالا", "هر دو", "هیچ‌کدام"], correct: 0, explain: "آب گرم سبک بالا می‌رود و آب سرد سنگین پایین می‌آید." },
-      { q: "وارونگی دما چیست؟", options: ["سرد بالا، گرم پایین", "گرم بالا، سرد پایین", "دمای یکسان", "هوای مرطوب بالا"], correct: 1, explain: "در وارونگی، لایه گرم روی لایه سرد قرار می‌گیرد." }
-    ],
-    textbookExercises: [
-      { q: "پرسش ۱: تفاوت گرما و دما را توضیح دهید.", hint: "دما حالت/شدت و گرما انرژی انتقالی است.", answer: "دما معیاری از میانگین انرژی جنبشی مولکول‌ها است، اما گرما انرژی‌ای است که به دلیل اختلاف دما از جسم گرم‌تر به سردتر منتقل می‌شود." },
-      { q: "پرسش ۲: سه روش انتقال گرما را نام ببرید و برای هر یک مثال بزنید.", hint: "رسانش، همرفت، تابش", answer: "رسانش (گرم شدن میله فلزی)، همرفت (جریان آب گرم در رادیاتور/جوشیدن آب) و تابش (گرمای خورشید به زمین)." },
-      { q: "مسئله ۱: ۲ کیلوگرم آب با گرمای ویژه 4200 J/(kg·°C) از ۲۰°C به ۷۰°C می‌رسد. گرمای لازم چقدر است؟", hint: "Q = mcΔT", answer: "Q = 2 × 4200 × (70 − 20) = 420,000 J = 420 kJ." },
-      { q: "مسئله ۲: میله فلزی به طول ۲ متر و ضریب انبساط طولی 2×10⁻⁵ /°C در اثر افزایش دمای ۵۰°C چقدر بلندتر می‌شود؟", hint: "ΔL = α L₀ ΔT", answer: "ΔL = 2×10⁻⁵ × 2 × 50 = 2×10⁻³ m = 2 mm." },
-      { q: "مسئله ۳: ۵۰۰ گرم یخ ۰°C با گرمای نهان ذوب 3.34×10⁵ J/kg کاملاً آب می‌شود. چه مقدار گرما جذب می‌کند؟", hint: "Q = mL_f", answer: "m = 0.5 kg ⇒ Q = 0.5 × 3.34×10⁵ = 1.67×10⁵ J." }
-    ]
-  }
-};
-
-/* داده‌های امتحان استاندارد نیمسال اول و دوم */
-const EXAM_DATA = {
-  sem1: {
-    title: "امتحان استاندارد نیمسال اول — فیزیک ۱ دهم تجربی",
-    subtitle: "فصل ۱ (فیزیک و اندازه‌گیری) و فصل ۲ (ویژگی‌های فیزیکی مواد و فشار در شاره‌ها)",
-    duration: "۹۰ دقیقه",
-    tf: [
-      { text: "خطای تصادفی در اندازه‌گیری‌ها با تکرار اندازه‌گیری و میانگین‌گیری کاهش می‌یابد.", answer: true, explain: "درست؛ میانگین‌گیری اثر خطاهای تصادفی را کم می‌کند." },
-      { text: "فشار درون شاره ساکن به شکل و پهنای ظرف بستگی دارد.", answer: false, explain: "نادرست؛ فشار فقط به عمق، چگالی و فشار سطح بستگی دارد." },
-      { text: "یکای فشار در SI پاسکال (N/m²) است.", answer: true, explain: "درست؛ 1 Pa = 1 N/m²." },
-      { text: "هرچه دگرچسبی مایع با شیشه کمتر از همچسبی آن باشد، سطح مایع در لوله مویین بالاتر می‌رود.", answer: false, explain: "نادرست؛ اگر دگرچسبی کمتر باشد (مثل جیوه) سطح پایین می‌آید و منیسک محدب است." }
-    ],
-    matching: {
-      left: [
-        { id: "m1", text: "کمیت برداری" },
-        { id: "m2", text: "اصل پاسکال" },
-        { id: "m3", text: "نیروی شناوری (ارشمیدس)" },
-        { id: "m4", text: "مویینگی" }
-      ],
-      right: [
-        { key: "A", text: "انتقال فشار در شاره محبوس به همه نقاط" },
-        { key: "B", text: "جابه‌جایی / نیرو" },
-        { key: "C", text: "بالا رفتن یا پایین آمدن مایع در لوله باریک" },
-        { key: "D", text: "وزن شاره جابه‌جا شده" }
-      ],
-      answers: { m1: "B", m2: "A", m3: "D", m4: "C" }
-    },
-    fillBlanks: [
-      { before: "در SI یکای اصلی طول،", after: "است.", answers: ["متر", "m", "meter"] },
-      { before: "رابطه فشار مطلق در عمق h از شاره:", after: "است.", answers: ["P=P0+ρgh", "P₀+ρgh", "p0+ρgh", "p=p0+pgh"] },
-      { before: "نیروی عمودی وارد بر واحد سطح را", after: "می‌نامند.", answers: ["فشار", "pressure"] },
-      { before: "اگر چگالی جسمی از چگالی شاره بیشتر باشد، جسم به طور کامل", after: "می‌شود.", answers: ["غوطه‌ور", "فرو می‌رود", "غرق"] }
-    ],
-    mcq: [
-      { q: "کدام یک از کمیت‌های زیر نرده‌ای است؟", options: ["سرعت", "جابه‌جایی", "دما", "نیرو"], correct: 2, explain: "دما فقط اندازه دارد و جهت ندارد." },
-      { q: "ضریب چگالی ۰٫۸ g/cm³ چند kg/m³ است؟", options: ["۸۰", "۸۰۰", "۸۰۰۰", "۰٫۰۰۸"], correct: 1, explain: "1 g/cm³ = 1000 kg/m³ ⇒ 0.8×1000 = 800 kg/m³." },
-      { q: "در عمق ۵ متری آب، فشار ناشی از وزن آب (ρ=1000, g=10) چقدر است؟", options: ["5×10³ Pa", "5×10⁴ Pa", "5×10⁵ Pa", "50 Pa"], correct: 1, explain: "ΔP = ρgh = 1000×10×5 = 5×10⁴ Pa." },
-      { q: "در ماشین هیدرولیک، اگر مساحت پیستون بزرگ ۱۰ برابر پیستون کوچک باشد، نیروی بزرگ‌تر چند برابر است؟", options: ["۱۰ برابر", "۱/۱۰", "۱۰۰ برابر", "برابر"], correct: 0, explain: "طبق اصل پاسکال F₁/A₁ = F₂/A₂ ⇒ با ۱۰ برابر شدن A نیرو ۱۰ برابر می‌شود." },
-      { q: "کدام پدیده به دلیل کشش سطحی است؟", options: ["شنا کردن کشتی", "کروی شدن قطره آب", "بالا رفتن جیوه در لوله مویین", "فشار عمق دریا"], correct: 1, explain: "کشش سطحی باعث می‌شود قطره آزاد آب کروی شود." }
-    ],
-    descriptive: [
-      { q: "دقت و صحت اندازه‌گیری را با یک مثال مقایسه کنید.", model: "دقت به نزدیک بودن نتایج تکرارشده به یکدیگر مربوط است، اما صحت به نزدیک بودن نتیجه به مقدار واقعی. مثلاً ترازویی که هر بار ۲٫۰ kg نشان می‌دهد دقیق است اما اگر جرم واقعی ۱٫۸ kg باشد، درست/صحیح نیست.", score: 2 },
-      { q: "شرایط شنا کردن، غوطه‌وری و فرو رفتن کامل جسم را بر اساس چگالی جسم و شاره توضیح دهید.", model: "اگر ρ_body < ρ_fluid جسم روی شاره شنا می‌کند (بخشی بیرون است)؛ اگر ρ_body = ρ_fluid غوطه‌ور می‌ماند؛ و اگر ρ_body > ρ_fluid کاملاً فرو می‌رود.", score: 2 }
-    ],
-    problems: [
-      { q: "جسمی به جرم ۳۰۰ گرم و حجم ۱۲۰ cm³ است. الف) چگالی آن را بر حسب kg/m³ حساب کنید. ب) اگر در آب (ρ=1000 kg/m³) رها شود، شنا می‌کند یا فرو می‌رود؟", model: "الف) m=0.3 kg و V=120×10⁻⁶ m³ ⇒ ρ = 0.3 / 1.2×10⁻⁴ = 2500 kg/m³. ب) چون 2500 > 1000، چگالی جسم بیشتر است و کاملاً فرو می‌رود.", score: 2.5 },
-      { q: "در لوله U شکل دو مایع آب و روغن ریخته شده است. ارتفاع ستون آب ۲۰ cm است. اگر چگالی روغن 800 kg/m³ باشد، ارتفاع ستون روغن چقدر است؟", model: "ρ_w h_w = ρ_oil h_oil ⇒ 1000×20 = 800×h_oil ⇒ h_oil = 20000/800 = 25 cm.", score: 2.5 }
-    ]
-  },
-  sem2: {
-    title: "امتحان استاندارد نیمسال دوم — فیزیک ۱ دهم تجربی",
-    subtitle: "فصل ۳ (کار، انرژی و توان) و فصل ۴ (دما و گرما)",
-    duration: "۹۰ دقیقه",
-    tf: [
-      { text: "کار نیروی اصطکاک جنبشی روی جسم در حال حرکت همیشه منفی است.", answer: true, explain: "درست؛ نیروی اصطکاک مخالف جابه‌جایی است و cos180° = -1." },
-      { text: "اگر نیرویی عمود بر جابه‌جایی جسم باشد، کار آن صفر است.", answer: true, explain: "درست؛ چون cos90° = 0." },
-      { text: "دما و گرما هر دو یک کمیت انرژی هستند و یکای یکسانی دارند.", answer: false, explain: "نادرست؛ دما کمیت پایه است (کلوین/سلسیوس) و گرما انرژی انتقالی (ژول) است." },
-      { text: "در وارونگی دما، لایه هوای سرد بالای لایه هوای گرم قرار می‌گیرد.", answer: false, explain: "نادرست؛ در وارونگی لایه گرم بالای لایه سرد است." }
-    ],
-    matching: {
-      left: [
-        { id: "n1", text: "توان" },
-        { id: "n2", text: "قانون پایستگی انرژی مکانیکی" },
-        { id: "n3", text: "گرمای نهان" },
-        { id: "n4", text: "رسانش گرمایی" }
-      ],
-      right: [
-        { key: "A", text: "انتقال گرما بدون جابه‌جایی ماده از طریق برخورد مولکولی" },
-        { key: "B", text: "آهنگ انجام کار (W/t) با یکای وات" },
-        { key: "C", text: "انرژی لازم برای تغییر حالت فیزیکی بدون تغییر دما" },
-        { key: "D", text: "ثابت ماندن K + U در نبود نیروی غیرپایستار" }
-      ],
-      answers: { n1: "B", n2: "D", n3: "C", n4: "A" }
-    },
-    fillBlanks: [
-      { before: "یکای کار و انرژی در SI", after: "است.", answers: ["ژول", "joule", "J"] },
-      { before: "رابطه انرژی جنبشی جسم به جرم m و سرعت v:", after: "است.", answers: ["K=1/2mv2", "1/2mv²", "½mv²", "k=1/2mv^2"] },
-      { before: "آهنگ انتقال گرما از طریق جریان شاره را", after: "می‌نامند.", answers: ["همرفت", "convection"] },
-      { before: "دمای ۲۷۳ کلوین برابر با", after: "درجه سلسیوس است.", answers: ["0", "صفر"] }
-    ],
-    mcq: [
-      { q: "کار نیروی ۲۰ N در جابه‌جایی ۵ متر در راستای نیرو چقدر است؟", options: ["۴ J", "۲۵ J", "۱۰۰ J", "۰ J"], correct: 2, explain: "W = F d cosθ = 20×5×1 = 100 J." },
-      { q: "توان موتوری که ۱۲۰۰ ژول کار را در ۱۰ ثانیه انجام می‌دهد چند وات است؟", options: ["۱۲ W", "۱۲۰ W", "۱۲۰۰ W", "۱۲۰۰۰ W"], correct: 1, explain: "P = W/t = 1200/10 = 120 W." },
-      { q: "برای گرم کردن ۱ kg آب به اندازه ۱۰°C چقدر گرما لازم است؟ (c=4200)", options: ["420 J", "4200 J", "42000 J", "4.2 J"], correct: 2, explain: "Q = mcΔT = 1×4200×10 = 42000 J." },
-      { q: "کدام روش انتقال گرما در خلأ هم امکان‌پذیر است؟", options: ["رسانش", "همرفت", "تابش", "هیچ‌کدام"], correct: 2, explain: "تابش به محیط مادی نیاز ندارد." },
-      { q: "دمای ۲۵°C چند کلوین است؟", options: ["۲۵ K", "۲۴۸ K", "۲۹۸ K", "۳۲۵ K"], correct: 2, explain: "T(K) = 25 + 273 = 298 K." }
-    ],
-    descriptive: [
-      { q: "تفاوت رسانش و همرفت را توضیح دهید و بگویید چرا وارونگی دما موجب افزایش آلودگی هوا در شهرها می‌شود.", model: "در رسانش انرژی گرما بدون انتقال توده ماده منتقل می‌شود، اما در همرفت خود شاره گرم جابه‌جا می‌شود. در وارونگی دما لایه گرم بالای هوای سرد قرار می‌گیرد و مانع صعود همرفتی دود و آلاینده‌ها می‌شود؛ در نتیجه آلاینده‌ها نزدیک زمین محبوس می‌مانند.", score: 2 },
-      { q: "قانون پایستگی انرژی مکانیکی را بیان کنید و بگویید چه زمانی برقرار است.", model: "در نبود نیروهای غیرپایستار (مانند اصطکاک و مقاومت هوا)، مجموع انرژی جنبشی و پتانسیل گرانشی ثابت می‌ماند: K₁ + U₁ = K₂ + U₂.", score: 2 }
-    ],
-    problems: [
-      { q: "جسمی به جرم ۲ kg از ارتفاع ۲۰ متری بدون سرعت اولیه رها می‌شود. با صرف نظر از مقاومت هوا: الف) انرژی پتانسیل اولیه چقدر است؟ ب) سرعت آن هنگام رسیدن به زمین چقدر است؟ (g=10)", model: "الف) U = mgh = 2×10×20 = 400 J. ب) پایستگی انرژی: ½mv² = mgh ⇒ v = √(2gh) = √(2×10×20) = 20 m/s.", score: 2.5 },
-      { q: "قطعه‌ای آلومینیمی به جرم ۵۰۰ گرم از دمای ۲۰°C تا ۱۲۰°C گرم می‌شود. اگر c_al = 900 J/(kg·°C) باشد: الف) گرمای جذب‌شده را حساب کنید. ب) اگر توان گرم‌کننده ۴۵۰ W باشد، زمان گرم شدن چقدر است؟", model: "الف) m=0.5 kg ⇒ Q = mcΔT = 0.5×900×100 = 45,000 J. ب) P = Q/t ⇒ t = 45000 / 450 = 100 s.", score: 2.5 }
+      { q: "چرا در حالت آب سرد پایین، همرفت متوقف می‌شود؟", options: ["آب گرم چگال‌تر می‌شود", "لایه سرد سنگین پایین می‌ماند و آب گرم بالا نمی‌تواند پایین بیاید", "دما سریع یکسان می‌شود", "فشار مانع می‌شود"], correct: 1, explain: "پایداری لایه‌بندی مانع جریان همرفت می‌شود." },
+      { q: "وارونگی دما چیست؟", options: ["سرد بالا، گرم پایین", "گرم بالا، سرد پایین", "دمای یکسان", "هوای مرطوب بالا"], correct: 1, explain: "در وارونگی، لایه گرم روی لایه سرد قرار می‌گیرد." },
+      { q: "نتیجه اصلی وارونگی دما در شهرها؟", options: ["باران شدید", "توقف همرفت و محبوس شدن آلاینده‌ها", "باد شدید", "کاهش دما در ارتفاع"], correct: 1, explain: "سقف گرم مانع بالا رفتن دود و آلودگی می‌شود." }
     ]
   }
 };
@@ -578,7 +338,6 @@ let currentSlides = [];
 let currentSlideIdx = 0;
 let activeRaf = null;
 let playingConv = false, playingInv = false;
-let currentSemester = 'sem1';
 
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -588,7 +347,8 @@ function showView(id) {
 
 function stopAllSims() {
   if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
-  playingConv = false; playingInv = false;
+  playingConv = false;
+  playingInv = false;
 }
 
 function setFloatingNavVisible(visible) {
@@ -608,9 +368,9 @@ function openChapter(n) {
   currentSlides = manifest[data.slidesKey] || [];
   currentSlideIdx = 0;
   renderLessonView();
+
   renderSimulator(n);
   renderQuiz(n);
-  renderExercises(n);
 
   const tabs = document.querySelectorAll('#viewChapter .tabs button');
   tabs.forEach((b,i) => b.classList.toggle('active', i===0));
@@ -637,7 +397,7 @@ function switchChapterTab(tab, btn) {
   setFloatingNavVisible(tab === 'lesson');
 }
 
-/* درس‌نامه اسلایدی */
+/* ---------- درس‌نامه اسلایدی ---------- */
 function renderLessonView() {
   const area = document.getElementById('lessonView');
   if (!currentSlides.length) {
@@ -645,9 +405,15 @@ function renderLessonView() {
     setFloatingNavVisible(false);
     return;
   }
-  area.innerHTML = `<div class="slide-card"><div class="slide-num" id="slideCounter"></div><img id="currentSlideImg" src="" onclick="openLightbox()"></div>`;
+  area.innerHTML = `
+    <div class="slide-card">
+      <div class="slide-num" id="slideCounter"></div>
+      <img id="currentSlideImg" src="" onclick="openLightbox()">
+    </div>
+  `;
   updateSlideView();
 }
+
 function updateSlideView() {
   if (!currentSlides.length) return;
   const img = document.getElementById('currentSlideImg');
@@ -658,35 +424,56 @@ function updateSlideView() {
   if (counter) counter.textContent = 'اسلاید ' + (currentSlideIdx + 1) + ' از ' + currentSlides.length;
   if (prevBtn) prevBtn.disabled = (currentSlideIdx === 0);
   if (nextBtn) nextBtn.disabled = (currentSlideIdx === currentSlides.length - 1);
+
   const lbImg = document.getElementById('lightboxImg');
   const lbCounter = document.getElementById('lbCounter');
   if (lbImg) lbImg.src = currentSlides[currentSlideIdx];
   if (lbCounter) lbCounter.textContent = (currentSlideIdx + 1) + ' / ' + currentSlides.length;
 }
-function nextSlide() { if (currentSlideIdx < currentSlides.length - 1) { currentSlideIdx++; updateSlideView(); } }
-function prevSlide() { if (currentSlideIdx > 0) { currentSlideIdx--; updateSlideView(); } }
-function openLightbox() { if (!currentSlides.length) return; updateSlideView(); document.getElementById('lightbox').classList.add('show'); }
-function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
 
-let touchStartX = null;
+function nextSlide() {
+  if (currentSlideIdx < currentSlides.length - 1) {
+    currentSlideIdx++;
+    updateSlideView();
+  }
+}
+function prevSlide() {
+  if (currentSlideIdx > 0) {
+    currentSlideIdx--;
+    updateSlideView();
+  }
+}
+function openLightbox() {
+  if (!currentSlides.length) return;
+  updateSlideView();
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+let touchStartX = 0;
 document.getElementById('viewChapter').addEventListener('touchstart', e => {
-  if (!document.getElementById('ch-lesson').classList.contains('active')) { touchStartX = null; return; }
-  if (e.target.closest('input[type=range], canvas, button')) { touchStartX = null; return; }
   touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
+});
 document.getElementById('viewChapter').addEventListener('touchend', e => {
-  if (touchStartX === null) return;
   const dx = e.changedTouches[0].screenX - touchStartX;
-  touchStartX = null;
-  if (Math.abs(dx) > 50) { if (dx < 0) nextSlide(); else prevSlide(); }
-}, { passive: true });
+  if (Math.abs(dx) > 50) {
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  }
+});
 
-/* شبیه‌سازها */
+/* ---------- شبیه‌سازها ---------- */
 function renderSimulator(n) {
   stopAllSims();
   const area = document.getElementById('simArea');
   const type = CHAPTER_DATA[n].simType;
-  if (type === 'none') { area.innerHTML = '<div class="empty-note">⚗️ شبیه‌ساز این فصل به‌زودی اضافه می‌شود.</div>'; return; }
+
+  if (type === 'none') {
+    area.innerHTML = '<div class="empty-note">⚗️ شبیه‌ساز این فصل به‌زودی اضافه می‌شود.</div>';
+    return;
+  }
   if (type === 'pressure') { initPressureSim(area); return; }
   if (type === 'ch4') { initCh4SimSelector(area); return; }
 }
@@ -857,10 +644,12 @@ function initConvectionSim(container) {
   const topBottle = { x:240, y:55, w:200, h:155 };
   const botBottle = { x:240, y:250, w:200, h:155 };
   let mode = 'A', particles = [], mixProgress = 0;
+
   const COL = { hotLight:'#ffb3b3', hotDark:'#ff5c5c', coldLight:'#bfe4ff', coldDark:'#60b0ff', mixLight:'#d8b4fe', mixDark:'#a855f7' };
 
   function hexToRgb(hex){ const num=parseInt(hex.replace('#',''),16); return {r:(num>>16)&255,g:(num>>8)&255,b:num&255}; }
   function lerpColor(c1,c2,t){ const a=hexToRgb(c1),b=hexToRgb(c2); return `rgb(${Math.round(a.r+(b.r-a.r)*t)},${Math.round(a.g+(b.g-a.g)*t)},${Math.round(a.b+(b.b-a.b)*t)})`; }
+
   function initParticles() {
     particles = [];
     for (let i=0; i<45; i++) {
@@ -870,6 +659,7 @@ function initConvectionSim(container) {
       particles.push({ x: topBottle.x+25+Math.random()*(topBottle.w-50), y, vx:(Math.random()-.5)*.8, vy:(Math.random()-.5)*.8, type:isHot?'hot':'cold', r:6+Math.random()*3 });
     }
   }
+
   function drawBottle(bottle,cTop,cBot,label) {
     const {x,y,w,h}=bottle, r=18;
     ctx.save(); ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
@@ -881,6 +671,7 @@ function initConvectionSim(container) {
     ctx.fillStyle='#1e3a5f'; ctx.font='bold 14px Vazirmatn, sans-serif'; ctx.textAlign='center';
     ctx.fillText(label, x+w/2, y-10);
   }
+
   function drawNeck() {
     ctx.fillStyle='#e5e7eb'; ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2;
     ctx.beginPath(); ctx.roundRect(315,205,50,50,8); ctx.fill(); ctx.stroke();
@@ -889,6 +680,7 @@ function initConvectionSim(container) {
     ctx.strokeStyle='#74c69d'; ctx.stroke();
     ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.fillText('🌱',140,gy+4); ctx.fillText('🌿',510,gy+4);
   }
+
   function drawParticles() {
     particles.forEach(p => {
       const base = p.type==='hot' ? lerpColor(COL.hotDark,COL.mixDark,mixProgress) : lerpColor(COL.coldDark,COL.mixDark,mixProgress);
@@ -898,6 +690,7 @@ function initConvectionSim(container) {
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=grd; ctx.fill();
     });
   }
+
   function drawArrow(x1,y1,x2,y2,color,text) {
     ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=4;
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
@@ -909,6 +702,7 @@ function initConvectionSim(container) {
     ctx.font='bold 12px Vazirmatn, sans-serif'; ctx.textAlign='center';
     ctx.fillText(text,(x1+x2)/2,(y1+y2)/2-10);
   }
+
   function draw() {
     ctx.clearRect(0,0,canvas.width,canvas.height);
     if (mode==='A') {
@@ -943,6 +737,7 @@ function initConvectionSim(container) {
     }
     ctx.fillText(title, canvas.width/2, 32);
   }
+
   function updateUI() {
     const wrap=document.getElementById('mixBarWrap'), bar=document.getElementById('mixBar'), label=document.getElementById('mixBarLabel'), status=document.getElementById('simStatus');
     if (mode==='A' && (playingConv || mixProgress>0)) {
@@ -953,6 +748,7 @@ function initConvectionSim(container) {
       else if (playingConv) status.textContent=`🔥 همرفت در جریان است — اختلاط: ${pct}٪`;
     } else wrap.style.display='none';
   }
+
   function update() {
     if (!playingConv) return;
     const sf = mode==='A' ? 1.6 : .3;
@@ -978,10 +774,12 @@ function initConvectionSim(container) {
     });
     if (mode==='A') { mixProgress=Math.min(1,mixProgress+.005); updateUI(); }
   }
+
   function loop() {
     update(); draw();
     if (playingConv) activeRaf = requestAnimationFrame(loop);
   }
+
   function setMode(m) {
     mode=m; playingConv=false; mixProgress=0;
     if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
@@ -990,6 +788,7 @@ function initConvectionSim(container) {
     document.getElementById('playBtn').textContent='▶ شروع آزمایش';
     initParticles(); draw(); updateUI();
   }
+
   document.getElementById('btnModeA').addEventListener('click',()=>setMode('A'));
   document.getElementById('btnModeB').addEventListener('click',()=>setMode('B'));
   document.getElementById('playBtn').addEventListener('click', ()=>{
@@ -1002,6 +801,7 @@ function initConvectionSim(container) {
     document.getElementById('playBtn').textContent='▶ شروع آزمایش';
     initParticles(); draw(); updateUI();
   });
+
   initParticles(); draw();
 }
 
@@ -1025,6 +825,7 @@ function initInversionSim(container) {
   function makeSmoke() {
     return { x:200+(Math.random()-.5)*14, y:318+(Math.random()-.5)*8, vx:(Math.random()-.5)*.5, vy:-1-Math.random()*0.5, r:6+Math.random()*6, alpha:0.7 };
   }
+
   function initInv() {
     invParticles=[]; smoke=[];
     for (let i=0;i<40;i++) {
@@ -1034,6 +835,7 @@ function initInversionSim(container) {
     }
     for (let i=0;i<25;i++) smoke.push(makeSmoke());
   }
+
   function drawCity() {
     const skyGrad=invCtx.createLinearGradient(0,0,0,340);
     if (invMode==='normal') { skyGrad.addColorStop(0,'#bfe9ff'); skyGrad.addColorStop(1,'#e8f7ff'); }
@@ -1046,6 +848,7 @@ function initInversionSim(container) {
     invCtx.fillStyle='#64748b'; invCtx.fillRect(180,295,90,45); invCtx.fillRect(230,260,16,40);
     invCtx.fillStyle='#475569'; invCtx.fillRect(180,290,90,6);
   }
+
   function drawLayers() {
     if (invMode==='inversion') {
       invCtx.fillStyle='rgba(251,146,60,0.28)'; invCtx.beginPath(); invCtx.roundRect(20,70,640,120,20); invCtx.fill();
@@ -1060,10 +863,12 @@ function initInversionSim(container) {
       invCtx.fillText('🌤️ هوای گرم بالا می‌رود و هوای سرد پایین می‌آید', 340, 96);
     }
   }
+
   function drawParticles() {
     invParticles.forEach(p=>{ invCtx.beginPath(); invCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
       invCtx.fillStyle = p.type==='hot' ? 'rgba(255,99,99,0.75)' : 'rgba(96,165,250,0.75)'; invCtx.fill(); });
   }
+
   function drawSmoke() {
     smoke.forEach(s=>{
       if (!playingInv) return;
@@ -1087,6 +892,7 @@ function initInversionSim(container) {
       if (invMode==='inversion' && s.y<=60) Object.assign(s, makeSmoke());
     });
   }
+
   function drawInv() {
     invCtx.clearRect(0,0,invCanvas.width,invCanvas.height);
     drawCity(); drawLayers(); drawParticles(); drawSmoke();
@@ -1094,6 +900,7 @@ function initInversionSim(container) {
     invCtx.font='bold 15px Vazirmatn, sans-serif'; invCtx.textAlign='center';
     invCtx.fillText(invMode==='inversion' ? '🏭 وارونگی دما: دود زیر سقف گرم محبوس شده است' : '🌤️ هوای عادی: دود بالا می‌رود و آلودگی پخش می‌شود', invCanvas.width/2, 28);
   }
+
   function updateInv() {
     if (!playingInv) return;
     timeInv+=0.016;
@@ -1119,10 +926,12 @@ function initInversionSim(container) {
       }
     });
   }
+
   function loopInv() {
     updateInv(); drawInv();
     if (playingInv) activeRaf = requestAnimationFrame(loopInv);
   }
+
   function setInvMode(m) {
     invMode=m; playingInv=false;
     if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
@@ -1131,7 +940,40 @@ function initInversionSim(container) {
     document.getElementById('invPlayBtn').textContent='▶ شروع شبیه‌سازی';
     initInv(); drawInv();
   }
+
   document.getElementById('btnInvNormal').addEventListener('click',()=>setInvMode('normal'));
   document.getElementById('btnInvInversion').addEventListener('click',()=>setInvMode('inversion'));
   document.getElementById('invPlayBtn').addEventListener('click',()=>{
-    playingInv=!playingInv
+    playingInv=!playingInv;
+    document.getElementById('invPlayBtn').textContent = playingInv ? '⏸ توقف' : '▶ ادامه شبیه‌سازی';
+    if (playingInv) loopInv(); else if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+  });
+  document.getElementById('invResetBtn').addEventListener('click',()=>{
+    playingInv=false; if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf=null; }
+    document.getElementById('invPlayBtn').textContent='▶ شروع شبیه‌سازی';
+    initInv(); drawInv();
+  });
+
+  initInv(); drawInv();
+}
+
+/* ---------- آزمون ---------- */
+function renderQuiz(n) {
+  const area = document.getElementById('quizArea');
+  const list = CHAPTER_DATA[n].quiz || [];
+  area.innerHTML = '';
+  if (!list.length) {
+    area.innerHTML = '<div class="empty-note">✏️ آزمون این فصل به‌زودی اضافه می‌شود.</div>';
+    return;
+  }
+  list.forEach((q,i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.dataset.index = i;
+    let html = `<div class="q-title">${i+1}. ${q.q}</div>`;
+    q.options.forEach((opt,j) => {
+      html += `<label class="opt">
+        <input type="radio" name="q_${n}_${i}" value="${j}">
+        <span class="dot"></span>
+        <span>${opt}</span>
+</label>
