@@ -31,7 +31,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;
 .back-btn{background:#fff;border:2px dashed #8cc4ea;color:#1e3a5f;border-radius:12px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:10px}
 .cloud-title-wrap{text-align:center;margin-bottom:12px}
 .cloud-title{display:inline-block;background:#fff8e1;border:2.5px dashed #e6cf8b;padding:8px 18px;border-radius:999px;font-size:.95rem;font-weight:800;box-shadow:0 5px 0 #e2d3a8}
-.tabs{display:flex;gap:7px;background:rgba(255,255,255,.65);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px;z-index:150}
+.tabs{display:flex;gap:7px;background:rgba(255,255,255,.65);padding:5px;border-radius:20px;border:2px dashed #8cc4ea;margin-bottom:14px}
 .tabs button{flex:1;padding:8px 4px;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:#4a6b8a;border-radius:14px;cursor:pointer}
 .tabs button.active{background:linear-gradient(180deg,#fff3c4,#ffe380);color:#6b4e00;box-shadow:0 3px 0 #e6c34a}
 .section{display:none}.section.active{display:block;animation:popIn .3s ease}
@@ -40,31 +40,12 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#c5e4f5;color:#1e3a5f;
 .slide-card{background:#fff;border:2px dashed #8cc4ea;border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:0 4px 0 #b8dcf5}
 .slide-card img{width:100%;display:block;border-radius:13px;cursor:zoom-in}
 .slide-num{font-size:.82rem;font-weight:800;color:#4a6b8a;padding:4px 8px 6px;text-align:center}
+.nav-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav-btn{flex:1;padding:12px 8px;border:none;border-radius:16px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.nav-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00;box-shadow:0 5px 0 #d99e14}
+.nav-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26;box-shadow:0 5px 0 #2ea85c}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .empty-note{background:#fff8e1;border:2px dashed #e6cf8b;border-radius:16px;padding:14px;font-size:.88rem;font-weight:700;text-align:center;color:#7c5600}
-
-/* دکمه‌های شناور قبلی/بعدی */
-.floating-slide-nav{
-  position:fixed;
-  bottom:16px; left:0; right:0;
-  display:flex; justify-content:space-between;
-  padding:0 16px;
-  pointer-events:none;
-  z-index:180;
-}
-.floating-slide-nav.hidden{display:none}
-.float-nav-btn{
-  pointer-events:auto;
-  display:flex; align-items:center; justify-content:center; gap:6px;
-  min-width:96px; height:48px; padding:0 16px;
-  border:none; border-radius:999px;
-  font-family:inherit; font-size:.95rem; font-weight:800;
-  cursor:pointer; transition:transform .12s, opacity .2s;
-  box-shadow:0 6px 18px rgba(0,0,0,0.22);
-}
-.float-nav-btn:active{transform:scale(.94)}
-.float-prev{background:linear-gradient(180deg,#ffd980,#ffc233);color:#5c3d00}
-.float-next{background:linear-gradient(180deg,#7ee8a2,#4cd47a);color:#064e26}
-.float-nav-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 
 /* شبیه‌ساز */
 .mode-switch{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
@@ -103,124 +84,12 @@ input[type=range]{width:100%;accent-color:#6366f1}
 .score-box.show{display:block}
 
 /* لایت‌باکس */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:250;padding:10px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:200;padding:10px}
 .lightbox.show{display:flex}
 .lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
-.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:46px;height:46px;font-size:1.25rem;font-weight:800;cursor:pointer;color:#1e3a5f;z-index:260;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:42px;height:42px;font-size:1.2rem;font-weight:800;cursor:pointer;color:#1e3a5f}
 .lb-close{top:14px;left:14px}.lb-prev{right:14px;top:50%;transform:translateY(-50%)}.lb-next{left:14px;top:50%;transform:translateY(-50%)}
 .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:800}
-
-/* ================= حالت افقی (Landscape) ================= */
-@media (orientation: landscape) {
-  body {
-    max-width: 100%;
-    padding: 0;
-  }
-  /* صفحه اصلی فشرده‌تر */
-  .hero { height: 75px; font-size: 1.7rem; padding-bottom: 4px; }
-  .credit { padding: 4px; font-size: .8rem; }
-  .chapters-section { padding: 8px 12px 12px; max-width: 860px; margin: 0 auto; }
-  .section-heading { margin-bottom: 6px; font-size: .92rem; }
-  .chapters-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .chapter-card { min-height: 82px; padding: 9px; border-radius: 16px; }
-  .chapter-card .title { font-size: .78rem; }
-
-  /* صفحه فصل: فضای چپ و راست برای دکمه‌های شناور */
-  .book-frame {
-    margin: 5px 106px 5px 72px;
-    padding: 6px 8px 10px;
-    border-radius: 20px;
-  }
-  .back-btn {
-    position: fixed;
-    top: 6px;
-    right: 6px;
-    margin: 0;
-    padding: 5px 10px;
-    font-size: .74rem;
-    z-index: 190;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-  }
-  .cloud-title-wrap { margin-bottom: 5px; }
-  .cloud-title { font-size: .82rem; padding: 4px 14px; box-shadow: 0 3px 0 #e2d3a8; }
-
-  /* تب‌ها در سمت راست به صورت عمودی و شناور */
-  .tabs {
-    position: fixed;
-    top: 50%;
-    right: 6px;
-    transform: translateY(-50%);
-    flex-direction: column;
-    width: 94px;
-    padding: 6px 4px;
-    gap: 6px;
-    margin: 0;
-    background: rgba(255,255,255,0.94);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-    border-radius: 18px;
-    z-index: 170;
-  }
-  .tabs button {
-    padding: 9px 4px;
-    font-size: .74rem;
-    line-height: 1.3;
-    border-radius: 12px;
-  }
-
-  /* دکمه‌های قبلی/بعدی در سمت چپ به صورت عمودی و شناور */
-  .floating-slide-nav {
-    bottom: auto;
-    top: 50%;
-    left: 6px;
-    right: auto;
-    transform: translateY(-50%);
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    padding: 0;
-    width: 62px;
-  }
-  .float-nav-btn {
-    width: 60px;
-    height: 56px;
-    padding: 0;
-    min-width: unset;
-    flex-direction: column;
-    gap: 1px;
-    font-size: .74rem;
-    border-radius: 16px;
-  }
-
-  /* اسلاید و شبیه‌ساز متناسب با ارتفاع افقی */
-  .slide-card {
-    padding: 4px;
-    margin-bottom: 0;
-  }
-  .slide-card img {
-    max-height: calc(100vh - 105px);
-    width: auto;
-    max-width: 100%;
-    margin: 0 auto;
-    object-fit: contain;
-  }
-  .slide-num {
-    padding: 2px 6px;
-    font-size: .74rem;
-  }
-  .canvas-box {
-    padding: 4px;
-    margin-bottom: 6px;
-  }
-  canvas {
-    max-height: 60vh;
-    width: auto;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-  .mode-switch { margin-bottom: 6px; }
-  .mode-btn { padding: 6px 4px; font-size: .74rem; }
-  .sim-status { padding: 5px 10px; font-size: .78rem; }
-}
 </style>
 </head>
 <body>
@@ -241,7 +110,7 @@ input[type=range]{width:100%;accent-color:#6366f1}
 
 <div class="view" id="viewChapter">
   <div class="book-frame">
-    <button class="back-btn" onclick="goHome()">← بازگشت</button>
+    <button class="back-btn" onclick="goHome()">← بازگشت به فهرست</button>
     <div class="cloud-title-wrap"><div class="cloud-title" id="chapterTitle">عنوان فصل</div></div>
 
     <nav class="tabs">
@@ -262,12 +131,6 @@ input[type=range]{width:100%;accent-color:#6366f1}
       <div id="quizArea"></div>
     </section>
   </div>
-</div>
-
-<!-- دکمه‌های شناور قبلی/بعدی اسلاید -->
-<div class="floating-slide-nav hidden" id="floatingSlideNav">
-  <button class="float-nav-btn float-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
-  <button class="float-nav-btn float-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
 </div>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
@@ -351,40 +214,36 @@ function stopAllSims() {
   playingInv = false;
 }
 
-function setFloatingNavVisible(visible) {
-  const nav = document.getElementById('floatingSlideNav');
-  if (!nav) return;
-  if (visible && currentSlides.length > 0) nav.classList.remove('hidden');
-  else nav.classList.add('hidden');
-}
-
 function openChapter(n) {
   stopAllSims();
   currentChapterNum = n;
   const data = CHAPTER_DATA[n];
   document.getElementById('chapterTitle').textContent = data.title;
 
+  // اسلایدها
   const manifest = window.IMAGE_MANIFEST || {};
   currentSlides = manifest[data.slidesKey] || [];
   currentSlideIdx = 0;
   renderLessonView();
 
+  // شبیه‌ساز
   renderSimulator(n);
+
+  // آزمون
   renderQuiz(n);
 
+  // برگرداندن به تب درس‌نامه
   const tabs = document.querySelectorAll('#viewChapter .tabs button');
   tabs.forEach((b,i) => b.classList.toggle('active', i===0));
   document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
   document.getElementById('ch-lesson').classList.add('active');
 
-  setFloatingNavVisible(true);
   showView('viewChapter');
 }
 
 function goHome() {
   stopAllSims();
   closeLightbox();
-  setFloatingNavVisible(false);
   showView('viewHome');
 }
 
@@ -394,7 +253,6 @@ function switchChapterTab(tab, btn) {
   btn.classList.add('active');
   document.querySelectorAll('#viewChapter .section').forEach(s => s.classList.remove('active'));
   document.getElementById('ch-' + tab).classList.add('active');
-  setFloatingNavVisible(tab === 'lesson');
 }
 
 /* ---------- درس‌نامه اسلایدی ---------- */
@@ -402,13 +260,16 @@ function renderLessonView() {
   const area = document.getElementById('lessonView');
   if (!currentSlides.length) {
     area.innerHTML = '<div class="empty-note">📷 هنوز اسلایدی برای این فصل در پوشه pdfs/chapter' + currentChapterNum + ' آپلود نشده است.</div>';
-    setFloatingNavVisible(false);
     return;
   }
   area.innerHTML = `
     <div class="slide-card">
       <div class="slide-num" id="slideCounter"></div>
       <img id="currentSlideImg" src="" onclick="openLightbox()">
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn nav-prev" id="prevBtn" onclick="prevSlide()">❯ قبلی</button>
+      <button class="nav-btn nav-next" id="nextBtn" onclick="nextSlide()">بعدی ❮</button>
     </div>
   `;
   updateSlideView();
@@ -425,6 +286,7 @@ function updateSlideView() {
   if (prevBtn) prevBtn.disabled = (currentSlideIdx === 0);
   if (nextBtn) nextBtn.disabled = (currentSlideIdx === currentSlides.length - 1);
 
+  // لایت‌باکس اگر باز بود
   const lbImg = document.getElementById('lightboxImg');
   const lbCounter = document.getElementById('lbCounter');
   if (lbImg) lbImg.src = currentSlides[currentSlideIdx];
@@ -452,6 +314,7 @@ function closeLightbox() {
   document.getElementById('lightbox').classList.remove('show');
 }
 
+// سوایپ
 let touchStartX = 0;
 document.getElementById('viewChapter').addEventListener('touchstart', e => {
   touchStartX = e.changedTouches[0].screenX;
@@ -474,10 +337,17 @@ function renderSimulator(n) {
     area.innerHTML = '<div class="empty-note">⚗️ شبیه‌ساز این فصل به‌زودی اضافه می‌شود.</div>';
     return;
   }
-  if (type === 'pressure') { initPressureSim(area); return; }
-  if (type === 'ch4') { initCh4SimSelector(area); return; }
+  if (type === 'pressure') {
+    initPressureSim(area);
+    return;
+  }
+  if (type === 'ch4') {
+    initCh4SimSelector(area);
+    return;
+  }
 }
 
+/* شبیه‌ساز فشار در شاره‌ها */
 function initPressureSim(area) {
   area.innerHTML = `
     <div class="mode-switch">
@@ -602,6 +472,7 @@ function initPressureSim(area) {
   drawPrs();
 }
 
+/* شبیه‌ساز فصل ۴: همرفت و وارونگی */
 function initCh4SimSelector(area) {
   area.innerHTML = `
     <div class="mode-switch">
@@ -622,9 +493,11 @@ function initCh4SimSelector(area) {
     stopAllSims();
     initInversionSim(document.getElementById('ch4SimContent'));
   });
+  // پیش‌فرض: همرفت
   initConvectionSim(document.getElementById('ch4SimContent'));
 }
 
+/* شبیه‌ساز بطری‌های جادویی (همرفت) */
 function initConvectionSim(container) {
   container.innerHTML = `
     <div class="mode-switch">
@@ -805,6 +678,7 @@ function initConvectionSim(container) {
   initParticles(); draw();
 }
 
+/* شبیه‌ساز وارونگی هوا */
 function initInversionSim(container) {
   container.innerHTML = `
     <div class="mode-switch">
@@ -976,4 +850,52 @@ function renderQuiz(n) {
         <input type="radio" name="q_${n}_${i}" value="${j}">
         <span class="dot"></span>
         <span>${opt}</span>
-</label>
+      </label>`;
+    });
+    html += `<div class="fb" id="fb_${n}_${i}"></div>`;
+    card.innerHTML = html;
+    area.appendChild(card);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'btn-candy btn-play';
+  btn.style.width = '100%';
+  btn.textContent = '✓ تصحیح پاسخ‌ها';
+  btn.addEventListener('click', () => {
+    let score = 0;
+    list.forEach((q,i) => {
+      const selected = document.querySelector(`input[name="q_${n}_${i}"]:checked`);
+      const card = area.querySelector(`.quiz-card[data-index="${i}"]`);
+      const fb = document.getElementById(`fb_${n}_${i}`);
+      card.classList.remove('correct','wrong');
+      fb.classList.remove('ok','no','show');
+      if (!selected) {
+        fb.textContent = '⚠️ لطفاً یک گزینه انتخاب کنید.';
+        fb.classList.add('no','show');
+        return;
+      }
+      if (parseInt(selected.value) === q.correct) {
+        score++;
+        card.classList.add('correct');
+        fb.textContent = '✓ درست! ' + q.explain;
+        fb.classList.add('ok','show');
+      } else {
+        card.classList.add('wrong');
+        fb.textContent = '✗ نادرست. ' + q.explain;
+        fb.classList.add('no','show');
+      }
+    });
+    let box = area.querySelector('.score-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'score-box';
+      area.appendChild(box);
+    }
+    const pct = Math.round(score / list.length * 100);
+    box.textContent = `🌟 امتیاز شما: ${score} از ${list.length} (${pct}٪)`;
+    box.classList.add('show');
+  });
+  area.appendChild(btn);
+}
+</script>
+</body>
+</html>
